@@ -11,6 +11,10 @@ import {
   markOrderPaid,
 } from "@/lib/services/orders";
 
+import {
+  sendOrderConfirmationEmail,
+} from "@/lib/services/brevo";
+
 export async function POST(req: NextRequest) {
   try {
     const form = await req.formData();
@@ -92,11 +96,40 @@ export async function POST(req: NextRequest) {
     if (
       data.payment_status === "COMPLETE"
     ) {
+      const wasAlreadyPaid =
+        order.status === "paid";
+
       await markOrderPaid(order.id);
 
       console.log(
         `Order ${order.id} marked as PAID`
       );
+
+      // STEP 6
+      // Send confirmation email
+      // only the first time the order becomes paid.
+      if (!wasAlreadyPaid) {
+        try {
+          await sendOrderConfirmationEmail(
+            order
+          );
+
+          console.log(
+            `Order confirmation email sent for order ${order.id}`
+          );
+        } catch (emailError) {
+          /*
+           * Payment has already succeeded.
+           *
+           * We deliberately do not return an error
+           * to PayFast if the email fails.
+           */
+          console.error(
+            `Order confirmation email failed for order ${order.id}:`,
+            emailError
+          );
+        }
+      }
     }
 
     return new NextResponse("OK", {

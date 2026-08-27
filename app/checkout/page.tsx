@@ -74,13 +74,80 @@ export default function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      <header className="relative border-b border-neutral-200 bg-white">
-        <div className="relative mx-auto flex h-32 items-center px-10 pt-2">
+
+      {/* HEADER */}
+      <header className="border-b border-neutral-200 bg-white">
+
+        {/* MOBILE HEADER */}
+        <div className="flex flex-col md:hidden">
+
+          {/* Logo */}
+          <div className="flex h-24 items-center justify-center">
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              aria-label="Home"
+              className="font-[inherit]"
+            >
+              <Image
+                src="/logo.png"
+                alt="VÚJ"
+                width={100}
+                height={40}
+                priority
+                className="h-auto w-[90px]"
+              />
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          <nav className="flex h-14 items-center justify-center gap-5 px-4 pb-4 text-[11px] uppercase tracking-[0.22em]">
+
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="whitespace-nowrap font-[inherit] uppercase"
+            >
+              HOME
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/?view=shop")}
+              className="whitespace-nowrap font-[inherit] uppercase"
+            >
+              SHOP
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="whitespace-nowrap font-[inherit] uppercase"
+            >
+              CONTACT
+            </button>
+
+            <button
+              type="button"
+              onClick={openBag}
+              className="whitespace-nowrap font-[inherit] uppercase"
+            >
+              BAG {String(totalItems).padStart(2, "0")}
+            </button>
+
+          </nav>
+        </div>
+
+        {/* DESKTOP HEADER */}
+        <div className="relative mx-auto hidden h-32 items-center px-10 pt-2 md:flex">
+
+          {/* Centered Logo */}
           <div className="absolute left-1/2 -translate-x-1/2">
             <button
               type="button"
               onClick={() => navigate("/")}
               aria-label="Home"
+              className="font-[inherit]"
             >
               <Image
                 src="/logo.png"
@@ -92,10 +159,13 @@ export default function CheckoutPage() {
             </button>
           </div>
 
+          {/* Desktop Navigation */}
           <nav className="ml-auto flex items-center gap-8 text-sm uppercase tracking-[0.25em]">
+
             <button
               type="button"
               onClick={() => navigate("/")}
+              className="font-[inherit] uppercase"
             >
               HOME
             </button>
@@ -103,6 +173,7 @@ export default function CheckoutPage() {
             <button
               type="button"
               onClick={() => navigate("/?view=shop")}
+              className="font-[inherit] uppercase"
             >
               SHOP
             </button>
@@ -110,6 +181,7 @@ export default function CheckoutPage() {
             <button
               type="button"
               onClick={() => navigate("/contact")}
+              className="font-[inherit] uppercase"
             >
               CONTACT
             </button>
@@ -117,54 +189,58 @@ export default function CheckoutPage() {
             <button
               type="button"
               onClick={openBag}
+              className="font-[inherit] uppercase tracking-[0.25em]"
             >
               BAG {String(totalItems).padStart(2, "0")}
             </button>
+
           </nav>
         </div>
       </header>
 
-      <div className="mx-auto max-w-xl px-8 py-20">
-        <h1 className="mb-12 text-4xl font-light">
+      {/* CHECKOUT CONTENT */}
+      <div className="mx-auto w-full max-w-xl px-5 py-12 sm:px-8 sm:py-16 md:py-20">
+
+        <h1 className="mb-10 text-3xl font-light sm:mb-12 sm:text-4xl">
           Checkout
         </h1>
 
         <form
           onSubmit={continueToPayment}
-          className="space-y-8"
+          className="space-y-7 sm:space-y-8"
         >
+
+          {/* FIRST NAME */}
           <div>
-            <label className="mb-2 block uppercase tracking-[0.2em] text-xs">
+            <label className="mb-2 block text-xs uppercase tracking-[0.2em]">
               First Name
             </label>
 
             <input
               required
               value={firstName}
-              onChange={(e) =>
-                setFirstName(e.target.value)
-              }
-              className="w-full border border-neutral-300 p-4 outline-none focus:border-black"
+              onChange={(e) => setFirstName(e.target.value)}
+              className="w-full border border-neutral-300 p-4 font-[inherit] outline-none focus:border-black"
             />
           </div>
 
+          {/* LAST NAME */}
           <div>
-            <label className="mb-2 block uppercase tracking-[0.2em] text-xs">
+            <label className="mb-2 block text-xs uppercase tracking-[0.2em]">
               Last Name
             </label>
 
             <input
               required
               value={lastName}
-              onChange={(e) =>
-                setLastName(e.target.value)
-              }
-              className="w-full border border-neutral-300 p-4 outline-none focus:border-black"
+              onChange={(e) => setLastName(e.target.value)}
+              className="w-full border border-neutral-300 p-4 font-[inherit] outline-none focus:border-black"
             />
           </div>
 
+          {/* EMAIL */}
           <div>
-            <label className="mb-2 block uppercase tracking-[0.2em] text-xs">
+            <label className="mb-2 block text-xs uppercase tracking-[0.2em]">
               Email
             </label>
 
@@ -172,19 +248,19 @@ export default function CheckoutPage() {
               required
               type="email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
-              className="w-full border border-neutral-300 p-4 outline-none focus:border-black"
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full border border-neutral-300 p-4 font-[inherit] outline-none focus:border-black"
             />
           </div>
 
+          {/* PAYMENT BUTTON */}
           <button
             type="submit"
-            className="w-full bg-black py-5 text-white transition hover:bg-neutral-800"
+            className="w-full bg-black py-5 font-[inherit] text-xs uppercase tracking-[0.2em] text-white transition hover:bg-neutral-800 sm:text-sm"
           >
             CONTINUE TO PAYMENT
           </button>
+
         </form>
       </div>
     </main>

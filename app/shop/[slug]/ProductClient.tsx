@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { Product } from "../../../lib/services/products";
@@ -21,204 +21,203 @@ export default function ProductClient({
   const { cart, addToCart, openBag } = useCart();
   const { navigate, hideOverlay } = useTransition();
 
-  const [activeSlug, setActiveSlug] =
-    useState(currentSlug);
+  const [activeSlug, setActiveSlug] = useState(currentSlug);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [productInfoVisible, setProductInfoVisible] =
+    useState(true);
 
-  const [selectedSize, setSelectedSize] =
-    useState("");
+  const previousActiveSlugRef = useRef(currentSlug);
+  const isLandingRef = useRef(false);
 
-  /*
-   * This is the product whose
-   * name / price / description
-   * is currently being displayed.
-   */
   const [displayedProduct, setDisplayedProduct] =
     useState<Product | undefined>(
       products.find(
-        (product) =>
-          product.slug === currentSlug
+        (product) => product.slug === currentSlug
       ) ?? products[0]
     );
-
-  /*
-   * Controls the fade of the
-   * entire product information block.
-   */
-  const [productInfoVisible, setProductInfoVisible] =
-    useState(true);
 
   const totalItems = cart.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  /*
-   * Product currently in the center
-   * of the screen.
-   */
   const activeProduct =
     products.find(
-      (product) =>
-        product.slug === activeSlug
+      (product) => product.slug === activeSlug
     ) ?? products[0];
 
-  /*
-   * Reveal the page after navigation.
-   */
+
+  /* ================================================== */
+  /* PAGE TRANSITION                                    */
+  /* ================================================== */
+
   useEffect(() => {
     hideOverlay();
   }, [hideOverlay]);
 
-  /*
-   * Keep active product synchronized
-   * with the URL.
-   */
+
+  /* ================================================== */
+  /* URL / ACTIVE PRODUCT                               */
+  /* ================================================== */
+
   useEffect(() => {
+    const product = products.find(
+      (item) => item.slug === currentSlug
+    );
+
+    if (!product) return;
+
     setActiveSlug(currentSlug);
-  }, [currentSlug]);
-
-  /*
-   * Fade the entire product information
-   * block out, change the product, then
-   * fade the new product back in.
-   */
-  useEffect(() => {
-    if (!activeProduct) return;
+    setDisplayedProduct(product);
 
     /*
-     * Nothing to change if this is
-     * already the displayed product.
+     * Lock the scroll detector while we perform the
+     * initial landing.
      */
-    if (
-      displayedProduct?.slug ===
-      activeProduct.slug
-    ) {
-      return;
-    }
+    isLandingRef.current = true;
 
-    /*
-     * Start fading the current
-     * product information out.
-     */
-    setProductInfoVisible(false);
+    const timeout = window.setTimeout(() => {
+      const section =
+        document.getElementById(currentSlug);
 
-    /*
-     * Wait for the fade-out to progress
-     * before replacing the content.
-     */
-    const timeout = setTimeout(() => {
-      setDisplayedProduct(activeProduct);
+      if (!section) {
+        isLandingRef.current = false;
+        return;
+      }
 
-      /*
-       * Fade the new product in.
-       */
-      requestAnimationFrame(() => {
-        setProductInfoVisible(true);
-      });
-    }, 750);
+      const isMobile =
+        window.innerWidth < 768;
 
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [
-    activeProduct,
-    displayedProduct?.slug,
-  ]);
+      let targetTop: number;
 
-  /*
-   * Scroll to the product specified
-   * by the URL.
-   */
-  useEffect(() => {
-    const section =
-      document.getElementById(currentSlug);
+      if (isMobile) {
+        /*
+         * MOBILE PRODUCT LANDING
+         *
+         * Land the product image just below the
+         * fixed logo / navigation bar.
+         */
+        const mobileHeaderGap = 12;
 
-    if (!section) return;
+        targetTop =
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          mobileHeaderGap;
+      } else {
+        /*
+         * DESKTOP PRODUCT LANDING
+         */
+        const logoBlock =
+          section.querySelector(
+            "[data-logo-banner]"
+          ) as HTMLElement | null;
 
-    const timeout = setTimeout(() => {
-      const headerOffset = 160;
+        if (!logoBlock) {
+          isLandingRef.current = false;
+          return;
+        }
 
-      const sectionTop =
-        section.getBoundingClientRect().top +
-        window.scrollY;
+        const logoTop =
+          logoBlock.getBoundingClientRect().top +
+          window.scrollY;
+
+        const logoSpacing = 40;
+
+        targetTop =
+          logoTop - logoSpacing;
+      }
 
       window.scrollTo({
-        top: sectionTop - headerOffset,
+        top: Math.max(0, targetTop),
         behavior: "auto",
       });
-    }, 50);
+
+      window.setTimeout(() => {
+        isLandingRef.current = false;
+      }, 500);
+    }, 100);
 
     return () => {
-      clearTimeout(timeout);
+      window.clearTimeout(timeout);
+      isLandingRef.current = false;
     };
-  }, [currentSlug]);
+  }, [currentSlug, products]);
 
-  /*
-   * Detect which product is currently
-   * being viewed.
-   */
+
+  /* ================================================== */
+  /* DETECT PRODUCT IN VIEW                             */
+  /* ================================================== */
+
   useEffect(() => {
     if (!products.length) return;
 
-    const sections: HTMLElement[] = [];
-
-    for (const product of products) {
-      const section =
-        document.getElementById(product.slug);
-
-      if (section) {
-        sections.push(section);
-      }
-    }
-
-    if (!sections.length) return;
-
     const updateActiveProduct = () => {
-      const viewportCenter =
-        window.innerHeight / 2;
+      /*
+       * Never let the normal scroll detector override
+       * the product that was just selected from Home
+       * while its initial landing is happening.
+       */
+      if (isLandingRef.current) return;
 
-      let closestSection: HTMLElement | null =
-        null;
+      const isMobile =
+        window.innerWidth < 768;
 
-      let closestDistance = Infinity;
+      const activationPoint =
+        isMobile ? 120 : 100;
 
-      for (const section of sections) {
-        const rect =
-          section.getBoundingClientRect();
+      let nextSlug: string | null = null;
 
-        const sectionCenter =
-          rect.top + rect.height / 2;
+      for (const product of products) {
+        const section =
+          document.getElementById(product.slug);
 
-        const distance = Math.abs(
-          sectionCenter - viewportCenter
-        );
+        if (!section) continue;
 
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestSection = section;
+        let rect: DOMRect;
+
+        if (isMobile) {
+          /*
+           * MOBILE:
+           * use the real product section.
+           */
+          rect = section.getBoundingClientRect();
+        } else {
+          /*
+           * DESKTOP:
+           * use the logo banner as the activation point.
+           */
+          const logoBlock =
+            section.querySelector(
+              "[data-logo-banner]"
+            ) as HTMLElement | null;
+
+          if (!logoBlock) continue;
+
+          rect =
+            logoBlock.getBoundingClientRect();
+        }
+
+        if (rect.top <= activationPoint) {
+          nextSlug = product.slug;
         }
       }
 
-      if (!closestSection) return;
-
-      const slug = closestSection.id;
-
-      if (!slug) return;
+      if (!nextSlug) return;
 
       setActiveSlug((previousSlug) => {
-        if (previousSlug === slug) {
+        if (previousSlug === nextSlug) {
           return previousSlug;
         }
 
-        return slug;
+        return nextSlug;
       });
 
-      const currentPath =
-        window.location.pathname;
+      const nextPath =
+        `/shop/${nextSlug}`;
 
-      const nextPath = `/shop/${slug}`;
-
-      if (currentPath !== nextPath) {
+      if (
+        window.location.pathname !== nextPath
+      ) {
         window.history.replaceState(
           null,
           "",
@@ -226,8 +225,6 @@ export default function ProductClient({
         );
       }
     };
-
-    updateActiveProduct();
 
     let ticking = false;
 
@@ -253,7 +250,14 @@ export default function ProductClient({
       updateActiveProduct
     );
 
+    const initialCheck =
+      window.setTimeout(() => {
+        updateActiveProduct();
+      }, 750);
+
     return () => {
+      window.clearTimeout(initialCheck);
+
       window.removeEventListener(
         "scroll",
         handleScroll
@@ -266,17 +270,176 @@ export default function ProductClient({
     };
   }, [products]);
 
-  /*
-   * Reset selected size when changing
-   * products.
-   */
+
+  /* ================================================== */
+  /* PRODUCT INFORMATION FADE                           */
+  /* ================================================== */
+
+  useEffect(() => {
+    if (!activeProduct) return;
+
+    if (
+      displayedProduct?.slug ===
+      activeProduct.slug
+    ) {
+      setProductInfoVisible(true);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setDisplayedProduct(activeProduct);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setProductInfoVisible(true);
+        });
+      });
+    }, 700);
+
+    return () => {
+      window.clearTimeout(timeout);
+    };
+  }, [
+    activeProduct,
+    displayedProduct?.slug,
+    products,
+  ]);
+
+
+  /* ================================================== */
+  /* PRODUCT INFORMATION TRANSITION                    */
+  /* ================================================== */
+
+  useEffect(() => {
+    if (!activeProduct) return;
+
+    if (
+      displayedProduct?.slug ===
+      activeProduct.slug
+    ) {
+      previousActiveSlugRef.current =
+        activeSlug;
+
+      return;
+    }
+
+    const oldProductSlug =
+      displayedProduct?.slug;
+
+    const oldIndex = products.findIndex(
+      (product) =>
+        product.slug === oldProductSlug
+    );
+
+    const newIndex = products.findIndex(
+      (product) =>
+        product.slug === activeProduct.slug
+    );
+
+    const scrollingUp =
+      oldIndex !== -1 &&
+      newIndex !== -1 &&
+      newIndex < oldIndex;
+
+    setProductInfoVisible(false);
+
+    if (!scrollingUp) {
+      /*
+       * Scrolling down.
+       */
+      const timeout = setTimeout(() => {
+        setDisplayedProduct(activeProduct);
+
+        requestAnimationFrame(() => {
+          setProductInfoVisible(true);
+        });
+      }, 700);
+
+      previousActiveSlugRef.current =
+        activeSlug;
+
+      return () => clearTimeout(timeout);
+    }
+
+    /*
+     * SCROLLING UP:
+     *
+     * Product information waits for the actual
+     * logo-banner recoil to finish.
+     */
+    let completed = false;
+
+    const showNewProduct = () => {
+      if (completed) return;
+
+      completed = true;
+
+      window.removeEventListener(
+        "vuj-logo-recoil-complete",
+        handleLogoRecoilComplete
+      );
+
+      setDisplayedProduct(activeProduct);
+
+      requestAnimationFrame(() => {
+        setProductInfoVisible(true);
+      });
+    };
+
+    const handleLogoRecoilComplete = (
+      event: Event
+    ) => {
+      const customEvent =
+        event as CustomEvent<{
+          slug?: string;
+        }>;
+
+      if (
+        !oldProductSlug ||
+        customEvent.detail?.slug !==
+          oldProductSlug
+      ) {
+        return;
+      }
+
+      showNewProduct();
+    };
+
+    window.addEventListener(
+      "vuj-logo-recoil-complete",
+      handleLogoRecoilComplete
+    );
+
+    previousActiveSlugRef.current =
+      activeSlug;
+
+    return () => {
+      window.removeEventListener(
+        "vuj-logo-recoil-complete",
+        handleLogoRecoilComplete
+      );
+    };
+  }, [
+    activeProduct,
+    activeSlug,
+    displayedProduct?.slug,
+    products,
+  ]);
+
+
+  /* ================================================== */
+  /* RESET SIZE                                         */
+  /* ================================================== */
+
   useEffect(() => {
     setSelectedSize("");
   }, [activeSlug]);
 
-  /*
-   * Add active product to bag.
-   */
+
+  /* ================================================== */
+  /* ADD TO BAG                                         */
+  /* ================================================== */
+
   const handleAddToBag = () => {
     if (!activeProduct) return;
 
@@ -298,60 +461,213 @@ export default function ProductClient({
     openBag();
   };
 
+
+  /* ================================================== */
+  /* RENDER                                             */
+  /* ================================================== */
+
   return (
-    <main>
+    <main
+      className="
+        pb-[120px]
+        md:pb-0
+      "
+    >
+
       {/* ================================================== */}
       {/* HEADER                                             */}
       {/* ================================================== */}
 
-      <header className="fixed left-0 top-0 z-50 flex w-full items-center justify-between px-10 py-8">
-        {/* Logo */}
+      <header
+        className="
+          fixed
+          left-0
+          top-0
+          z-50
+          w-full
+          box-border
+          px-5
+          pt-5
 
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          aria-label="Home"
-          className="relative h-20 w-32"
+          md:px-10
+          md:py-8
+          
+        "
+      >
+        <div
+          className="
+            relative
+            flex
+            w-full
+            items-center
+          "
         >
-          <Image
-            src="/logo.png"
-            alt="VÚJ"
-            width={110}
-            height={40}
-            priority
-          />
-        </button>
 
-        {/* Navigation */}
+          {/* ================================================== */}
+          {/* LOGO                                               */}
+          {/* ================================================== */}
 
-        <nav className="flex items-center gap-10 text-sm uppercase tracking-[0.25em]">
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="uppercase tracking-[0.25em]"
+            aria-label="Home"
+            className="
+              relative
+              z-10
+              w-[52px]
+              shrink-0
+
+              md:invisible
+            "
           >
-            Home
+            <Image
+              src="/logo.png"
+              alt="VÚJ"
+              width={110}
+              height={40}
+              priority
+              className="
+                h-auto
+                w-full
+              "
+            />
           </button>
 
-          <button
-            type="button"
-            onClick={() => navigate("/contact")}
-            className="uppercase tracking-[0.25em]"
+
+          {/* ================================================== */}
+          {/* MOBILE NAVIGATION                                  */}
+          {/* ================================================== */}
+
+          <nav
+            className="
+              absolute
+              left-1/2
+              top-1/2
+              flex
+              -translate-x-1/2
+              -translate-y-1/2
+              items-center
+              gap-[28px]
+              whitespace-nowrap
+
+              text-[8px]
+              uppercase
+              tracking-[0.18em]
+
+              md:hidden
+            "
           >
-            Contact
-          </button>
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="whitespace-nowrap"
+            >
+              HOME
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                navigate("/?view=shop&shopTransition=1")
+              }
+              className="whitespace-nowrap"
+            >
+              SHOP
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="whitespace-nowrap"
+            >
+              CONTACT
+            </button>
+          </nav>
+
+
+          {/* ================================================== */}
+          {/* MOBILE BAG                                         */}
+          {/* ================================================== */}
 
           <button
             type="button"
             onClick={openBag}
-            className="uppercase tracking-[0.25em]"
+            className="
+              ml-auto
+              whitespace-nowrap
+              text-[8px]
+              uppercase
+              tracking-[0.18em]
+
+              md:hidden
+            "
           >
-            BAG (
+            BAG&nbsp;(
             {String(totalItems).padStart(2, "0")}
             )
           </button>
-        </nav>
+
+
+          {/* ================================================== */}
+          {/* DESKTOP NAVIGATION                                 */}
+          {/* ================================================== */}
+
+          <nav
+            className="
+              ml-auto
+              hidden
+              items-center
+              gap-16
+              whitespace-nowrap
+
+              text-sm
+              uppercase
+              tracking-[0.25em]
+
+              md:flex
+              md:-translate-y-0
+            "
+          >
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="whitespace-nowrap"
+            >
+              HOME
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                navigate("/?view=shop&shopTransition=1")
+              }
+              className="whitespace-nowrap"
+            >
+              SHOP
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="whitespace-nowrap"
+            >
+              CONTACT
+            </button>
+
+            <button
+              type="button"
+              onClick={openBag}
+              className="whitespace-nowrap"
+            >
+              BAG&nbsp;(
+              {String(totalItems).padStart(2, "0")}
+              )
+            </button>
+          </nav>
+
+        </div>
       </header>
+
 
       {/* ================================================== */}
       {/* PRODUCT IMAGES                                     */}
@@ -367,29 +683,46 @@ export default function ProductClient({
         />
       ))}
 
+
       {/* ================================================== */}
-      {/* FIXED PRODUCT NAME + PRICE + DESCRIPTION           */}
+      {/* PRODUCT INFORMATION                                */}
       {/* ================================================== */}
 
       {displayedProduct && (
         <div
           className="
             fixed
-            left-[calc(50%+1rem)]
-            right-10
-            top-40
+            left-0
+            right-0
+            bottom-0
             z-40
+            px-5
+            pt-10
+            pb-5
+
+            bg-gradient-to-t
+            from-white
+            via-white/95
+            to-transparent
+
+            md:top-[300px]
+            md:bottom-auto
+            md:bg-none
+            md:left-[calc(50%+1rem)]
+            md:right-10
+            md:px-0
+            md:pt-4
+            md:pb-20
+            md:-translate-y-0
           "
         >
-          {/* ============================================== */}
-          {/* ALL THREE FADE TOGETHER                        */}
-          {/* ============================================== */}
 
           <div
             className={`
               transition-opacity
-              duration-[1500ms]
+              duration-700
               ease-in-out
+
               ${
                 productInfoVisible
                   ? "opacity-100"
@@ -397,96 +730,302 @@ export default function ProductClient({
               }
             `}
           >
-            {/* Product name */}
 
-            <h1 className="text-5xl font-light">
-              {displayedProduct.name}
-            </h1>
+            {/* ================================================== */}
+            {/* PRODUCT NAME / PRICE / DESCRIPTION                 */}
+            {/* ================================================== */}
 
-            {/* Price */}
+            <div
+              className="
+                mt-8
+                md:mt-0
+              "
+            >
 
-            <p className="mt-6 text-2xl">
-              R
-              {displayedProduct.price.toLocaleString()}
-            </p>
+              {/* PRODUCT NAME */}
 
-            {/* Description */}
+              <h1
+                className="
+                  mb-3
+                  w-full
+                  text-[20px]
+                  font-normal
+                  leading-[0.95]
+                  tracking-[-0.035em]
 
-            <p className="mt-10 max-w-3xl leading-8 text-gray-600">
-              {displayedProduct.description}
-            </p>
-          </div>
-        </div>
-      )}
+                  md:mb-5
+                  md:text-[56px]
+                  md:leading-[0.9]
+                  md:tracking-[-0.045em]
+                  md:translate-y-0
+                "
+              >
+                {displayedProduct.name}
+              </h1>
 
-      {/* ================================================== */}
-      {/* FIXED SIZE + ADD TO BAG                            */}
-      {/* ================================================== */}
 
-      {activeProduct && (
-        <div
-          className="
-            fixed
-            left-[calc(50%+1rem)]
-            right-10
-            top-[450px]
-            z-40
-          "
-        >
-          {/* Size */}
+              {/* PRICE */}
 
-          <h3 className="mb-4 text-sm uppercase tracking-[0.2em]">
-            Size
-          </h3>
+              <p
+                className="
+                  mt-3
+                  text-[14px]
+                  leading-none
 
-          <div className="flex gap-4">
-            {["6", "8", "10", "12"].map(
-              (size) => (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() =>
-                    setSelectedSize(size)
-                  }
-                  className={`
-                    h-14
-                    w-14
-                    border
-                    transition
-                    ${
-                      selectedSize === size
-                        ? "bg-black text-white"
-                        : "bg-white hover:bg-black hover:text-white"
-                    }
-                  `}
+                  md:mt-5
+                  md:text-lg
+                "
+              >
+                R{" "}
+                {displayedProduct.price.toLocaleString()}
+              </p>
+
+
+              {/* DESCRIPTION */}
+
+              <p
+                className="
+                  mt-3
+                  w-full
+                  max-w-[700px]
+                  text-[11px]
+                  font-normal
+                  leading-[1.45]
+                  tracking-[-0.01em]
+                  text-gray-600
+
+                  md:mt-5
+                  md:text-sm
+                  md:leading-6
+                "
+              >
+                {displayedProduct.description}
+              </p>
+
+
+              {/* ================================================== */}
+              {/* DESKTOP SIZE + ADD TO BAG                         */}
+              {/* ================================================== */}
+
+              <div
+                className="
+                  mt-5
+                  hidden
+                  md:block
+                "
+              >
+
+                {/* SIZE LABEL */}
+
+                <h3
+                  className="
+                    mb-1
+                    text-[9px]
+                    uppercase
+                    tracking-[0.2em]
+                  "
                 >
-                  {size}
+                  SIZE
+                </h3>
+
+
+                {/* SIZE BUTTONS */}
+
+                <div
+                  className="
+                    flex
+                    w-full
+                    items-center
+                    gap-4
+                  "
+                >
+
+                  <div
+                    className="
+                      flex
+                      shrink-0
+                      gap-4
+                    "
+                  >
+
+                    {["6", "8", "10", "12"].map(
+                      (size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() =>
+                            setSelectedSize(size)
+                          }
+                          className={`
+                            flex
+                            h-14
+                            w-14
+                            shrink-0
+                            items-center
+                            justify-center
+                            border
+                            border-black
+                            text-sm
+                            leading-none
+
+                            ${
+                              selectedSize === size
+                                ? "bg-black text-white"
+                                : "bg-white text-black"
+                            }
+                          `}
+                        >
+                          {size}
+                        </button>
+                      )
+                    )}
+
+                  </div>
+
+                </div>
+
+
+                {/* ADD TO BAG */}
+
+                <button
+                  type="button"
+                  onClick={handleAddToBag}
+                  className="
+                    mt-3
+                    flex
+                    h-auto
+                    w-full
+                    items-center
+                    justify-center
+                    bg-black
+                    px-4
+                    py-5
+                    text-sm
+                    uppercase
+                    tracking-[0.22em]
+                    text-white
+                  "
+                >
+                  ADD TO BAG
                 </button>
-              )
-            )}
+
+              </div>
+
+
+              {/* ================================================== */}
+              {/* MOBILE SIZE + ADD TO BAG                          */}
+              {/* ================================================== */}
+
+              <div
+                className="
+                  mt-5
+                  w-full
+                  md:hidden
+                "
+              >
+
+                {/* SIZE LABEL */}
+
+                <h3
+                  className="
+                    mb-1
+                    text-[9px]
+                    uppercase
+                    tracking-[0.2em]
+                  "
+                >
+                  SIZE
+                </h3>
+
+
+                <div
+                  className="
+                    flex
+                    w-full
+                    items-center
+                    gap-2
+                  "
+                >
+
+                  {/* SIZE BUTTONS */}
+
+                  <div
+                    className="
+                      flex
+                      shrink-0
+                      gap-2
+                    "
+                  >
+
+                    {["6", "8", "10", "12"].map(
+                      (size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() =>
+                            setSelectedSize(size)
+                          }
+                          className={`
+                            flex
+                            h-[42px]
+                            w-[42px]
+                            shrink-0
+                            items-center
+                            justify-center
+                            border
+                            border-black
+                            text-[12px]
+                            leading-none
+
+                            ${
+                              selectedSize === size
+                                ? "bg-black text-white"
+                                : "bg-white text-black"
+                            }
+                          `}
+                        >
+                          {size}
+                        </button>
+                      )
+                    )}
+
+                  </div>
+
+
+                  {/* MOBILE ADD TO BAG */}
+
+                  <button
+                    type="button"
+                    onClick={handleAddToBag}
+                    className="
+                      flex
+                      h-[42px]
+                      min-w-0
+                      flex-1
+                      items-center
+                      justify-center
+                      bg-black
+                      px-3
+                      text-[9px]
+                      uppercase
+                      tracking-[0.18em]
+                      text-white
+                    "
+                  >
+                    ADD TO BAG
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
 
-          {/* Add to Bag */}
-
-          <button
-            type="button"
-            onClick={handleAddToBag}
-            className="
-              mt-12
-              w-full
-              bg-black
-              py-5
-              text-white
-              uppercase
-              tracking-[0.25em]
-              transition
-              hover:bg-gray-800
-            "
-          >
-            Add to Bag
-          </button>
         </div>
       )}
+
     </main>
   );
 }

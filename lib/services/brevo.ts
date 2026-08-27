@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 interface BrevoRecipient {
   email: string;
   name?: string;
@@ -77,6 +80,13 @@ export async function sendOrderConfirmationEmail(
 
   const subtotal = Number(order.subtotal ?? 0);
 
+  const logoPath = path.join(
+    process.cwd(),
+    "public",
+    "logo-email.jpg"
+  );
+  const logoBase64 = readFileSync(logoPath).toString("base64");
+
   const htmlContent = `
     <!doctype html>
     <html>
@@ -84,7 +94,7 @@ export async function sendOrderConfirmationEmail(
         <div style="max-width:620px;margin:0 auto;padding:48px 24px;">
           <div style="text-align:center;margin-bottom:48px;">
             <img
-              src="https://www.vujlabel.com/logo.jpg"
+              src="cid:vuj-logo"
               alt="VÚJ"
               width="180"
               style="display:block;width:180px;height:auto;margin:0 auto;border:0;"
@@ -185,6 +195,13 @@ export async function sendOrderConfirmationEmail(
         subject: `VÚJ — Order #${order.id} confirmed`,
         htmlContent,
         textContent,
+        attachment: [
+          {
+            name: "vuj-logo.jpg",
+            content: logoBase64,
+            cid: "vuj-logo",
+          },
+        ],
         tags: ["order-confirmation"],
       }),
     }
