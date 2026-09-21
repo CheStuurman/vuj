@@ -29,8 +29,8 @@ The initial request funds the first run into retail stores — sample sets, the 
 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|
-| 1 | On approval of the funding agreement | Samples; fabric, trims and labels; manufacturing and cutting; equipment, held in storage; minimum cash float | R135,301.12 |
-| 2 | On signed venue booking and production agreement | Venue deposit; refundable breakages deposit; production deposit; model booking deposit for the buyer's showcase | R709,948.88 |
+| 1 | Manufacturing order placed | Samples; fabric, trims and labels; manufacturing and cutting; equipment, held in storage; minimum cash float | R135,301.12 |
+| 2 |  Buyer showcase  | Venue deposit; production deposit; talent booking deposit | R709,948.88 |
 | 3 | On confirmation and delivery, ahead of the event | Venue balance; production balance; model booking settlement | R704,948.87 |
 | **Facility** | | | **R1,550,198.87** |
 
@@ -44,6 +44,8 @@ The initial request funds the first run into retail stores — sample sets, the 
 | **FACILITY** | **R1,550,198.87** | |
 
 Of the R1,550,198.87 facility, R135,301.12 is requested up front. The remaining **R1,414,897.75** is payable only against the signed stages above.
+
+The venue and production balances can be negotiated where needed: **no agreement is signed before Tranche 2**. These companies have been selected to show industry rates, and the plan is budgeted at those rates — any saving negotiated before signature passes through to the facility.
 
 ### 1.4 Loan and grant split
 
