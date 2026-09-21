@@ -156,6 +156,182 @@ def wrap_mono(text, capacity):
     return lines or [""]
 
 
+def cells(line):
+    line = line.strip()
+    if line.startswith("|"):
+        line = line[1:]
+    if line.endswith("|"):
+        line = line[:-1]
+    return [c.strip() for c in line.split("|")]
+
+
+def is_separator(line):
+    return bool(re.fullmatch(r"\|[\s\-:|]+\|", line.strip()))
+
+
+def render_block(pdf, text, size, leading, indent=0.0, force_font=None):
+    """Wrap and draw a paragraph, keeping bold and italic runs."""
+    lines = wrap_runs(parse_runs(text), size, PAGE_W - 2 * MARGIN - indent)
+    for line in lines:
+        pdf.need(leading)
+        x = MARGIN + indent
+        y = pdf.y - size * 0.86
+        for run_text, run_font in line:
+            font = force_font or run_font
+            pdf.text(x, y, run_text, font, size)
+            x += width(run_text, size, font)
+        pdf.space(leading)
+
+
+def render_bullet(pdf, text, size=10.2, leading=13.4):
+    lines = wrap_runs(parse_runs(text), size, PAGE_W - 2 * MARGIN - 16)
+    for index, line in enumerate(lines):
+        pdf.need(leading)
+        y = pdf.y - size * 0.86
+        if index == 0:
+            pdf.text(MARGIN + 3, y, "\u2022", "F1", size)
+        x = MARGIN + 14
+        for run_text, run_font in line:
+            pdf.text(x, y, run_text, run_font, size)
+            x += width(run_text, size, run_font)
+        pdf.space(leading)
+    pdf.space(2)
+
+
+def render_rule(pdf):
+    pdf.space(5)
+    pdf.need(8)
+    pdf.rule(MARGIN, pdf.y, PAGE_W - MARGIN, pdf.y)
+    pdf.space(11)
+
+
+def render_table(pdf, rows):
+    """Draw a markdown table as a ruled Courier grid."""
+    columns = max(len(row) for row in rows)
+    rows = [row + [""] * (columns - len(row)) for row in rows]
+    plain = [[re.sub(r"[*_]", "", cell) for cell in row] for row in rows]
+    capacity = 104
+    longest = [max(len(row[c]) for row in plain) for c in range(columns)]
+    total_length = sum(longest) or 1
+    widths = [max(8, int(round(longest[c] * capacity / total_length)))
+              for c in range(columns)]
+    while sum(widths) > capacity:
+        widths[widths.index(max(widths))] -= 1
+    while sum(widths) < capacity:
+        widths[widths.index(min(widths))] += 1
+    size = 8.0
+    char = size * 0.6
+    leading = 10.0
+    for row_index, row in enumerate(plain):
+        wrapped = [wrap_mono(row[c], widths[c] - 2) for c in range(columns)]
+        height = leading * max(len(item) for item in wrapped) + 5.0
+        pdf.need(height + 4)
+        top = pdf.y
+        if row_index == 0:
+            pdf.fill(MARGIN, top - height, capacity * char, height, 0.90)
+        x = MARGIN
+        for c in range(columns):
+            column_width = widths[c] * char
+            pdf.box(x, top - height, column_width, height)
+            font = "F5" if row_index == 0 else "F4"
+            for line_index, line in enumerate(wrapped[c]):
+                pdf.text(x + 3, top - 8.5 - line_index * leading, line, font, size)
+            x += column_width
+        pdf.space(height)
+    pdf.space(9)
+
+
+def convert(markdown, footer):
+    pdf = Pdf(footer)
+    lines = markdown.split("\n")
+    bullets = []
+    table = []
+    index = 0
+
+    def flush_bullets():
+        del bullets[:]
+        return None
+
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if not stripped:
+            for item in bullets:
+                render_bullet(pdf, item)
+            del bullets[:]
+            index += 1
+            continue
+        if stripped.startswith("|") and index + 1 < len(lines) and is_separator(lines[index + 1]):
+            for item in bullets:
+                render_bullet(pdf, item)
+            del bullets[:]
+            table = [cells(stripped)]
+            index += 2
+            while index < len(lines) and lines[index].strip().startswith("|"):
+                if not is_separator(lines[index]):
+                    table.append(cells(lines[index]))
+                index += 1
+            render_table(pdf, table)
+            continue
+        heading = re.match(r"^(#{1,3})\s+(.*)$", stripped)
+        if heading:
+            for item in bullets:
+                render_bullet(pdf, item)
+            del bullets[:]
+            level = len(heading.group(1))
+            text = heading.group(2)
+            if level == 1:
+                pdf.space(6)
+                pdf.need(34)
+                render_block(pdf, text, 16.5, 21.0, force_font="F2")
+                pdf.space(6)
+            elif level == 2:
+                pdf.space(9)
+                pdf.need(26)
+                render_block(pdf, text, 12.5, 16.5, force_font="F2")
+                pdf.space(2)
+            else:
+                pdf.space(5)
+                pdf.need(22)
+                render_block(pdf, text, 11.0, 15.0, force_font="F2")
+                pdf.space(1)
+            index += 1
+            continue
+        if stripped == "---":
+            for item in bullets:
+                render_bullet(pdf, item)
+            del bullets[:]
+            render_rule(pdf)
+            index += 1
+            continue
+        bullet = re.match(r"^[-*]\s+(.*)$", stripped)
+        if bullet:
+            bullets.append(bullet.group(1))
+            index += 1
+            continue
+        for item in bullets:
+            render_bullet(pdf, item)
+        del bullets[:]
+        render_block(pdf, stripped, 10.2, 13.4)
+        pdf.space(3)
+        index += 1
+    for item in bullets:
+        render_bullet(pdf, item)
+    return pdf
+
+
+def main():
+    source, target = sys.argv[1], sys.argv[2]
+    with open(source, encoding="utf-8") as handle:
+        markdown = handle.read()
+    title = os.path.basename(source)
+    for line in markdown.split("\n"):
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+    pages = convert(markdown, title).finish(target)
+    print("wrote %s — %d pages" % (target, pages))
+
+
 class Pdf:
     """Accumulates page content and writes the PDF on finish."""
 
@@ -253,3 +429,7 @@ class Pdf:
         with open(path, "wb") as handle:
             handle.write(out.encode("latin-1"))
         return total
+
+
+if __name__ == "__main__":
+    main()
