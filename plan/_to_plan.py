@@ -45,10 +45,6 @@ REPLACEMENTS = [
         "# Review and export",
         "# Status",
     ),
-    (
-        "What is open is listed above — three numbers (X, Y, the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.",
-        "Open: three numbers — X, Y and the talent deposit — and three document items: chapter 11, the G1 annexure and the revised buyer's showcase quote (CP1). Edit this file and it re-renders to HTML, DOCX and PDF.",
-    ),
 ]
 
 
