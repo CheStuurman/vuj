@@ -282,8 +282,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.path.startswith("/__save"):
             length = int(self.headers.get("Content-Length", 0))
             content = self.rfile.read(length)
-            base = self.path.split("?", 1)[1] if "?" in self.path else ""
+            base = ""
+            if "?" in self.path:
+                query = self.path.split("?", 1)[1]
+                if "base=" in query:
+                    base = query.split("base=", 1)[1]
             if base and base != str(SOURCE.stat().st_mtime_ns):
+                print("rejected stale save: base=%s current=%s" % (base, SOURCE.stat().st_mtime_ns))
+                sys.stdout.flush()
                 body = b"stale"
             else:
                 SOURCE.write_bytes(content)
