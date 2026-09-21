@@ -197,7 +197,9 @@ That timing is our intention, not a condition of the repayment. The moratorium r
 | Loan | R1,085,139.21 |
 | **Coverage** | **1.45×** |
 
-Two runs of trading cover the loan more than a third over. That capacity is not called on — under the 60-month terms the loan is serviced at R23,050.19 a month, and the capital that covers it stays in the business. Production runs ahead of selling, so Run 2 carries no production line — its garments are manufactured and paid for during Run 1. The salary and bank account fees begin in business Month 13 and fall outside both runs.
+Two runs of trading cover the loan close to one and a half times over. That capacity is not called on — under the 60-month terms the loan is serviced at R23,050.19 a month, and the capital that covers it stays in the business.
+
+Production runs ahead of selling, so Run 2 carries no production line — its garments are manufactured and paid for during Run 1. The salary and bank account fees begin in business Month 13 and fall outside both runs.
 
 ### 3.4 Service
 
