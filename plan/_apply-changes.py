@@ -6,6 +6,7 @@ Prints how many of each replacement landed, then reports leftovers that need
 hand-editing (any remaining X, media-asset or double-booking wording).
 """
 import pathlib
+import re
 
 PLAN = pathlib.Path("/Users/user/vuj/plan")
 FILES = sorted(PLAN.glob("0[1-6]-*.md"))
@@ -116,3 +117,40 @@ NUMBERS = [
     ("7.9%", "7.7%"),
     ("21% of a year's loan service", "22% of a year's loan service"),
 ]
+
+
+def apply():
+    counts = {old: 0 for old, _ in NUMBERS + PHRASES}
+    for path in FILES:
+        text = path.read_text(encoding="utf-8")
+        original = text
+        for old, new in NUMBERS + PHRASES:
+            hits = text.count(old)
+            if hits:
+                text = text.replace(old, new)
+                counts[old] += hits
+        if text != original:
+            path.write_text(text, encoding="utf-8")
+    applied = sum(counts.values())
+    missing = [old for old, hits in counts.items() if hits == 0]
+    print("replacements applied:", applied)
+    print("patterns with no hit:", len(missing))
+    for old in missing:
+        print("   no hit:", old[:110].replace("\n", "\\n"))
+
+
+def report():
+    print("\nleftovers to hand-edit")
+    found = 0
+    for path in FILES:
+        for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
+            if (re.search(r"(?<![\w])X(?![\w])", line) or "media-asset" in line
+                    or "two bookings" in line or "booked twice" in line):
+                found += 1
+                print("   {}:{}: {}".format(path.name, number, line.strip()[:140]))
+    print("leftover lines:", found)
+
+
+if __name__ == "__main__":
+    apply()
+    report()

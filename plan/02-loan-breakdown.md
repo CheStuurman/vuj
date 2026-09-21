@@ -1,23 +1,23 @@
 # FORMS CLOTHING — Loan breakdown and repayment schedule
 
-_Version v1 · 21 September 2026 · All figures at X = 0, where X is the media-asset creation day cost (see 04 — rulings and open items)._
+_Version v1 · 21 September 2026 · Figures final: facility R1,550,198.87 with no X — the media-asset creation day is withdrawn (see 04 — rulings and open items)._
 
 ## 3.1 Structure
 
 | | |
 |---|---|
-| Project cost | R1,621,698.87 + X |
+| Project cost | R1,545,198.87 |
 | Refundable breakages deposit — funded, repaid after the event | R5,000.00 |
-| **Facility** | **R1,626,698.87 + X** |
-| Non-repayable grant — 30% | R488,009.66 + 0.3X |
-| Repayable loan — 70% | R1,138,689.21 + 0.7X |
+| **Facility** | **R1,550,198.87** |
+| Non-repayable grant — 30% | R465,059.66 |
+| Repayable loan — 70% | R1,085,139.21 |
 | Interest | 5% fixed per annum |
 | Moratorium | the first 6 months from drawdown — R0, interest accruing |
-| Interest capitalised over it | R28,765.42 |
-| Balance when repayments begin | R1,167,454.63 |
-| Instalment | R24,187.68 a month, 54 payments, calendar months 7–60 |
-| **Total repaid** | **R1,306,134.63** |
-| **Total interest** | **R167,445.42** |
+| Interest capitalised over it | R27,412.64 |
+| Balance when repayments begin | R1,112,551.85 |
+| Instalment | R23,050.19 a month, 54 payments, calendar months 7–60 |
+| **Total repaid** | **R1,244,710.04** |
+| **Total interest** | **R159,570.83** |
 
 Previous facility, for comparison: project cost R1,488,198.87 · grant R446,459.66 · loan R1,041,739.21 · interest capitalised R26,316.28 · instalment R22,128.30 · total repaid R1,194,928.01 · total interest R153,188.80.
 
@@ -36,24 +36,24 @@ That timing is our intention, not a condition of the repayment. The moratorium r
 | Run 1 — sales less production, card fees and returns | R869,022.01 |
 | Run 2 — sales less card fees, returns and the production carried in Run 1 | R700,000.46 |
 | **Two runs** | **R1,569,022.47** |
-| Loan | R1,138,689.21 |
-| **Coverage** | **1.38×** |
+| Loan | R1,085,139.21 |
+| **Coverage** | **1.45×** |
 
-Two runs of trading cover the loan more than a third over. That capacity is not called on — under the 60-month terms the loan is serviced at R24,187.68 a month, and the capital that covers it stays in the business.
+Two runs of trading cover the loan more than a third over. That capacity is not called on — under the 60-month terms the loan is serviced at R23,050.19 a month, and the capital that covers it stays in the business.
 
 Production runs ahead of selling, so Run 2 carries no production line — its garments are manufactured and paid for during Run 1. The salary and bank account fees begin in business Month 13 and fall outside both runs.
 
 ## 3.4 Service
 
-R24,187.68 a month is **27% of the monthly contribution** from Month 13 (R88,540.73), and one run's contribution alone covers **35.9 months** of service. From Run 2 onwards the service is met from trading cash without drawing on the opening balance.
+R23,050.19 a month is **27% of the monthly contribution** from Month 13 (R88,540.73), and one run's contribution alone covers **37.7 months** of service. From Run 2 onwards the service is met from trading cash without drawing on the opening balance.
 
 ## 3.5 The capital retained
 
-By the end of Run 2 the business holds **R1,374,661.81**, against R1,393,453.06 on the previous facility. The comparison figure at 3.5 of the plan (R1,289,044.20) requires recomputation — its basis is not visible in the section.
+By the end of Run 2 the business holds **R1,384,899.26**, against R1,393,453.06 on the previous facility. The comparison figure at 3.5 of the plan (R1,289,044.20) requires recomputation — its basis is not visible in the section.
 
 ## 3.6 Repayment schedule — 54 instalments
 
-Moratorium: the first six months from drawdown, R0 paid, R28,765.42 of interest accrued and capitalised. **Instalments 1 to 54 fall in calendar months 7 to 60 — the full 60-month term.** The business-month column is counted from the launch intended in calendar month 4, so business Month 4 is calendar month 7 and business Month 57 is calendar month 60. Balance when repayments begin: **R1,167,454.63**.
+Moratorium: the first six months from drawdown, R0 paid, R27,412.64 of interest accrued and capitalised. **Instalments 1 to 54 fall in calendar months 7 to 60 — the full 60-month term.** The business-month column is counted from the launch intended in calendar month 4, so business Month 4 is calendar month 7 and business Month 57 is calendar month 60. Balance when repayments begin: **R1,112,551.85**.
 
 | # | Calendar month | Business month | Run | Payment | Interest | Capital | Balance left |
 |---|---|---|---|---|---|---|---|
@@ -113,7 +113,7 @@ Moratorium: the first six months from drawdown, R0 paid, R28,765.42 of interest 
 | 54 | 60 | 57 | 10 | R23,050.19 | R95.64 | R22,954.54 | R0.00 |
 | **TOTAL** | | | | **R1,244,710.04** | **R132,158.19** | **R1,112,551.85** | **R0.00** |
 
-Interest inside the instalments R138,680.00, plus R28,765.42 capitalised over the moratorium — **total cost of the money R167,445.42**. The instalment is level at R24,187.68 and the loan clears to the rand in calendar month 60 — the end of the term, business Month 57.
+Interest inside the instalments R132,158.19, plus R27,412.64 capitalised over the moratorium — **total cost of the money R159,570.83**. The instalment is level at R23,050.19 and the loan clears to the rand in calendar month 60 — the end of the term, business Month 57.
 
 ## 3.7 Run funding mechanism
 
@@ -121,4 +121,4 @@ Unchanged — no run is ordered until the previous run's sales have earned its f
 
 ---
 
-**Provisional.** This schedule is computed at X = 0. Each 0.7X of additional loan raises the instalment by (0.7X ÷ 1,138,689.21) × 24,187.68, and raises the capitalised interest and total interest proportionally. Regenerate when X is confirmed.
+**Final.** The schedule is computed on the loan of R1,085,139.21 and the facility of R1,550,198.87, with no X — the media-asset creation day is withdrawn. Re-run `plan/_model.py` if any tranche figure changes.
