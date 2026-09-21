@@ -180,7 +180,7 @@ No run is ordered until the previous run's sales have earned its full production
 
 The unit economics are price and cost driven, and are set out in the plan at 4.1 to 4.4. Two lines move with the restructure:
 
-- **Marketing, 4.2** — where the plan reads "nil in Year 1": the showcase and the first media-asset wave are the acquisition spend; the wave is created in Tranche 2 and funded from the facility.
+- **Marketing, 4.2** — where the plan reads "nil in Year 1": the buyer's showcase, including the models booked for it, is the acquisition spend. There is no separate media-asset budget.
 - **Break-even, 4.4** — 193 garments becomes **198 garments**, on fixed costs of R506,432.14 divided by a contribution of R2,497.40 a garment. On the basis where both legs are absorbed the figure is **204**.
 
 ---
