@@ -8,51 +8,50 @@
 
 ### 1.1 Allocation
 
-FORMS CLOTHING requests **R51,050.32** as its initial funding requirement. This is the first of four tranches of a **R1,550,198.87** facility. The balance is drawn only as each next stage is contracted and confirmed, and the initial request is the smallest of the four.
+FORMS CLOTHING requests **R135,301.12** as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
 
 | Expense | Initial |
 |---|---|
 | Samples | R6,449.70 |
 | Fabric, trims and labels | R31,272.18 |
+| Manufacturing and cutting | R49,300.00 |
+| Equipment | R34,950.80 |
 | Minimum cash float | R13,328.44 |
-| **INITIAL FUNDING REQUIRED** | **R51,050.32** |
+| **INITIAL FUNDING REQUIRED** | **R135,301.12** |
 
-The initial request funds the first run into retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed.
+The initial request funds the first run into retail stores — sample sets, the fabric, trims and labels for the 340-garment first run, the manufacturing and cutting of that run, and the equipment, which is held in storage — together with a R13,328.44 float so that the business holds cash from its first day of trading. The equipment and the making of the collection are funded up front so the run can be manufactured the moment the fabric is receipted.
 
 ### 1.2 Summary
 
 **How the business operates.** FORMS CLOTHING designs and manufactures women's clothing collections in runs, places each run into retail stores on the existing commission terms and sells direct through its own online store, built by the owner. No run is ordered until the sales of the run before it have earned the next run's production cost, so stock never accumulates and cash is never committed ahead of demand. The first run makes **340 garments**; the second and every run after it makes **256**. A seasonal buyer's showcase as the acquisition engine is produced and staged before buyers, press and the trade as a runway event. It carries R1,198,397.75, the largest single line of the facility.
 
-**The facility.** R1,550,198.87, drawn in four tranches, each released against a signed stage. Only the initial request of R51,050.32 is drawn up front. Neither the venue nor the showcase production supplier requires a booking deposit to start: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
+**The facility.** R1,550,198.87, drawn in three tranches, each released against a signed stage. The initial request of R135,301.12 carries the whole of the first run — samples, fabric, manufacturing and equipment — and is drawn up front. Neither the venue nor the showcase production supplier requires an initial deposit: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|
-| 1 | On approval of the funding agreement | Samples; fabric, trims and labels; minimum cash float | R51,050.32 |
-| 2 | On placement of the manufacturing order | Manufacturing and cutting; equipment, held in storage | R84,250.80 |
-| 3 | On signed venue booking and production agreement | Venue deposit; refundable breakages deposit; production deposit; second talent booking deposit | R709,948.88 |
-| 4 | On confirmation and delivery, ahead of the event | Venue balance; production balance; second talent booking settlement | R704,948.87 |
+| 1 | On approval of the funding agreement | Samples; fabric, trims and labels; manufacturing and cutting; equipment, held in storage; minimum cash float | R135,301.12 |
+| 2 | On signed venue booking and production agreement | Venue deposit; refundable breakages deposit; production deposit; model booking deposit for the buyer's showcase | R709,948.88 |
+| 3 | On confirmation and delivery, ahead of the event | Venue balance; production balance; model booking settlement | R704,948.87 |
 | **Facility** | | | **R1,550,198.87** |
 
 ### 1.3 Balances to be paid
 
 | Balance | Amount | Payable |
 |---|---|---|
-| **Tranche 2** — manufacturing and cutting R49,300.00 · equipment R34,950.80 | R84,250.80 | On placement of the manufacturing order |
-| **Tranche 3** — venue deposit R67,500.00 · refundable breakages R5,000.00 · production deposit R599,198.88 · model booking deposit R38,250.00 | R709,948.88 | On signed venue booking and production agreement |
-| **Tranche 4** — venue balance R67,500.00 · production balance R599,198.87 · model booking settlement R38,250.00 | R704,948.87 | On delivery confirmation, ahead of the event |
-| Initial request — drawn on approval | R51,050.32 | Signed funding agreement |
+| **Tranche 2** — venue deposit R67,500.00 · refundable breakages R5,000.00 · production deposit R599,198.88 · model booking deposit R38,250.00 | R709,948.88 | On signed venue booking and production agreement |
+| **Tranche 3** — venue balance R67,500.00 · production balance R599,198.87 · model booking settlement R38,250.00 | R704,948.87 | On delivery confirmation, ahead of the event |
+| Initial request — samples, fabric, manufacturing and cutting, equipment, float | R135,301.12 | Signed funding agreement |
 | **FACILITY** | **R1,550,198.87** | |
 
-Of the R1,550,198.87 facility, R51,050.32 is requested up front. The remaining **R1,499,148.55** is payable only against the signed stages above.
+Of the R1,550,198.87 facility, R135,301.12 is requested up front. The remaining **R1,414,897.75** is payable only against the signed stages above.
 
 ### 1.4 Loan and grant split
 
 | Tranche | Amount | Loan 70% | Grant 30% |
 |---|---|---|---|
-| 1 | R51,050.32 | R35,735.22 | R15,315.10 |
-| 2 | R84,250.80 | R58,975.56 | R25,275.24 |
-| 3 | R709,948.88 | R496,964.22 | R212,984.66 |
-| 4 | R704,948.87 | R493,464.21 | R211,484.66 |
+| 1 | R135,301.12 | R94,710.78 | R40,590.34 |
+| 2 | R709,948.88 | R496,964.22 | R212,984.66 |
+| 3 | R704,948.87 | R493,464.21 | R211,484.66 |
 | **Total** | **R1,550,198.87** | **R1,085,139.21** | **R465,059.66** |
 
 ### 1.5 Repayment terms
@@ -79,16 +78,15 @@ Of the R1,550,198.87 facility, R51,050.32 is requested up front. The remaining *
 
 ### 1.7 Release conditions
 
-- **Tranche 1** — funding agreement signed.
-- **Tranche 2** — fabric and samples receipted; manufacturing order placed; equipment supplier confirmation, goods held in storage.
-- **Tranche 3** — signed venue booking (De Arend, January 2027), signed production agreement and the model booking for the buyer's showcase.
-- **Tranche 4** — delivery confirmation and venue confirmation of the event date; released ahead of the event day.
+- **Tranche 1** — funding agreement signed; fabric and samples receipted; manufacturing order placed; equipment supplier confirmation, goods held in storage.
+- **Tranche 2** — signed venue booking (De Arend, January 2027), signed production agreement and the model booking for the buyer's showcase.
+- **Tranche 3** — delivery confirmation and venue confirmation of the event date; released ahead of the event day.
 
 At every drawdown the payments made equal the amount drawn, leaving a closing balance of **R13,328.44** — the business holds its float throughout. After the event the R5,000 breakages deposit is repaid, taking closing cash to R18,328.44.
 
 ### 1.8 Ability to repay, in brief
 
-Trading begins at the end of Tranche 2, once the first garments are placed into two retail stores under existing commission terms — no rental, no fit-out, no store capital. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**, with no growth — the business services the loan out of trading, breaks even at 198 garments a run, and closes year 1 with R1,384,899.26 in cash, rising to R4,597,595.75 by year 5 after all loan service has been paid.
+Trading begins once the first garments of the first run are placed into retail stores under the existing commission terms — no rental, no fit-out, no store capital. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**, with no growth — the business services the loan out of trading, breaks even at 198 garments a run, and closes year 1 with R1,384,899.26 in cash, rising to R4,597,595.75 by year 5 after all loan service has been paid.
 
 **Owner contribution** — the online store is built by the owner, and bank charges through launch (R225) are funded by the owner.
 
@@ -104,10 +102,9 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 
 | Point | Drawdown | Payments | Closing |
 |---|---|---|---|
-| Tranche 1 | R51,050.32 | R37,721.88 | R13,328.44 |
-| Tranche 2 | R84,250.80 | R84,250.80 | R13,328.44 |
-| Tranche 3 | R709,948.88 | R709,948.88 | R13,328.44 |
-| Tranche 4 | R704,948.87 | R704,948.87 | R13,328.44 |
+| Tranche 1 | R135,301.12 | R121,972.68 | R13,328.44 |
+| Tranche 2 | R709,948.88 | R709,948.88 | R13,328.44 |
+| Tranche 3 | R704,948.87 | R704,948.87 | R13,328.44 |
 | Run 1 | breakages deposit repaid R5,000.00 | — | R18,328.44 |
 
 Each tranche is released against a signed stage — the funding agreement, the manufacturing order, the venue and production agreements, delivery confirmation — and each tranche funds exactly its own payments. Nothing is drawn ahead of the obligation it settles. The year-by-year cash flow — opening cash, funding, sales, costs, loan service and closing cash — is at chapter 5.
@@ -129,7 +126,7 @@ Minimum cash is **R13,328.44**, rising to **R18,328.44** in Run 1 when the break
 
 ### 2.4 Trading start
 
-Trading begins at the end of Tranche 2, once the first garments are placed into the two stores. The first sales receipts fall at that point, and the year-1 sales line gains them accordingly.
+Trading begins once the first garments of the first run are placed into the stores. The first sales receipts fall at that point, and the year-1 sales line gains them accordingly.
 
 ---
 
@@ -156,7 +153,7 @@ Trading begins at the end of Tranche 2, once the first garments are placed into 
 
 We request the moratorium in full: no payment of any kind falls due in the six months following drawdown. The first instalment is payable in the seventh month, and the 54 instalments that follow run to month 60 — the full term, with nothing brought forward.
 
-Our intention is to be trading by the end of the second drawdown: fabric and samples bought, the collection manufactured and placed into the two stores, the deposits paid, and the showcase staged before the first instalment falls due. Business months are counted from the launch intended in calendar month 4, so calendar month 7 is business Month 4 and calendar month 60 is business Month 57. Business Months 1 to 3 fall inside the moratorium and carry no payment. That timing is our intention, not a condition of the repayment — the moratorium runs its full six months either way.
+Our intention is to be trading well inside the moratorium: fabric and samples bought and the collection manufactured from the first drawdown, the garments placed into the stores, and the deposits paid and the showcase staged before the first instalment falls due. Business months are counted from the launch intended in calendar month 4, so calendar month 7 is business Month 4 and calendar month 60 is business Month 57. Business Months 1 to 3 fall inside the moratorium and carry no payment. That timing is our intention, not a condition of the repayment — the moratorium runs its full six months either way.
 
 ### 3.3 Two runs cover the loan
 
@@ -172,7 +169,7 @@ Two runs of trading cover the loan more than a third over. That capacity is not 
 
 ### 3.4 Service
 
-R23,050.19 a month is **27% of the monthly contribution** from Month 13 (R88,540.73), and one run's contribution alone covers **37.7 months** of service. From Run 2 onwards the service is met from trading cash without drawing on the opening balance.
+R23,050.19 a month is **26% of the monthly contribution** from Month 13 (R88,540.73), and one run's contribution alone covers **37.7 months** of service. From Run 2 onwards the service is met from trading cash without drawing on the opening balance.
 
 ### 3.5 The capital retained
 
@@ -331,6 +328,6 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 ## STATUS
 
-This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the four tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
+This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
 
 What is open is listed above — two numbers (Y and the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.
