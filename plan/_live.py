@@ -74,12 +74,18 @@ function save() {
   if (!text.trim()) { stamp('not saved: the editor is empty'); return; }
   dirty = false;
   stamp('saving...');
-  fetch('/__save', {method: 'POST', body: text})
+  fetch('/__save?base=' + encodeURIComponent(baseVersion || ''), {method: 'POST', body: text})
     .then(function (r) { return r.text(); })
-    .then(function () {
+    .then(function (result) {
+      if (result === 'stale') {
+        stamp('not saved: the file changed elsewhere - reloading this pane');
+        sourceSeen = null;
+        reloadFromDisk();
+        return;
+      }
       stamp('saved ' + new Date().toLocaleTimeString() + ' - preview follows');
       fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); })
-        .then(function (v) { sourceSeen = v; });
+        .then(function (v) { sourceSeen = v; baseVersion = v; });
       setTimeout(function () {
         try { preview.contentWindow.location.reload(); } catch (e) {}
       }, 900);
@@ -153,11 +159,14 @@ function reloadFromDisk() {
     var caret = editor.selectionStart;
     editor.value = text;
     try { editor.setSelectionRange(caret, caret); } catch (e) {}
+    fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); })
+      .then(function (v) { sourceSeen = v; baseVersion = v; });
     stamp('reloaded from disk ' + new Date().toLocaleTimeString() + ' (' + text.length + ' characters)');
   }).catch(function () {});
 }
 
 var sourceSeen = null;
+var baseVersion = null;
 setInterval(function () {
   fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); }).then(function (v) {
     if (sourceSeen === null) { sourceSeen = v; return; }
@@ -174,7 +183,7 @@ fetch('/__source', {cache: 'no-store'})
     if (!editor.value) { editor.value = text; }
     stamp('loaded ' + text.length + ' characters');
     fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); })
-      .then(function (v) { sourceSeen = v; });
+      .then(function (v) { sourceSeen = v; baseVersion = v; });
   })
   .catch(function () { stamp('could not load the source file'); });
 </script>
@@ -272,8 +281,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path.startswith("/__save"):
             length = int(self.headers.get("Content-Length", 0))
-            SOURCE.write_bytes(self.rfile.read(length))
-            body = b"ok"
+            content = self.rfile.read(length)
+            base = self.path.split("?", 1)[1] if "?" in self.path else ""
+            if base and base != str(SOURCE.stat().st_mtime_ns):
+                body = b"stale"
+            else:
+                SOURCE.write_bytes(content)
+                body = b"ok"
             self.send_response(200)
             self.send_header("Content-Type", "text/plain")
             self.send_header("Content-Length", str(len(body)))
