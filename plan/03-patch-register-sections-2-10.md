@@ -47,9 +47,28 @@ Notes: Year 1 gains the end-of-T2 receipts and possibly garments, which needs th
 - **6.3** — unchanged.
 - **6.4** — "break-even moves from 193 garments a year to 199" becomes **"from 203 to 209"**.
 
-## 7. Growth case — order-funded
+## 7. Growth case — order-funded (re-run on the new loan service)
 
-Opening balance **−R18,791.27** (R1,393,453.06 → R1,374,661.81) and each run's loan service **+R12,356.28** (+R6,178.31 in the closing run). Re-run the table on those two changes; indicative Run 10 closing ≈ **R6.77m** against R6,792,746.20.
+Basis: the opening balance falls **R18,791.27** (R1,393,453.06 → R1,374,661.81), each run block's loan service rises **R12,356.28** (R132,769.80 → R145,126.08) and the closing block **R6,178.33** (R66,384.71 → R72,563.04).
+
+| Run | Units | Sales | Production carried | Loan service | Closing cash |
+|---|---|---|---|---|---|
+| Run 3 | 256 | R734,606.46 | R66,828.36 | R145,126.08 | R1,754,617.81 |
+| Run 4 | 282 | R809,214.93 | R73,463.80 | R145,126.08 | R2,199,032.18 |
+| Run 5 | 310 | R889,562.52 | R80,810.18 | R145,126.08 | R2,712,662.73 |
+| Run 6 | 341 | R978,518.77 | R88,867.50 | R145,126.08 | R3,303,001.63 |
+| Run 7 | 375 | R1,076,083.69 | R97,872.74 | R145,126.08 | R3,977,304.11 |
+| Run 8 | 413 | R1,185,126.83 | R107,588.92 | R145,126.08 | R4,745,796.72 |
+| Run 9 | 454 | R1,302,778.65 | R118,253.02 | R145,126.08 | R5,615,734.69 |
+| Run 10 | 499 | R1,431,908.69 | R118,253.02 | R72,563.04 | **R6,681,282.64** |
+
+| By year | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|
+| Closing cash | R2,199,032.18 | R3,303,001.63 | R4,745,796.72 | R6,681,282.64 |
+
+Each run still grows 10% — from 256 garments to 499 — and **no additional capital is requested**. Growth is funded by the sales of the run before it, on the same discipline as 3.7: the production carried in each run rises with the size of the next, and the trigger scales with it — 27 garments sold for a 282-garment run, against 22 for a 256.
+
+Against the base case's **R4,536,171.16**, the growth case closes **R2,145,111.48 higher** (the plan's R2,145,111.65 comparison is unchanged in substance). The base case holds volume flat deliberately. **This is what the plan looks like if reorder behaviour holds at launch scale, and it is the answer to why the base case makes 256 rather than 340.**
 
 ## 8. Run allocation — the dead-stock control
 

@@ -54,4 +54,4 @@ _Version v1 · 21 September 2026 · Companion to 01 (funding request and tranche
 | **CP1** | Revised buyer's showcase quote |
 | Corrected De Arend quotation | Received — R140,000, of which R5,000 refundable. File it with the submission |
 | Studio agreement | No longer required — the in-kind media-asset route is withdrawn |
-| Model re-runs | Sections 2.1, 5.1 (end-of-T2 receipts), 7 (growth case), 3.6 (once X is known) |
+| Model re-runs | Sections 2.1 and 5.1 (end-of-T2 receipts) and 3.6 (once X is known). The growth case at 7 has been re-run on the new loan service — indicative figures in 03 |
