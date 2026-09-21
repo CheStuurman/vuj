@@ -1,6 +1,6 @@
 # FORMS CLOTHING — Patch register: sections 2 and 4–10
 
-_Version v1 · 21 September 2026 · Sections 1 and 3 are restated in full in 01 and 02. This file carries the changes to apply to the narrative plan for the remaining sections, at the facility of R1,550,198.87._
+_Version v2 · 21 September 2026 · Sections 1 and 3 are restated in full in 01 and 02. This file carries the changes to apply to the narrative plan for the remaining sections, at the facility of R1,550,198.87._
 
 ## 2. Cash flow
 
@@ -49,7 +49,7 @@ Notes: Year 1 gains the end-of-T2 receipts and possibly garments, which needs th
 
 ## 7. Growth case — order-funded (re-run on the new loan service)
 
-Basis: the opening balance rises **R10,237.45** (R1,374,661.81 → R1,384,899.26) and each run block's loan service falls **R6,824.94** (R145,126.08 → R138,301.14), the closing block **R3,412.47** (R72,563.04 → R69,150.57).
+Basis: the opening balance rises **R10,237.45** (R1,384,899.26 → R1,384,899.26) and each run block's loan service falls **R6,824.94** (R138,301.14 → R138,301.14), the closing block **R3,412.47** (R69,150.57 → R69,150.57).
 
 | Run | Units | Sales | Production carried | Loan service | Closing cash |
 |---|---|---|---|---|---|

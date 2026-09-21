@@ -1,6 +1,6 @@
 # FORMS CLOTHING — Initial funding request and drawdown tranches
 
-_Version v1 · 21 September 2026 · Figures final: facility R1,550,198.87 with no X — the media-asset creation day is withdrawn (see 04 — rulings and open items)._
+_Version v2 · 21 September 2026 · Figures final: facility R1,550,198.87 with no X — the media-asset creation day is withdrawn (see 04 — rulings and open items)._
 
 ## 1.1 Allocation — Tranche 1: the initial funding request
 

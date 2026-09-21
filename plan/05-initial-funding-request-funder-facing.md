@@ -78,7 +78,7 @@ Trading begins at the end of Tranche 2, once the first garments are placed into 
 
 ## Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. Every line is quantified and the facility is final at R1,550,198.87; there is no media-asset day in the budget.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87 — there is no media-asset day in the budget.
 
 ## To be finalised before submission
 

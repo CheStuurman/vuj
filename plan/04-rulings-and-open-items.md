@@ -1,6 +1,6 @@
 # FORMS CLOTHING — Rulings and open items
 
-_Version v1 · 21 September 2026 · Companion to 01 (funding request and tranches), 02 (loan breakdown) and 03 (patch register)._
+_Version v2 · 21 September 2026 · Companion to 01 (funding request and tranches), 02 (loan breakdown) and 03 (patch register)._
 
 ## Rulings taken — 21 September 2026
 

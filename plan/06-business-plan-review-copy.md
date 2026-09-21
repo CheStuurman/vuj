@@ -90,7 +90,7 @@ Trading begins at the end of Tranche 2, once the first garments are placed into 
 
 ## 1.9 Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. Every line is quantified and the facility is final at R1,550,198.87; there is no media-asset day in the budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87 — there is no media-asset day in the budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
 
 ---
 
@@ -283,7 +283,7 @@ Content outstanding.
 | R-4 | **Four tranches replace the "set-up" phases.** "Set-up" now refers only to the venue set-up on the eve of the event | Sections 1 and 2 |
 | R-5 | Manufacturing and cutting paid in full in **T2**; equipment purchased in **T2 and held in storage** | T2 |
 | R-6 | Talent — the same agency and models — is **booked once, for the buyer's showcase**: booked in T3 and settled in T4 | Talent R76,500 |
-| R-7 | The **media-asset creation day is funded from the facility**; the owner's in-kind studio route is withdrawn | T2, plus X |
+| R-7 | The **media-asset creation day is withdrawn entirely** — no media-asset budget, no X in the facility and no studio booking | T2 reduced by R76,500 |
 | R-8 | **Trading begins at the end of T2** | Revenue timing, sections 2 and 5 |
 | R-9 | The two-store placement is covered by the **existing commission terms** | Section 10 |
 | R-10 | The **online store is built by the owner**; bank charges through launch are owner-funded (R225) | Funding sources |
@@ -298,7 +298,6 @@ Content outstanding.
 
 | Item | What is needed | What it moves |
 |---|---|---|
-| **X** | Media-asset creation day cost — studio and gear rental, plus any catering, transport, props, hair and makeup | T2, project cost, loan (0.7X), instalment, capitalised interest |
 | **Y** | Courier Guy and DHL delivery accounts — amount, and whether it draws the R13,328.44 float or sits as its own T2 cost | Contingency or T2 |
 | Talent deposit % | Confirm 50% or give the rate | T3 / T4 split only |
 | **H10** | Itemisation of the R1,198,397.75 production budget | Section 1 and 4 detail |
@@ -323,7 +322,7 @@ Content outstanding.
 
 | Exhibit | What it is | Status |
 |---|---|---|
-| A | Repayment schedule — 54 instalments | Computed at X = 0; regenerates when X is confirmed |
+| A | Repayment schedule — 54 instalments | Computed on the loan of R1,085,139.21; re-runs from `plan/_model.py` |
 | B | Equipment quotation, EST 1675 — R34,950.80 | On file |
 | C | Venue quotation, De Arend — R140,000, of which R5,000 refundable | On file |
 | D | Showcase production costing — R1,198,397.75 | On file; itemisation outstanding |
@@ -336,4 +335,4 @@ Content outstanding.
 
 This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the four tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
 
-What is open is listed above — three numbers (X, Y, the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.
+What is open is listed above — two numbers (Y and the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.
