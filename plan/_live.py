@@ -78,6 +78,8 @@ function save() {
     .then(function (r) { return r.text(); })
     .then(function () {
       stamp('saved ' + new Date().toLocaleTimeString() + ' - preview follows');
+      fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); })
+        .then(function (v) { sourceSeen = v; });
       setTimeout(function () {
         try { preview.contentWindow.location.reload(); } catch (e) {}
       }, 900);
@@ -145,11 +147,34 @@ function followPreview() {
 
 preview.addEventListener('load', followPreview);
 
+function reloadFromDisk() {
+  fetch('/__source', {cache: 'no-store'}).then(function (r) { return r.text(); }).then(function (text) {
+    if (dirty) { return; }
+    var caret = editor.selectionStart;
+    editor.value = text;
+    try { editor.setSelectionRange(caret, caret); } catch (e) {}
+    stamp('reloaded from disk ' + new Date().toLocaleTimeString() + ' (' + text.length + ' characters)');
+  }).catch(function () {});
+}
+
+var sourceSeen = null;
+setInterval(function () {
+  fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); }).then(function (v) {
+    if (sourceSeen === null) { sourceSeen = v; return; }
+    if (v === sourceSeen) { return; }
+    if (dirty) { stamp('the file changed on disk - your typing is kept; Cmd+S overwrites it'); return; }
+    sourceSeen = v;
+    reloadFromDisk();
+  }).catch(function () {});
+}, 1200);
+
 fetch('/__source', {cache: 'no-store'})
   .then(function (r) { return r.text(); })
   .then(function (text) {
     if (!editor.value) { editor.value = text; }
     stamp('loaded ' + text.length + ' characters');
+    fetch('/__sourceversion', {cache: 'no-store'}).then(function (r) { return r.text(); })
+      .then(function (v) { sourceSeen = v; });
   })
   .catch(function () { stamp('could not load the source file'); });
 </script>
@@ -211,6 +236,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             body = SOURCE.read_text(encoding="utf-8").encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.startswith("/__sourceversion"):
+            try:
+                body = str(SOURCE.stat().st_mtime_ns).encode()
+            except FileNotFoundError:
+                body = b"0"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
