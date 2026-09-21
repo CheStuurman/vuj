@@ -17,15 +17,15 @@ FORMS CLOTHING requests **R51,050.32** as its initial funding requirement. This 
 | Minimum cash float | R13,328.44 |
 | **INITIAL FUNDING REQUIRED** | **R51,050.32** |
 
-The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
+The initial request funds the first run into retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed.
 
 ### 1.2 Summary
 
-**How the business operates.** FORMS CLOTHING designs and manufactures in runs, places each run into two retail stores on the existing commission terms — no rental, no fit-out, no store capital — and sells direct through its own online store, built by the owner. Production is order-funded: no run is ordered until the sales of the run before it have earned the next run's production cost, so stock never accumulates and cash is never committed ahead of demand. The first run makes **340 garments**; the second and every run after it makes **256**. Trading begins at the end of Tranche 2, when the first garments are placed into the stores.
+**How the business operates.** FORMS CLOTHING designs and manufactures in runs, places each run into two retail stores on the existing commission terms and sells direct through its own online store, built by the owner. No run is ordered until the sales of the run before it have earned the next run's production cost, so stock never accumulates and cash is never committed ahead of demand. The first run makes **340 garments**; the second and every run after it makes **256**. 
 
-**The buyer's showcase.** The showcase is the acquisition engine — a produced runway event staged before buyers, press and the trade, with the models booked once for it, at De Arend in January 2027. It carries R1,198,397.75, the largest single line of the facility, and is funded in Tranches 3 and 4.
+**The buyer's showcase.** The showcase is the acquisition engine — a produced runway event staged before buyers, press and the trade. It carries R1,198,397.75, the largest single line of the facility.
 
-**The facility.** R1,550,198.87, drawn in four tranches, each released against a signed stage. Only the initial request of R51,050.32 is drawn up front. Neither the venue nor the showcase production supplier requires an initial deposit: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
+**The facility.** R1,550,198.87, drawn in four tranches, each released against a signed stage. Only the initial request of R51,050.32 is drawn up front. The production requires an initial deposit to be agreed: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|

@@ -34,6 +34,128 @@ INJECT = """<script>
 </body>"""
 
 
+EDITOR = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>LIVE — FORMS CLOTHING plan editor</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: -apple-system, Helvetica, sans-serif; }
+  #wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  #left { display: flex; flex-direction: column; border-right: 1px solid #ccc; min-width: 0; }
+  #bar { padding: 7px 10px; background: #f4f4f4; border-bottom: 1px solid #ddd; font-size: 12px; color: #333; }
+  #status { float: right; color: #666; }
+  button { font-size: 12px; margin-left: 8px; }
+  textarea { flex: 1; border: 0; padding: 12px; font: 12.5px/1.55 ui-monospace, Menlo, monospace;
+             resize: none; outline: none; white-space: pre-wrap; overflow-wrap: break-word;
+             overflow-y: auto; overflow-x: hidden; }
+  iframe { border: 0; width: 100%; height: 100%; }
+</style></head>
+<body>
+<div id="wrap">
+  <div id="left">
+    <div id="bar">
+      <button id="build">Build DOCX + PDF</button>
+      <span id="status"></span>
+      <div style="margin-top:4px"><b>LIVE</b> · <b>LEFT — type here</b> (07-business-plan.md) · it saves itself · <b>RIGHT — the live plan</b></div>
+    </div>
+    <textarea id="editor" spellcheck="false"></textarea>
+  </div>
+  <iframe id="preview" src="/FORMS-CLOTHING-business-plan.html"></iframe>
+</div>
+<script>
+var editor = document.getElementById('editor');
+var status = document.getElementById('status');
+var timer = null;
+var dirty = false;
+
+function stamp(text) { if (status) { status.textContent = text; } }
+
+function save() {
+  if (!dirty) { return; }
+  var text = editor.value;
+  if (!text.trim()) { stamp('not saved: the editor is empty'); return; }
+  dirty = false;
+  stamp('saving...');
+  fetch('/__save', {method: 'POST', body: text})
+    .then(function (r) { return r.text(); })
+    .then(function () {
+      stamp('saved ' + new Date().toLocaleTimeString() + ' - preview follows');
+      setTimeout(function () {
+        try { preview.contentWindow.location.reload(); } catch (e) {}
+      }, 900);
+    })
+    .catch(function () { dirty = true; stamp('save failed - is the server still running?'); });
+}
+
+editor.addEventListener('input', function () {
+  dirty = true;
+  clearTimeout(timer);
+  timer = setTimeout(save, 700);
+});
+
+document.addEventListener('keydown', function (event) {
+  if ((event.metaKey || event.ctrlKey) && event.key === 's') {
+    event.preventDefault();
+    clearTimeout(timer);
+    save();
+  }
+});
+
+var build = document.getElementById('build');
+if (build) {
+  build.addEventListener('click', function () {
+    stamp('building DOCX and PDF, about 20 seconds...');
+    fetch('/__render', {method: 'POST'})
+      .then(function (r) { return r.text(); })
+      .then(function (t) { stamp('build ' + t + ' at ' + new Date().toLocaleTimeString()); })
+      .catch(function () { stamp('build failed'); });
+  });
+}
+
+var preview = document.getElementById('preview');
+var syncing = false;
+
+function proportions() {
+  var max = editor.scrollHeight - editor.clientHeight;
+  var win = null;
+  try { win = preview.contentWindow; } catch (e) { win = null; }
+  if (!win || !win.document || !win.document.documentElement) { return null; }
+  var winMax = win.document.documentElement.scrollHeight - win.innerHeight;
+  if (max <= 0 || winMax <= 0) { return null; }
+  return { max: max, winMax: winMax, win: win };
+}
+
+editor.addEventListener('scroll', function () {
+  var p = proportions();
+  if (!p || syncing) { return; }
+  syncing = true;
+  p.win.scrollTo(0, (editor.scrollTop / p.max) * p.winMax);
+  setTimeout(function () { syncing = false; }, 120);
+});
+
+function followPreview() {
+  var p = proportions();
+  if (!p) { return; }
+  p.win.scrollTo(0, (editor.scrollTop / p.max) * p.winMax);
+  p.win.addEventListener('scroll', function () {
+    if (syncing) { return; }
+    syncing = true;
+    editor.scrollTop = (p.win.scrollY / p.winMax) * p.max;
+    setTimeout(function () { syncing = false; }, 120);
+  });
+}
+
+preview.addEventListener('load', followPreview);
+
+fetch('/__source', {cache: 'no-store'})
+  .then(function (r) { return r.text(); })
+  .then(function (text) {
+    if (!editor.value) { editor.value = text; }
+    stamp('loaded ' + text.length + ' characters');
+  })
+  .catch(function () { stamp('could not load the source file'); });
+</script>
+</body></html>"""
+
+
 def rebuild():
     result = subprocess.run(
         [sys.executable, str(PLAN / "_md2html.py"), str(SOURCE), str(TARGET)],
@@ -76,6 +198,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if self.path.startswith("/edit"):
+            body = EDITOR.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.startswith("/__source"):
+            body = SOURCE.read_text(encoding="utf-8").encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path.startswith(PAGE):
             try:
                 html = TARGET.read_text(encoding="utf-8")
@@ -91,6 +231,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         super().do_GET()
+
+    def do_POST(self):
+        if self.path.startswith("/__save"):
+            length = int(self.headers.get("Content-Length", 0))
+            SOURCE.write_bytes(self.rfile.read(length))
+            body = b"ok"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.startswith("/__render"):
+            result = subprocess.run([str(PLAN / "render.sh")], capture_output=True, text=True)
+            body = ("ok" if result.returncode == 0 else "failed").encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send_error(404)
 
     def log_message(self, *args):
         pass
