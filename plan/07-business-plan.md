@@ -127,7 +127,23 @@ Each tranche is released against a signed stage and funds exactly its own paymen
 
 Minimum cash is **R13,328.44**, rising to **R18,328.44** in Run 1 when the breakages deposit is repaid. The refund is credited to contingency, not treated as income.
 
-### 2.3 Loan service carried in the cash flow
+### 2.3 Assumptions
+
+| | |
+|---|---|
+| Shelf price | R3,299.99 including VAT · R2,869.56 excluding VAT |
+| Sales plan | Run 1 — 340 garments, 17 styles × 5 sizes × 4 units a size · Runs 2–10 — 256 garments, replenishment of what has sold · 100% sell-through |
+| Basket | 1 garment an order · R120 shipping charged to the customer |
+| Returns | 28% of units returned and resold · provision R35 an order |
+| Set-up and launch | manufacturing is funded in Tranche 1, so the collection can be cut as soon as the fabric is receipted · trading within 3 months of the first drawdown · business months are counted from the launch, so calendar month 7 is business Month 4 |
+| Facility | **R1,550,198.87** in three tranches — R135,301.12 on approval · R709,948.88 on the venue and production agreements · R704,948.87 on delivery |
+| Loan | **R1,085,139.21** at 5% fixed per annum · 60 months · first 6 months R0, interest accruing and capitalised, R27,412.64 · opening balance R1,112,551.85 · instalment **R23,050.19** from business Month 4, the seventh month from drawdown · total repaid R1,244,710.04 |
+| Grant | R465,059.66, 30% of the facility, not repayable |
+| Clearing rate | Run 1 — 56.7 a month · thereafter 42.7 a month |
+| Volume tolerance | breaks even at **198** garments a year in steady state — **39%** of the 512 modelled |
+| Order-only from | Month 13 — production runs only against orders |
+
+### 2.4 Loan service carried in the cash flow
 
 | Year | Instalments | Loan service |
 |---|---|---|
@@ -138,7 +154,7 @@ Minimum cash is **R13,328.44**, rising to **R18,328.44** in Run 1 when the break
 | Year 5 | 9 | R207,451.67 |
 | **Total** | **54** | **R1,244,710.04** |
 
-### 2.4 Trading start
+### 2.5 Trading start
 
 Trading begins once the first garments of the first run are placed into the stores. The first sales receipts fall at that point, and the year-1 sales line gains them accordingly.
 
