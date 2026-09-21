@@ -25,7 +25,7 @@ The initial request funds the first run into retail stores — sample sets, the 
 
 **How the business operates.** FORMS CLOTHING designs and manufactures women's clothing collections in runs, places each run into retail stores on the existing commission terms and sells direct through its own online store, built by the owner. No run is ordered until the sales of the run before it have earned the next run's production cost, so stock never accumulates and cash is never committed ahead of demand. The first run makes **340 garments**; the second and every run after it makes **256**. A seasonal buyer's showcase as the acquisition engine is produced and staged before buyers, press and the trade as a runway event. It carries R1,198,397.75, the largest single line of the facility.
 
-The facility. R1,550,198.87, drawn in three tranches, each released against a signed stage. The initial request of R135,301.12 carries the whole of the first run — samples, fabric, manufacturing and equipment — and is drawn up front. Neither the venue nor the showcase production supplier requires an initial deposit: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
+**The facility.** R1,550,198.87, drawn in three tranches, each released against a signed stage. The initial request of R135,301.12 carries the whole of the first run — samples, fabric, manufacturing and equipment — and is drawn up front. Neither the venue nor the showcase production supplier requires an initial deposit: the venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event — and the showcase production deposit is carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|
@@ -328,6 +328,6 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 ## STATUS
 
-This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the four tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
+This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
 
 What is open is listed above — two numbers (Y and the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.
