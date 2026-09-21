@@ -19,11 +19,9 @@ FORMS CLOTHING requests **R51,050.32** as its initial funding requirement. This 
 
 The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
 
-### 1.2 No deposit is required to start
+### 1.2 Summary
 
-Neither the venue nor the showcase production supplier requires an initial deposit. The venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event. The showcase production is R1,198,397.75, with the deposit carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
-
-### 1.3 Facility at a glance
+The facility of **R1,550,198.87** is drawn in four tranches, each released against a signed stage, and only the initial request of R51,050.32 is drawn up front. Neither the venue nor the showcase production supplier requires an initial deposit. The venue is confirmed at R135,000 plus a **refundable** R5,000 breakages deposit — R140,000, payable in full before the event. The showcase production is R1,198,397.75, with the deposit carried in Tranche 3 as the business's own commitment to secure the supplier. The R5,000 is repaid after the event and credited to contingency. It is not income.
 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|
@@ -32,6 +30,18 @@ Neither the venue nor the showcase production supplier requires an initial depos
 | 3 | On signed venue booking and production agreement | Venue deposit; refundable breakages deposit; production deposit; second talent booking deposit | R709,948.88 |
 | 4 | On confirmation and delivery, ahead of the event | Venue balance; production balance; second talent booking settlement | R704,948.87 |
 | **Facility** | | | **R1,550,198.87** |
+
+### 1.3 Balances to be paid
+
+| Balance | Amount | Payable |
+|---|---|---|
+| **Tranche 2** — manufacturing and cutting R49,300.00 · equipment R34,950.80 | R84,250.80 | On placement of the manufacturing order |
+| **Tranche 3** — venue deposit R67,500.00 · refundable breakages R5,000.00 · production deposit R599,198.88 · model booking deposit R38,250.00 | R709,948.88 | On signed venue booking and production agreement |
+| **Tranche 4** — venue balance R67,500.00 · production balance R599,198.87 · model booking settlement R38,250.00 | R704,948.87 | On delivery confirmation, ahead of the event |
+| Initial request — drawn on approval | R51,050.32 | Signed funding agreement |
+| **FACILITY** | **R1,550,198.87** | |
+
+Of the R1,550,198.87 facility, R51,050.32 is requested up front. The remaining **R1,499,148.55** is payable only against the signed stages above.
 
 ### 1.4 Loan and grant split
 
@@ -88,7 +98,7 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 
 ## 2. CASH FLOW
 
-### 2.1 Drawdown sequence
+### 2.1 Cash flow table
 
 | Point | Drawdown | Payments | Closing |
 |---|---|---|---|
@@ -98,7 +108,7 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 | Tranche 4 | R704,948.87 | R704,948.87 | R13,328.44 |
 | Run 1 | breakages deposit repaid R5,000.00 | — | R18,328.44 |
 
-Each tranche is released against a signed stage — the funding agreement, the manufacturing order, the venue and production agreements, delivery confirmation — and each tranche funds exactly its own payments. Nothing is drawn ahead of the obligation it settles.
+Each tranche is released against a signed stage — the funding agreement, the manufacturing order, the venue and production agreements, delivery confirmation — and each tranche funds exactly its own payments. Nothing is drawn ahead of the obligation it settles. The year-by-year cash flow — opening cash, funding, sales, costs, loan service and closing cash — is at chapter 5.
 
 ### 2.2 Minimum cash
 
