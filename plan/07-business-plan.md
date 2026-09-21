@@ -160,14 +160,14 @@ Trading begins once the first garments of the first run are placed into the stor
 
 ---
 
-## 3. THE LOAN
+## 3. REPAYMENT
 
 ### 3.1 Structure
 
 | | |
 |---|---|
 | Project cost | R1,545,198.87 |
-|  |
+| Refundable breakages deposit — funded, repaid after the event | R5,000.00 |
 | **Facility** | **R1,550,198.87** |
 | Non-repayable grant — 30% | R465,059.66 |
 | Repayable loan — 70% | R1,085,139.21 |
@@ -181,9 +181,11 @@ Trading begins once the first garments of the first run are placed into the stor
 
 ### 3.2 Moratorium
 
-We request the moratorium in full: no payment of any kind falls due in the six months following drawdown. The first instalment is payable in the seventh month, and the 54 instalments that follow run to month 60 — the full term, with nothing brought forward.
+We request the moratorium in full: **no payment of any kind falls due in the six months following drawdown.** The first instalment is payable in the seventh month from drawdown, and the 54 instalments that follow run to month 60 — the full term, with nothing brought forward.
 
-Our intention is to be trading well inside the moratorium: fabric and samples bought and the collection manufactured from the first drawdown, the garments placed into the stores, and the deposits paid and the showcase staged before the first instalment falls due. Business months are counted from the launch intended in calendar month 4, so calendar month 7 is business Month 4 and calendar month 60 is business Month 57. Business Months 1 to 3 fall inside the moratorium and carry no payment. That timing is our intention, not a condition of the repayment — the moratorium runs its full six months either way.
+Our intention is to be trading within three months of drawdown: the collection cut from the first drawdown, the venue and production deposits paid, the showcase staged, and the first orders shipping in the fourth month. **The business months in the cash flow and in the schedule at 3.6 are counted from that launch, so calendar month 7 is business Month 4, and calendar month 60 is business Month 57.** Months 4, 5 and 6 of the calendar — business Months 1, 2 and 3 — fall inside the moratorium and carry no payment.
+
+That timing is our intention, not a condition of the repayment. The moratorium runs its full six months and the first payment falls in the seventh month from drawdown either way.
 
 ### 3.3 Two runs cover the loan
 
