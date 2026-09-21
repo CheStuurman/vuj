@@ -45,7 +45,7 @@ The initial request funds the first run into retail stores — sample sets, the 
 
 Of the R1,550,198.87 facility, R135,301.12 is requested up front. The remaining **R1,414,897.75** is payable only against the signed stages above.
 
-The venue and production balances can be negotiated where needed: **no agreement is signed before Tranche 2**. These companies have been selected to show industry rates, and the plan is budgeted at those rates — any saving negotiated before signature passes through to the facility.
+The venue and production balances can be negotiated where needed: **no agreement is signed before Tranche 2**. These companies have been selected to show industry rates, and the plan is budgeted at those rates — any saving negotiated before signature is held by the facility.
 
 ### 1.4 Loan and grant split
 
@@ -88,13 +88,13 @@ At every drawdown the payments made equal the amount drawn, leaving a closing ba
 
 ### 1.8 Ability to repay, in brief
 
-Trading begins once the first garments of the first run are placed into retail stores under the existing commission terms — no rental, no fit-out, no store capital. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**, with no growth — the business services the loan out of trading, breaks even at 198 garments a run, and closes year 1 with R1,384,899.26 in cash, rising to R4,597,595.75 by year 5 after all loan service has been paid.
+Trading begins once the first garments of the first run are placed into retail stores under the existing commission terms. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**. The business services the loan out of trading, breaks even at 198 garments a run, and closes year 1 with R1,379,899.20 in cash, rising to R4,592,595.45 by year 5 after all loan service has been paid.
 
-**Owner contribution** — the online store is built by the owner, and bank charges through launch (R225) are funded by the owner.
+
 
 ### 1.9 Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87 — there is no media-asset day in the budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87 — media-asset are billed into production budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
 
 ---
 
@@ -102,14 +102,26 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 
 ### 2.1 Cash flow table
 
-| Point | Drawdown | Payments | Closing |
-|---|---|---|---|
-| Tranche 1 | R135,301.12 | R121,972.68 | R13,328.44 |
-| Tranche 2 | R709,948.88 | R709,948.88 | R13,328.44 |
-| Tranche 3 | R704,948.87 | R704,948.87 | R13,328.44 |
-| Run 1 | breakages deposit repaid R5,000.00 | — | R18,328.44 |
+| Period | Opening | Receipts | Payments | Closing |
+|---|---|---|---|---|
+| **Tranche 1** — drawdown on approval | R0 | R135,301.12 | Inventory — samples R6,449.70 · fabric, trims and labels R31,272.18 · manufacturing and cutting R49,300.00 · equipment R34,950.80 | R13,328.44 |
+| **Tranche 2** — venue and production secured | R13,328.44 | R709,948.88 | Venue deposit R67,500.00 · refundable breakages R5,000.00 · production deposit R599,198.88 · model booking deposit R38,250.00 | R13,328.44 |
+| **Tranche 3** — delivery confirmed | R13,328.44 | R704,948.87 | Venue balance R67,500.00 · production balance R599,198.87 · model booking settlement R38,250.00 | R13,328.44 |
+| **Showcase and launch** | R13,328.44 | Breakages deposit refunded R5,000.00 | — | R18,328.44 |
+| Run 1 — Months 1–6 | R18,328.44 | Sales R975,649.22 | Rebuild R60,666.11 · Card processing R34,061.10 · Returns provision R11,900.00 · Loan service 3 × R23,050.19 = R69,150.57 | R818,199.88 |
+| Run 2 — Months 7–12 | R818,199.88 | Orders R734,606.47 | Card processing R25,646.01 · Returns provision R8,960.00 · Loan service 6 × R23,050.19 = R138,301.14 | R1,379,899.20 |
+| Run 3 — Months 13–18 | R1,379,899.20 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R1,772,842.41 |
+| Run 4 — Months 19–24 | R1,772,842.41 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,165,785.62 |
+| Run 5 — Months 25–30 | R2,165,785.62 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,558,728.83 |
+| Run 6 — Months 31–36 | R2,558,728.83 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,951,672.04 |
+| Run 7 — Months 37–42 | R2,951,672.04 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,344,615.25 |
+| Run 8 — Months 43–48 | R3,344,615.25 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,737,558.46 |
+| Run 9 — Months 49–54 | R3,737,558.46 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R4,130,501.67 |
+| Run 10 — Months 55–60 | R4,130,501.67 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 3 × R23,050.19 = R69,150.57, closing the loan | R4,592,595.45 |
 
-Each tranche is released against a signed stage — the funding agreement, the manufacturing order, the venue and production agreements, delivery confirmation — and each tranche funds exactly its own payments. Nothing is drawn ahead of the obligation it settles. The year-by-year cash flow — opening cash, funding, sales, costs, loan service and closing cash — is at chapter 5.
+**Run 1 is the launch allocation** — 17 styles across five sizes at four units a size, 20 a style, 340 in all. That is the allocation the manufacturing agreement prices. **Runs 2 onward are replenishment:** the business manufactures what it has sold, and the base case holds that volume flat deliberately. The growth case at 7 shows the result if it grows. Volume is not what makes the repayment safe — **the plan breaks even at 198 garments a year against the 596 it models in year 1 and 512 a year after that.**
+
+Each tranche is released against a signed stage and funds exactly its own payments; nothing is drawn ahead of the obligation it settles. The year-by-year cash flow is at chapter 5.
 
 ### 2.2 Minimum cash
 
@@ -139,7 +151,7 @@ Trading begins once the first garments of the first run are placed into the stor
 | | |
 |---|---|
 | Project cost | R1,545,198.87 |
-| Refundable breakages deposit — funded, repaid after the event | R5,000.00 |
+|  |
 | **Facility** | **R1,550,198.87** |
 | Non-repayable grant — 30% | R465,059.66 |
 | Repayable loan — 70% | R1,085,139.21 |
@@ -175,7 +187,7 @@ R23,050.19 a month is **26% of the monthly contribution** from Month 13 (R88,540
 
 ### 3.5 The capital retained
 
-By the end of Run 2 the business holds **R1,384,899.26**.
+By the end of Run 2 the business holds **R1,379,899.20**.
 
 ### 3.6 Repayment schedule
 
@@ -202,21 +214,21 @@ The unit economics are price and cost driven, and are set out in the plan at 4.1
 |---|---|---|---|---|---|
 | Runs | 1–2 | 3–4 | 5–6 | 7–8 | 9–10 |
 | Garments | 596 | 512 | 512 | 512 | 512 |
-| Opening cash | R0 | R1,384,899.26 | R2,170,785.74 | R2,956,672.23 | R3,742,558.72 |
+| Opening cash | R0 | R1,379,899.20 | R2,165,785.62 | R2,951,672.04 | R3,737,558.46 |
 | Funding received | R1,550,198.87 | — | — | — | — |
-| Sales | R1,710,255.69 + end-of-T2 receipts | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 |
+| Sales | R1,710,255.69 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 |
 | Breakages deposit refund | +R5,000.00 | — | — | — | — |
-| Set-up and showcase | −R1,531,870.43 | — | — | — | — |
+| Set-up and showcase | −R1,536,870.43 | — | — | — | — |
 | Production | −R60,666.11 | −R121,332.22 | −R121,332.22 | −R121,332.22 | −R121,332.22 |
 | Card processing | −R59,707.11 | −R51,292.02 | −R51,292.02 | −R51,292.02 | −R51,292.02 |
 | Returns provision | −R20,860.00 | −R17,920.00 | −R17,920.00 | −R17,920.00 | −R17,920.00 |
 | Bank account fees | — | −R180.00 | −R180.00 | −R180.00 | −R180.00 |
 | Founder's salary | — | −R216,000.00 | −R216,000.00 | −R216,000.00 | −R216,000.00 |
 | Loan service | −R207,451.67 | −R276,602.23 | −R276,602.23 | −R276,602.23 | −R207,451.67 |
-| **Total payments** | **−R1,890,792.77** | **−R696,976.40** | **−R696,976.40** | **−R696,976.40** | **−R624,413.27** |
-| **Closing cash** | **R1,384,899.26** | **R2,170,785.74** | **R2,956,672.23** | **R3,742,558.72** | **R4,597,595.75** |
+| **Total payments** | **−R1,885,555.32** | **−R683,326.47** | **−R683,326.47** | **−R683,326.47** | **−R614,175.91** |
+| **Closing cash** | **R1,379,899.20** | **R2,165,785.62** | **R2,951,672.04** | **R3,737,558.46** | **R4,592,595.45** |
 
-Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. Funding of R1,550,198.87 against set-up and showcase of R1,531,870.43 leaves the R13,328.44 float and the refundable R5,000 deposit. Year 1 gains the end-of-T2 receipts, and its closing balance depends on the per-period split of those receipts, which is being completed.
+Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. Funding of R1,550,198.87 against set-up and showcase of R1,536,870.43 leaves the R13,328.44 float, and the refunded R5,000 breakages deposit takes Run 1's opening to R18,328.44. These totals are the per-period table at 2.1, added up.
 
 ---
 
@@ -235,20 +247,20 @@ The base case deliberately holds volume after the launch run — 340 garments in
 
 | Run | Units | Sales | Production carried | Loan service | Closing cash |
 |---|---|---|---|---|---|
-| Run 3 | 256 | R734,606.46 | R66,828.36 | R138,301.14 | R1,771,680.22 |
-| Run 4 | 282 | R809,214.93 | R73,463.80 | R138,301.14 | R2,222,919.55 |
-| Run 5 | 310 | R889,562.52 | R80,810.18 | R138,301.14 | R2,743,375.07 |
-| Run 6 | 341 | R978,518.77 | R88,867.50 | R138,301.14 | R3,340,538.93 |
-| Run 7 | 375 | R1,076,083.69 | R97,872.74 | R138,301.14 | R4,021,666.38 |
-| Run 8 | 413 | R1,185,126.83 | R107,588.92 | R138,301.14 | R4,796,983.95 |
-| Run 9 | 454 | R1,302,778.65 | R118,253.02 | R138,301.14 | R5,673,746.88 |
-| Run 10 | 499 | R1,431,908.69 | R118,253.02 | R69,150.57 | **R6,742,707.32** |
+| Run 3 | 256 | R734,606.46 | R66,828.36 | R138,301.14 | R1,766,680.16 |
+| Run 4 | 282 | R809,214.93 | R73,463.80 | R138,301.14 | R2,217,919.49 |
+| Run 5 | 310 | R889,562.52 | R80,810.18 | R138,301.14 | R2,738,375.01 |
+| Run 6 | 341 | R978,518.77 | R88,867.50 | R138,301.14 | R3,335,538.87 |
+| Run 7 | 375 | R1,076,083.69 | R97,872.74 | R138,301.14 | R4,016,666.32 |
+| Run 8 | 413 | R1,185,126.83 | R107,588.92 | R138,301.14 | R4,791,983.89 |
+| Run 9 | 454 | R1,302,778.65 | R118,253.02 | R138,301.14 | R5,668,746.82 |
+| Run 10 | 499 | R1,431,908.69 | R118,253.02 | R69,150.57 | **R6,737,707.26** |
 
 | By year | Year 2 | Year 3 | Year 4 | Year 5 |
 |---|---|---|---|---|
-| Closing cash | R2,222,919.55 | R3,340,538.93 | R4,796,983.95 | R6,742,707.32 |
+| Closing cash | R2,217,919.49 | R3,335,538.87 | R4,791,983.89 | R6,737,707.26 |
 
-Against the base case's **R4,597,595.75**, the growth case closes **R2,145,111.57 higher**. The base case does not depend on growth to service the loan: it makes 340 garments in Run 1 and 256 a run from there, and the loan is covered on that basis alone.
+Against the base case's **R4,592,595.45**, the growth case closes **R2,145,111.81 higher**. The base case does not depend on growth to service the loan: it makes 340 garments in Run 1 and 256 a run from there, and the loan is covered on that basis alone.
 
 ---
 
