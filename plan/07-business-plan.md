@@ -17,7 +17,7 @@ FORMS CLOTHING requests **R51,050.32** as its initial funding requirement. This 
 | Minimum cash float | R13,328.44 |
 | **INITIAL FUNDING REQUIRED** | **R51,050.32** |
 
-The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for a 256-garment run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
+The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
 
 ### 1.2 No deposit is required to start
 
@@ -77,13 +77,13 @@ At every drawdown the payments made equal the amount drawn, leaving a closing ba
 
 ### 1.8 Ability to repay, in brief
 
-Trading begins at the end of Tranche 2, once the first garments are placed into two retail stores under existing commission terms — no rental, no fit-out, no store capital. On the base case, which holds volume flat at 256 garments a run and assumes no growth, the business services the loan out of trading, breaks even at 203 garments a run, and closes year 1 with R1,374,661.81 in cash, rising to R4,536,171.16 by year 5 after all loan service has been paid.
+Trading begins at the end of Tranche 2, once the first garments are placed into two retail stores under existing commission terms — no rental, no fit-out, no store capital. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**, with no growth — the business services the loan out of trading, breaks even at 203 garments a run, and closes year 1 with R1,374,661.81 in cash, rising to R4,536,171.16 by year 5 after all loan service has been paid.
 
 **Owner contribution** — the online store is built by the owner, and bank charges through launch (R225) are funded by the owner.
 
 ### 1.9 Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 256-garment run. The only line not yet quantified is the media-asset creation day, stated as X, so the facility is presented as R1,626,698.87 + X. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The only line not yet quantified is the media-asset creation day, stated as X, so the facility is presented as R1,626,698.87 + X. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
 
 ---
 
@@ -206,7 +206,7 @@ The unit economics are price and cost driven, and are set out in the plan at 4.1
 | **Total payments** | **−R1,967,292.77 − X** | **−R696,976.40** | **−R696,976.40** | **−R696,976.40** | **−R624,413.27** |
 | **Closing cash** | **R1,374,661.81** | **R2,146,898.37** | **R2,919,134.93** | **R3,691,371.49** | **R4,536,171.16** |
 
-The funding and set-up lines both carry X and net to zero within the facility. Year 1 gains the end-of-T2 receipts, and its closing balance depends on the per-period split of those receipts, which is being completed.
+Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. The funding and set-up lines both carry X and net to zero within the facility. Year 1 gains the end-of-T2 receipts, and its closing balance depends on the per-period split of those receipts, which is being completed.
 
 ---
 
@@ -221,7 +221,7 @@ The funding and set-up lines both carry X and net to zero within the facility. Y
 
 ## 7. GROWTH CASE — ORDER-FUNDED
 
-The base case holds volume flat deliberately. This is what the plan looks like if reorder behaviour holds at launch scale: each run grows 10%, from 256 garments to 499, and **no additional capital is requested** — growth is funded by the sales of the run before it, on the same discipline as 3.7. The production carried in each run rises with the size of the next, and the trigger scales with it — 27 garments sold for a 282-garment run, against 22 for a 256.
+The base case deliberately holds volume after the launch run — 340 garments in Run 1, 256 in Run 2 and 256 a run from there. This is what the plan looks like if reorder behaviour holds at launch scale: each run grows 10%, from 256 garments in Run 3 to 499 by Run 10, and **no additional capital is requested** — growth is funded by the sales of the run before it, on the same discipline as 3.7. The production carried in each run rises with the size of the next, and the trigger scales with it — 27 garments sold for a 282-garment run, against 22 for a 256.
 
 | Run | Units | Sales | Production carried | Loan service | Closing cash |
 |---|---|---|---|---|---|
@@ -238,7 +238,7 @@ The base case holds volume flat deliberately. This is what the plan looks like i
 |---|---|---|---|---|
 | Closing cash | R2,199,032.18 | R3,303,001.63 | R4,745,796.72 | R6,681,282.64 |
 
-Against the base case's **R4,536,171.16**, the growth case closes **R2,145,111.48 higher**. This is also the answer to why the base case makes 256 garments rather than 340: the plan does not depend on growth to service the loan.
+Against the base case's **R4,536,171.16**, the growth case closes **R2,145,111.48 higher**. The base case does not depend on growth to service the loan: it makes 340 garments in Run 1 and 256 a run from there, and the loan is covered on that basis alone.
 
 ---
 
@@ -314,7 +314,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | B | Equipment quotation, EST 1675 — R34,950.80 | On file |
 | C | Venue quotation, De Arend — R140,000, of which R5,000 refundable | On file |
 | D | Showcase production costing — R1,198,397.75 | On file; itemisation outstanding |
-| E | Manufacturing, cutting, fabric and trims costings, 256-garment run | On file |
+| E | Manufacturing, cutting, fabric and trims costings — 340-garment first run and the 256-garment runs | On file |
 | F | Buyer's showcase quote | Renewal outstanding |
 
 ---

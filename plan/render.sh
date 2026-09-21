@@ -4,16 +4,20 @@
 set -e
 cd "$(dirname "$0")"
 MD="${1:-07-business-plan.md}"
-BASE="${MD%.md}"
+BASE="${2:-FORMS-CLOTHING-business-plan}"
 
 python3 _md2html.py "$MD" "export/$BASE.html"
 textutil -convert docx -output "export/$BASE.docx" "export/$BASE.html"
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless=new --disable-gpu --no-first-run \
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Chrome headless does not always exit on its own — bound the wait.
+"$CHROME" --headless=new --disable-gpu --no-first-run \
   --user-data-dir=/tmp/cpdf-render --virtual-time-budget=8000 \
   --no-pdf-header-footer \
   --print-to-pdf="$PWD/export/$BASE.pdf" \
-  "file://$PWD/export/$BASE.html" >/dev/null 2>&1
+  "file://$PWD/export/$BASE.html" >/dev/null 2>&1 &
+CHROME_PID=$!
+sleep 20
+kill "$CHROME_PID" 2>/dev/null || true
 
-ls -la "export/$BASE".html "export/$BASE".docx "export/$BASE".pdf
+ls -la "export/$BASE.html" "export/$BASE.docx" "export/$BASE.pdf"
 echo "Rendered. Refresh the Chrome tab to see the changes."

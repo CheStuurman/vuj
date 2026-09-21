@@ -13,7 +13,7 @@ FORMS CLOTHING requests **R51,050.32** as its initial funding requirement. This 
 | Minimum cash float | R13,328.44 |
 | **INITIAL FUNDING REQUIRED** | **R51,050.32** |
 
-The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for a 256-garment run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
+The initial request funds the two inputs that put the first run into two retail stores — sample sets, and the fabric, trims and labels for the 340-garment first run — together with a R13,328.44 float so that the business holds cash from its first day of trading. Nothing further is ordered until the fabric and samples are receipted and the manufacturing order is placed, which is the condition for Tranche 2.
 
 ## No deposit is required to start
 
@@ -73,13 +73,13 @@ At every drawdown the payments made equal the amount drawn, leaving a closing ba
 
 ## Ability to repay, in brief
 
-Trading begins at the end of Tranche 2, once the first garments are placed into two retail stores under existing commission terms — no rental, no fit-out, no store capital. On the base case, which holds volume flat at 256 garments a run and assumes no growth, the business services the loan out of trading, breaks even at 203 garments a run, and closes year 1 with R1,374,661.81 in cash, rising to R4,536,171.16 by year 5 after all loan service has been paid.
+Trading begins at the end of Tranche 2, once the first garments are placed into two retail stores under existing commission terms — no rental, no fit-out, no store capital. On the base case — **340 garments in the first run, 256 in the second and 256 a run from there**, with no growth — the business services the loan out of trading, breaks even at 203 garments a run, and closes year 1 with R1,374,661.81 in cash, rising to R4,536,171.16 by year 5 after all loan service has been paid.
 
 **Owner contribution** — the online store is built by the owner, and bank charges through launch (R225) are funded by the owner.
 
 ## Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 256-garment run. The only line not yet quantified is the media-asset creation day, stated as X, so the facility is presented as R1,626,698.87 + X.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The only line not yet quantified is the media-asset creation day, stated as X, so the facility is presented as R1,626,698.87 + X.
 
 ## To be finalised before submission
 

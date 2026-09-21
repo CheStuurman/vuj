@@ -68,7 +68,7 @@ Basis: the opening balance falls **R18,791.27** (R1,393,453.06 → R1,374,661.81
 
 Each run still grows 10% — from 256 garments to 499 — and **no additional capital is requested**. Growth is funded by the sales of the run before it, on the same discipline as 3.7: the production carried in each run rises with the size of the next, and the trigger scales with it — 27 garments sold for a 282-garment run, against 22 for a 256.
 
-Against the base case's **R4,536,171.16**, the growth case closes **R2,145,111.48 higher** (the plan's R2,145,111.65 comparison is unchanged in substance). The base case holds volume flat deliberately. **This is what the plan looks like if reorder behaviour holds at launch scale, and it is the answer to why the base case makes 256 rather than 340.**
+Against the base case's **R4,536,171.16**, the growth case closes **R2,145,111.48 higher** (the plan's R2,145,111.65 comparison is unchanged in substance). The base case deliberately makes no growth after the launch run — **340 garments in Run 1, 256 in Run 2 and 256 a run from there**. This is what the plan looks like if reorder behaviour holds at launch scale.
 
 ## 8. Run allocation — the dead-stock control
 
