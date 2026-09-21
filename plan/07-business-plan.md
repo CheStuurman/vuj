@@ -141,7 +141,7 @@ Minimum cash is **R13,328.44**, rising to **R18,328.44** in Run 1 when the break
 | Grant | R465,059.66, 30% of the facility, not repayable |
 | Clearing rate | Run 1 — 56.7 a month · thereafter 42.7 a month |
 | Volume tolerance | breaks even at **198** garments a year in steady state — **39%** of the 512 modelled |
-| Order-only from | Month 13 — production runs only against orders |
+| Steady state from | Month 13 — salary begins and production runs only against orders |
 
 ### 2.4 Loan service carried in the cash flow
 
