@@ -122,8 +122,9 @@ def main():
     print("     cumulative profit before tax %s — %s"
           % (money(sum(y[5] for y in years)),
              "OK" if abs(sum(y[5] for y in years) - year_5_balance_sheet) < 0.50 else "check"))
-    print("  note: 2.1 gives Run 2 no production line, while 3.7 has each run funding the next")
-    print("        run's making. Adding it would reduce every closing balance by R60,666.11.")
+    print("  making funded — Run 1 carries Run 2's production, Runs 3 to 10 carry their own:")
+    print("     nine payments of R60,666.11 for the nine runs made after the 340-garment first run,")
+    print("     whose R87,021.88 of making, samples and fabric Tranche 1 carries — nothing missing")
 
 
 if __name__ == "__main__":

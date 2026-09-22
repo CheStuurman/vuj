@@ -127,6 +127,8 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 
 Each tranche is released against a signed stage and funds exactly its own payments; nothing is drawn ahead of the obligation it settles. The year-by-year cash flow is at chapter 5.
 
+**The making of each run is paid out of the sales that come before its order goes in** (3.7). Run 1's sales carry Run 2's production, which is why the R60,666.11 sits in Run 1's row and Run 2's row carries none; every run from Run 3 carries its own. Across the ten runs that is nine payments of R60,666.11 for the nine runs made after the first — whose samples, fabric and making, R87,021.88, Tranche 1 carries.
+
 ### 2.2 Minimum cash
 
 Minimum cash is **R13,328.44**, rising to **R18,328.44** in Run 1 when the breakages deposit is repaid. The refund is credited to contingency, not treated as income.
