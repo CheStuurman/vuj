@@ -48,6 +48,9 @@ HEAD = """<!DOCTYPE html>
   a { color: #0f7a45; text-decoration: underline; text-underline-offset: 3px; }
   a:hover { color: #0b5c33; }
   footer a { font-weight: 600; }
+  .statement { background: #ffffff; border: 1px solid #cdebd9; border-radius: 8px;
+               padding: 6px 24px 18px; }
+  .statement p { line-height: 1.65; }
   footer { margin-top: 40px; font-size: 13px; color: #3d6b52; line-height: 1.7; }
 </style></head><body><div class="wrap">
 <h1>FORMS CLOTHING (PTY) LTD</h1>
@@ -89,18 +92,24 @@ def listing(folder, heading):
     return "<h2>%s</h2>\n<ul>%s</ul>\n" % (heading, rows)
 
 
+def statement_body():
+    text = (PLAN / "FOUNDER.md").read_text(encoding="utf-8")
+    lines = [line for line in text.splitlines() if not line.startswith("# ")]
+    return md_to_html("\n".join(lines))
+
+
 def index_html():
     parts = [HEAD]
+    parts.append('<h2>Founder&rsquo;s statement</h2>\n')
+    parts.append('<div class="statement">%s</div>\n' % statement_body())
     parts.append("<h2>The plan</h2>\n")
     parts.append(card(FILES[0], "Business plan &mdash; PDF",
-                      "The document to read or print. Open this one first."))
+                      "The document to read or print."))
     parts.append(card(FILES[1], "Business plan &mdash; browsable",
                       "The same plan as a web page, with the tables and figures.", alt=True))
     parts.append(card(FILES[2], "Business plan &mdash; editable",
                       "Word format, if you prefer to work in the document.", alt=True))
-    parts.append("<h2>Founder statement</h2>\n")
-    parts.append(card("founder.html", "Founder's statement",
-                      "Why this business, what is already in place, and what the money does."))
+    parts.append("<h2>The director</h2>\n")
     parts.append(card("cv.html", "Curriculum vitae",
                       "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
     parts.append(card("director.html", "The director, against this plan",
