@@ -142,6 +142,7 @@ def main():
     year_closing = [run_closing[1], run_closing[3], run_closing[5], run_closing[7], run_closing[9]]
     year_opening = [0.0] + year_closing[:4]
 
+    year_receipts = [FACILITY + year_sales[0] + REFUND] + year_sales[1:]
     lines = ["| | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |", "|---|---|---|---|---|---|",
              "| Runs | 1–2 | 3–4 | 5–6 | 7–8 | 9–10 |",
              "| Garments | 596 | 512 | 512 | 512 | 512 |",
@@ -149,6 +150,7 @@ def main():
              "| Funding received | " + money(FACILITY) + " | — | — | — | — |",
              "| Sales | " + " | ".join(money(v) for v in year_sales) + " |",
              "| Breakages deposit refund | +" + money(REFUND) + " | — | — | — | — |",
+             "| **Total receipts** | " + " | ".join("**{}**".format(money(v)) for v in year_receipts) + " |",
              "| Set-up and showcase | −" + money(T1_PAID + T2_PAID + T3_PAID) + " | — | — | — | — |",
              "| Production | " + " | ".join("−" + money(v) for v in year_production) + " |",
              "| Card processing | " + " | ".join("−" + money(v) for v in year_card) + " |",

@@ -361,6 +361,7 @@ Every level of the plan is covered, and each test is stated so it can be checked
 | Funding received | R1,550,198.87 | — | — | — | — |
 | Sales | R1,710,255.69 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 |
 | Breakages deposit refund | +R5,000.00 | — | — | — | — |
+| **Total receipts** | **R3,265,454.56** | **R1,469,212.94** | **R1,469,212.94** | **R1,469,212.94** | **R1,469,212.94** |
 | Set-up and showcase | −R1,536,870.43 | — | — | — | — |
 | Production | −R60,666.11 | −R121,332.22 | −R121,332.22 | −R121,332.22 | −R121,332.22 |
 | Card processing | −R59,707.11 | −R51,292.02 | −R51,292.02 | −R51,292.02 | −R51,292.02 |
@@ -371,7 +372,7 @@ Every level of the plan is covered, and each test is stated so it can be checked
 | **Total payments** | **−R1,885,555.32** | **−R683,326.47** | **−R683,326.47** | **−R683,326.47** | **−R614,175.91** |
 | **Closing cash** | **R1,379,899.20** | **R2,165,785.62** | **R2,951,672.04** | **R3,737,558.46** | **R4,592,595.45** |
 
-Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. Funding of R1,550,198.87 against set-up and showcase of R1,536,870.43 leaves the R13,328.44 float, and the refunded R5,000 breakages deposit takes Run 1's opening to R18,328.44. These totals are the per-period table at 2.1, added up.
+Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. Funding of R1,550,198.87 against set-up and showcase of R1,536,870.43 leaves the R13,328.44 float, and the refunded R5,000 breakages deposit takes Run 1's opening to R18,328.44. Total receipts are the funding, the sales and the refund; the closing balances are the Run 2, 4, 6, 8 and 10 closings from 2.1, which is why year 1's rows foot to R1,379,899.24 against a stated close of R1,379,899.20 — four cents of rounding.
 
 ---
 
