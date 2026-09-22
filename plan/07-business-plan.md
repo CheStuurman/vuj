@@ -688,7 +688,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | **H10** | Itemisation of the R1,198,397.75 production budget — the itemised pages of the supplier quote | Section 1 and 4 detail |
 | **N5** | Both-legs rows of the returns table — final once the parcel rate at Y is known | Section 6.4 |
 | **Z3 / Z4** | Supplier tax invoices; De Arend's VAT number on the invoice. De Arend is believed VAT-registered, which puts about R17,608.70 of input VAT inside the R135,000 hire, with no VAT on the refundable R5,000. Recovery requires the business itself to be VAT-registered, which the plan's ex-VAT and incl-VAT pricing already assumes | VAT recovery, if the business is registered |
-| Grant cap | Confirm the 30% is a percentage and not a capped rand amount — on this facility R465,059.66 | Loan / grant split |
+| Grant cap | SEDFA's published caps are far below the plan's 30%: TREP's grant is capped at **R100,000** and SEMSP's at **20% of the amount, R310,039.77** on this facility; the Youth Challenge Fund does not publish its grant share. Confirm the programme and its split in writing | Loan / grant split — and the instalment, coverage and closing cash |
 
 ## OPEN ITEMS — DOCUMENTS
 

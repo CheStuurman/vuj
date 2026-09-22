@@ -42,7 +42,24 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 - The plan's rulings table was synced to this register (R-3 to R-6, R-8, R-14 still read four tranches and T3/T4), its open-items table no longer lists Q1 or P1, and the initial request labels the Tranche 2 and 3 venue and production payments as halves rather than deposits, since neither supplier requires one.
 - SEDFA is the funder, and its own site settles several things: it was formed on 1 October 2024 from sefa, Seda and the CBDA as a state-owned company (NCR 20821); its **term loan repays over 12 to 60 months**, so the plan's 60-month term sits at SEDFA's published maximum; asset finance covers serial-numbered moveable assets while term loans cover equipment used in production, and **SEDFA may take the financed asset as security** — the R34,950.80 equipment can carry its own line. Applications run through a free eThuse account. The moratorium and interest wording is **not published on the product pages**: it will be in the programme rules or the application guide, and should be quoted into 3.2 and R-17 once sighted.
 
-## Open inputs — numbers
+## SEDFA programme terms — verified from sedfa.org.za, 22 September 2026
+
+| | Youth Challenge Fund | SEMSP (manufacturing) | TREP (township and rural) |
+|---|---|---|---|
+| Ceiling | **R2m start-ups · R15m growth** | R15m | **R1,000,000 total** |
+| Grant | blended finance, **share not published** | **up to 20% of the amount** | 50% of the approved amount, **capped at R100,000** |
+| Rate | not published | **prime** | **5% fixed** |
+| Term | not published | up to 84 months | **maximum 36 months** |
+| Moratorium | not published | **up to 6 months, capital and interest** | 3 months |
+| Sector | any (Blue channel: other products and services) | furniture and coffin makers, iron and steel, chemicals, agro-processing | **Clothing & Textile first-listed** |
+| Geography | national | township, rural towns, villages | **township or rural** |
+| Eligibility | 51% youth shareholding and management, 18–35, CIPC, SA-owned, BDS participation | **two years in operation**, 51% black-owned and managed, SARS compliant, Innovation Bridge Portal registration | CIPC, 100% SA-owned, 70% SA employees, business bank account, municipality business licence |
+
+**Against the plan.** The facility of R1,550,198.87 fits inside YCF's R2m start-up ceiling and well inside SEMSP's R15m, but **exceeds TREP's R1,000,000 maximum**. The plan's grant of R465,059.66 **exceeds every published cap** — TREP's is R100,000 and SEMSP's is 20% of the amount, R310,039.77 on this facility. The plan's 5% fixed rate matches **TREP only**; SEMSP lends at prime. Its 60-month term and 6-month capitalised moratorium sit between the two: SEMSP allows up to 84 months and up to 6 months on capital and interest, TREP 36 months and 3 months. YCF publishes no rate, term, moratorium or grant split at all — the split has to be asked for in writing.
+
+**Documents, from SEMSP's published criteria** — the only programme that lists them: company statutory documents, FICA documents, certified copies of directors' IDs, six months' bank statements, latest AFS or management accounts no older than three months (statement of financial performance and statement of financial position — the P&L and balance sheet the plan does not yet carry), a business profile, a project execution plan, 12 months' cash flow projections with assumptions, lease agreement or proof of ownership, industry certification where applicable, contract or purchase order, other funders' facility statements, and quotations for the applied funding.
+
+
 
 | Item | What is needed | What it moves |
 |---|---|---|
