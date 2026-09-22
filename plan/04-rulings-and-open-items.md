@@ -75,14 +75,13 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 | **Z3 / Z4** | Supplier tax invoices; De Arend's VAT number on the invoice. De Arend is believed VAT-registered, putting about R17,608.70 of input VAT inside the R135,000 hire, with no VAT on the refundable R5,000. Recovery needs the business itself to be VAT-registered, which the plan's ex-VAT and incl-VAT pricing already assumes | VAT recovery, if the business is registered |
 | Grant cap | Confirm the 30% is a percentage and not a capped rand amount — on this facility R465,059.66 | Loan / grant split |
 
-**Closed since the restructure.** X — media-asset creation day, withdrawn · four tranches became three, with manufacturing and equipment in Tranche 1 · talent is booked once, for the buyer's showcase · the base case is 340 garments in Run 1 and 256 a run after · **Q1** — the R2,100 is the R120-a-unit quote blending to the R145 model, so 3.7 now describes the blended rate · **P1** — the trigger basis is settled on sales, so 3.7 and chapter 7 both count garments of sales · the 2.1/5.1 end-of-T2 receipts question is settled by the per-period rebuild at 2.1 · the R638,198.87 was traced to the old second drawdown, not to revenue · the unverifiable R1,289,044.20 comparison at 3.5 was dropped · the R773.46 cover figure at 4.4 was replaced by the verifiable R372.16 a garment.
+**Closed since the restructure.** X — media-asset creation day, withdrawn · four tranches became three, with manufacturing and equipment in Tranche 1 · talent is booked once, for the buyer's showcase · the base case is 340 garments in Run 1 and 256 a run after · **Q1** — the R2,100 is the R120-a-unit quote blending to the R145 model, so 3.7 now describes the blended rate · **P1** — the trigger basis is settled on sales, so 3.7 and chapter 7 both count garments of sales · the 2.1/5.1 end-of-T2 receipts question is settled by the per-period rebuild at 2.1 · the R638,198.87 was traced to the old second drawdown, not to revenue · the unverifiable R1,289,044.20 comparison at 3.5 was dropped · the R773.46 cover figure at 4.4 was replaced by the verifiable R372.16 a garment · **H10** closed by the Delicious Films quotation, which itemises R1,198,397.75 · **CP1** closed by the buyer's showcase quote of 21 September 2026 · the **contents page** closed when 5.2 and 5.3 were written · **§11 and §12/G1** confirmed not to exist in the source document, so the placeholders are deleted from the plan.
 
 ## Open items — documents
 
 | Item | Status |
 |---|---|
-| **§11** | Existence still unconfirmed — paste it when available |
-| **§12 / G1** | Content outstanding |
+| Corrected De Arend quotation | Received — R140,000, of which R5,000 refundable. File it with the submission |
 | **Contents page / F2** | Outstanding. The plan carries a cash-flow section (2 and 5) and no P&L or balance-sheet section |
 | **CP1** | Revised buyer's showcase quote |
 | Corrected De Arend quotation | Received — R140,000, of which R5,000 refundable. File it with the submission |

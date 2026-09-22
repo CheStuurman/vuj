@@ -697,10 +697,6 @@ Trading begins at the end of Tranche 2, when the first garments are placed into 
 
 ---
 
-## 11. TO BE SUPPLIED
-
-Chapter 11 is outstanding. Paste it here and it drops into place — nothing in this restructure depends on it.
-
 ## RULINGS CARRIED IN THIS VERSION
 
 | # | Ruling | Effect |
@@ -741,9 +737,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 | Item | Status |
 |---|---|
-| **§11** | Existence still unconfirmed |
 | Youth eligibility evidence | Certified copy of the director's ID (age 18–35); the CIPC share register or disclosure certificate showing **at least 51% youth shareholding and youth management** — the one condition that is pass or fail; and the curriculum vitae at P11, which states the director has led the label since its inception and is available to the business full time |
-| **§12 / G1** | Content outstanding |
 | **Contents page / F2** | Closed — the plan carries a cash flow (2 and 5), a balance sheet (5.2) and a projected profit and loss (5.3). The package index is the contents page |
 | **CP1** | Revised buyer's showcase quote | Closed — Delicious Films, quote version 1, 21 September 2026, R1,198,397.75 |
 
@@ -765,7 +759,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 This is the plan in its revised state, prepared **22 September 2026**. Every figure is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, the 54 instalments clear the loan to the rand, the balance sheet at 5.2 reconciles to the rows at 2.1, and the projected profit and loss at 5.3 reconciles to the balance sheet at both ends of the five years.
 
-What is open is listed above. The numbers: **Y**, the parcel rate, which finalises the both-legs rows at 6.2 and the delivery line; the **talent deposit percentage** — the Circle quotation states no terms, so the 50% at R-14 remains an assumption to confirm; **Z3/Z4**, the VAT position, against roughly R178,480 of input VAT inside the facility; the **grant share**, since the Youth Challenge Fund publishes no loan-and-grant split; the **Kitsune commission**, still to be agreed (R-21); and two **particulars older than three months** — the statement of assets and liabilities of October 2025 and the shareholding declaration of July 2025. The documents: **§11** and **§12/G1**, and the **youth eligibility evidence**, the CIPC share register or disclosure certificate showing at least 51% youth shareholding.
+What is open is listed above. The numbers: **Y**, the parcel rate, which finalises the both-legs rows at 6.2 and the delivery line; the **talent deposit percentage** — the Circle quotation states no terms, so the 50% at R-14 remains an assumption to confirm; **Z3/Z4**, the VAT position, against roughly R178,480 of input VAT inside the facility; the **grant share**, since the Youth Challenge Fund publishes no loan-and-grant split; the **Kitsune commission**, still to be agreed (R-21); and two **particulars older than three months** — the statement of assets and liabilities of October 2025 and the shareholding declaration of July 2025. The documents: the **youth eligibility evidence**, the CIPC share register or disclosure certificate showing at least 51% youth shareholding.
 
 Closed since the last revision: **H10**, the showcase itemisation, which is in the Delicious Films quotation; **CP1**, the buyer's showcase quote, received 21 September 2026; and the **contents page**, since the plan now carries a cash flow, a balance sheet and a profit and loss.
 
