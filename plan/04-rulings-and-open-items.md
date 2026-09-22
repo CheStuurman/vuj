@@ -22,6 +22,7 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 | R-14 | Talent booking-deposit percentage taken at **50%** (R38,250 in Tranche 2, R38,250 in Tranche 3) — to confirm | Tranche 2 / 3 split |
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
+| R-17 | The moratorium **accrues interest** on the funder's own terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
 
 ## Verified tonight
 
@@ -37,6 +38,7 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 - Per sale and coverage at **4.5**: direct cost R372.16 · contribution R2,497.40, which is **6.7×** the direct cost · fixed-cost share **R962.47** at 512 a year, covered **2.59×** (3.0× on 596) · break-even price **R1,334.63 ex-VAT** against R2,869.56 · a year's sales cover the whole loan repayment **118% over** · closing cash rises every run.
 - The fixed-cost base at 4.4 was corrected from R506,432.14 to **R492,782.23**, because the published figure still embedded the old loan service (12 × R24,187.68 rather than 12 × R23,050.19, R13,649.93 too much). Break-even is unchanged at 198, since 197.32 still makes the 198th sale the first profitable one.
 - Chapters 5 to 10 are written in the document's own structure. The commission ceiling at 10.3 was corrected by one cent in two rows (35% → R1,628.24, +R430.44; 40% → R1,484.76, +R286.96), and 10.4 now carries the consignment cover: studio cover, a 20% cap, a 7-day recall and ship-on-instruction.
+- The moratorium accrual was reproduced month by month from the loan and matches the plan: R4,521.41 · R4,540.25 · R4,559.17 · R4,578.17 · R4,597.24 · R4,616.40 = **R27,412.64**, balance **R1,112,551.85** at month 6, an effective 5.116% a year. The funder's own terms confirm interest accrues over the moratorium. Capitalising costs R284.16 more than servicing it in cash and defers R27,412.64.
 - The plan's rulings table was synced to this register (R-3 to R-6, R-8, R-14 still read four tranches and T3/T4), its open-items table no longer lists Q1 or P1, and the initial request labels the Tranche 2 and 3 venue and production payments as halves rather than deposits, since neither supplier requires one.
 
 ## Open inputs — numbers

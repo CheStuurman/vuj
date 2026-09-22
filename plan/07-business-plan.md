@@ -73,7 +73,7 @@ The venue and production balances can be negotiated where needed: **no agreement
 | Inventory — samples, fabric, manufacturing and cutting | R87,021.88 |
 | Equipment | R34,950.80 |
 | Talent — one booking, the buyer's showcase | R76,500.00 |
-| Showcase production | R1,198,397.75 |
+| Buyer's Showcase production | R1,198,397.75 |
 | Venue hire | R135,000.00 |
 | Contingency — minimum cash | R13,328.44 |
 | **Project cost** | **R1,545,198.87** |
@@ -83,7 +83,7 @@ The venue and production balances can be negotiated where needed: **no agreement
 ### 1.7 Release conditions
 
 - **Tranche 1** — funding agreement signed; fabric and samples receipted; manufacturing order placed; equipment supplier confirmation, goods held in storage.
-- **Tranche 2** — signed venue booking (De Arend, January 2027), signed production agreement and the model booking for the buyer's showcase.
+- **Tranche 2** — signed venue booking, signed production agreement and the model booking for the buyer's showcase.
 - **Tranche 3** — delivery confirmation and venue confirmation of the event date; released ahead of the event day.
 
 At every drawdown the payments made equal the amount drawn, leaving a closing balance of **R13,328.44** — the business holds its float throughout. After the event the R5,000 breakages deposit is repaid, taking closing cash to R18,328.44.
@@ -174,7 +174,7 @@ Trading begins once the first garments of the first run are placed into the stor
 | Non-repayable grant — 30% | R465,059.66 |
 | Repayable loan — 70% | R1,085,139.21 |
 | Interest | 5% fixed per annum |
-| Moratorium | the first 6 months from drawdown — R0, interest accruing |
+| Moratorium | the first 6 months from drawdown — R0, interest accruing and capitalised |
 | Interest capitalised over it | R27,412.64 |
 | Balance when repayments begin | R1,112,551.85 |
 | Instalment | R23,050.19 a month, 54 payments, calendar months 7–60 |
@@ -184,6 +184,20 @@ Trading begins once the first garments of the first run are placed into the stor
 ### 3.2 Moratorium
 
 We request the moratorium in full: **no payment of any kind falls due in the six months following drawdown.** The first instalment is payable in the seventh month from drawdown, and the 54 instalments that follow run to month 60 — the full term, with nothing brought forward.
+
+**The moratorium is on principal and instalments only. Interest is not waived — it accrues monthly and is capitalised**, which is why the balance when repayments begin is R1,112,551.85 rather than R1,085,139.21. The funder's own terms provide for this: interest continues to accrue over the moratorium. The accrual is R27,412.64 over the six months, at 5% a year compounding monthly.
+
+| Month from drawdown | Interest accrued | Balance |
+|---|---|---|
+| 1 | R4,521.41 | R1,089,660.62 |
+| 2 | R4,540.25 | R1,094,200.87 |
+| 3 | R4,559.17 | R1,098,760.04 |
+| 4 | R4,578.17 | R1,103,338.21 |
+| 5 | R4,597.24 | R1,107,935.45 |
+| 6 | R4,616.40 | **R1,112,551.85** |
+| **Accrued over the moratorium** | **R27,412.64** | |
+
+Capitalising rather than paying the interest in cash costs **R284.16** — interest on interest — while the cash difference is the whole R27,412.64, and the first three months carry no trading revenue at all.
 
 Our intention is to be trading within three months of drawdown: the collection cut from the first drawdown, the venue and production deposits paid, the showcase staged, and the first orders shipping in the fourth month. **The business months in the cash flow and in the schedule at 3.6 are counted from that launch, so calendar month 7 is business Month 4, and calendar month 60 is business Month 57.** Months 4, 5 and 6 of the calendar — business Months 1, 2 and 3 — fall inside the moratorium and carry no payment.
 
@@ -661,6 +675,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | R-14 | Talent booking deposit taken at **50%** (R38,250 in Tranche 2 and R38,250 in Tranche 3) — to confirm | Tranche 2 / 3 split |
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
+| R-17 | The moratorium **accrues interest** on the funder's own terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
 
 ---
 
