@@ -122,6 +122,10 @@ def index_html(prefix=""):
     parts.append(card(prefix + "loan.html", "Loan breakdown and terms",
                       "The loan and grant split, the terms, the moratorium accrual and the "
                       "full 54-instalment schedule, on one page.", alt=True))
+    parts.append("<h2>Sections as PDFs &mdash; click to download</h2>\n<ul>\n")
+    for anchor, heading, *_ in proposal_sections():
+        parts.append('<li><a href="%spdf/%s.pdf" download>%s</a></li>\n' % (prefix, anchor, heading))
+    parts.append("</ul>\n")
     parts.append("<h2>Evidence</h2>\n")
     parts.append(card(prefix + "sources.html", "Sources of the figures",
                       "Where every number comes from, and when each document was issued.", alt=True))
@@ -399,15 +403,14 @@ def main():
     for name in FILES:
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
-    # index.html is the same self-contained page, so any entry point lands in the
-    # robust file: the folder, the zip, a host, or a link straight to the subfolder.
-    (DIST / "index.html").write_text(proposal_html(), encoding="utf-8")
-    (DIST / "funding-proposal.html").write_text(proposal_html(), encoding="utf-8")
-    # The funder-facing path: dist/funding-proposal/index.html, so a hosted link
-    # reads .../funding-proposal/index.html and every link inside points one level up.
+    # The pack index, trimmed: everything clickable, no narrative in line.
+    (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "funding-proposal.html").write_text(index_html(), encoding="utf-8")
     proposal = DIST / "funding-proposal"
     proposal.mkdir(exist_ok=True)
-    (proposal / "index.html").write_text(proposal_html(prefix="../"), encoding="utf-8")
+    (proposal / "index.html").write_text(index_html(prefix="../"), encoding="utf-8")
+    # And the all-in-one, kept beside it for the case where one file is sent alone.
+    (DIST / "funding-proposal-single-file.html").write_text(proposal_html(), encoding="utf-8")
     (DIST / "funding-proposal-index.html").unlink(missing_ok=True)
     (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
