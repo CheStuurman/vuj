@@ -328,9 +328,13 @@ The returns provision is a **rate, not an estimate**: one return costs **R125.18
 
 ### 4.4 Break-even
 
-**198 garments a year** in steady state — fixed costs of R506,432.14 against a contribution of R2,497.40 a garment — the volume at which the business covers its cost of goods, card fees, returns, the founder's salary, bank fees and the full loan service. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **204**.
+**198 garments a year** in steady state — fixed costs of **R492,782.23** (bank fees R180, the founder's salary R216,000 and the full loan service R276,602.23) against a contribution of R2,497.40 a garment. That is 197.32 garments, so **the 198th sale is the first profitable one**. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **204**.
 
 On price alone, the cost of goods, card fees and returns on a garment come to **R372.16** — R236.98 + R100.18 + R35.00 — against a shelf price of R3,299.99.
+
+**Per sale.** Each garment carries **R962.47** of the fixed costs at 512 a year and covers it **2.59 times** — 3.0 times in year 1, on 596. The **break-even price is R1,334.63 excluding VAT** (R1,534.82 including VAT) against a selling price of R2,869.56.
+
+**The price is not set by the funding requirement.** At 512 garments a year the sales cover the whole loan repayment 118% over, and the annual service of R276,602.23 is 18.8% of the price — the plan prices at 2.15 times break-even, which is where the margin for error sits.
 
 ---
 
