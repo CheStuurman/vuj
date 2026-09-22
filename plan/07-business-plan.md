@@ -763,6 +763,10 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 ## STATUS
 
-This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
+This is the plan in its revised state, prepared **22 September 2026**. Every figure is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, the 54 instalments clear the loan to the rand, the balance sheet at 5.2 reconciles to the rows at 2.1, and the projected profit and loss at 5.3 reconciles to the balance sheet at both ends of the five years.
 
-What is open is listed above: the numbers are Y, the talent deposit percentage, H10's itemisation, N5's freight rows, Z3/Z4 and the grant cap; the documents are §11, §12/G1, CP1 and the contents page. None of them changes the facility, the loan, the grant or the repayment schedule. On your confirmation this document exports to DOCX and PDF for submission.
+What is open is listed above. The numbers: **Y**, the parcel rate, which finalises the both-legs rows at 6.2 and the delivery line; the **talent deposit percentage** — the Circle quotation states no terms, so the 50% at R-14 remains an assumption to confirm; **Z3/Z4**, the VAT position, against roughly R178,480 of input VAT inside the facility; the **grant share**, since the Youth Challenge Fund publishes no loan-and-grant split; the **Kitsune commission**, still to be agreed (R-21); and two **particulars older than three months** — the statement of assets and liabilities of October 2025 and the shareholding declaration of July 2025. The documents: **§11** and **§12/G1**, and the **youth eligibility evidence**, the CIPC share register or disclosure certificate showing at least 51% youth shareholding.
+
+Closed since the last revision: **H10**, the showcase itemisation, which is in the Delicious Films quotation; **CP1**, the buyer's showcase quote, received 21 September 2026; and the **contents page**, since the plan now carries a cash flow, a balance sheet and a profit and loss.
+
+None of what is open changes the facility or the repayment schedule — **except the grant share, which moves the split between loan and grant, and with it the instalment and the coverage, if SEDFA's own share differs from the 30% the plan requests.** On your confirmation this document exports to DOCX and PDF for submission.
