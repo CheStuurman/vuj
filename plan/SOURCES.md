@@ -16,7 +16,7 @@ _Every figure in the business plan traces to one of these documents. Compiled 22
 | Samples — **R6,449.70** | sample sets | Vuj Pattern-to-Rail agreement |
 | Fabric, trims and labels | fabric at R91.977 a garment | **SK Textiles** fabric quote, 11 September 2026 |
 | Talent booking deposit | 50% assumed — **to confirm**, the Circle quotation states no deposit terms | negotiation with the agency |
-| Retail placement | two stores on existing commission terms | signed **NOI Collective** in-store residency agreement; store 2 letter |
+| Retail placement | two stores on existing commission terms | signed **NOI Collective** in-store residency agreement; the **KITSUNE** letter of intent |
 | VAT | about R178,480 of input VAT inside the facility, not claimed anywhere | supplier tax invoices still to be obtained — the equipment quote is not a tax invoice |
 
 ## Particulars supplied

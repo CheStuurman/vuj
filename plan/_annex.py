@@ -54,7 +54,7 @@ ANNEXURES = [
     ("Retail Agreements/Signed NOI COLLECTIVE IN-STORE BRAND RESIDENCY AGREEMENT copy.pdf",
      "annexures/H1-retail-agreement-noi-collective-signed-2026-09-11.pdf"),
     ("Retail Agreements/Letter for FORMS.pdf",
-     "annexures/H2-retail-letter-store-2-forms.pdf"),
+     "annexures/H2-retail-letter-of-intent-kitsune.pdf"),
 ]
 
 
