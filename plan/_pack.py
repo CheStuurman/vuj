@@ -366,7 +366,9 @@ def main():
     for name in FILES:
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
-    (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    # index.html is the same self-contained page, so any entry point lands in the
+    # robust file: the folder, the zip, a host, or a link straight to the subfolder.
+    (DIST / "index.html").write_text(proposal_html(), encoding="utf-8")
     (DIST / "funding-proposal.html").write_text(proposal_html(), encoding="utf-8")
     # The funder-facing path: dist/funding-proposal/index.html, so a hosted link
     # reads .../funding-proposal/index.html and every link inside points one level up.
