@@ -187,7 +187,9 @@ def proposal_html(prefix=""):
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
     parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
-    parts.append(FOOTER % prefix)
+    # The sources are inline on this page, so the footer points at the section
+    # itself rather than at sources.html — nothing here depends on a second file.
+    parts.append((FOOTER % "#").replace('href="#sources.html"', 'href="#sources"'))
     return "".join(parts)
 
 
