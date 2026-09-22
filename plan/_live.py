@@ -2,7 +2,9 @@
 """Live preview for the plan — renders on save, reloads the browser.
 
 Run:        python3 plan/_live.py
-Then open:  http://127.0.0.1:8765/FORMS-CLOTHING-business-plan.html
+Then open:  http://127.0.0.1:8765/            (landing page)
+            http://127.0.0.1:8765/edit        (live editor)
+            http://127.0.0.1:8765/FORMS-CLOTHING-business-plan.html  (preview)
 
 Every time 07-business-plan.md is saved the HTML is rebuilt and the page
 refreshes itself (it polls /__version about once a second). Stop with Ctrl+C.
@@ -19,6 +21,26 @@ SOURCE = PLAN / "07-business-plan.md"
 TARGET = PLAN / "export" / "FORMS-CLOTHING-business-plan.html"
 PAGE = "/FORMS-CLOTHING-business-plan.html"
 PORT = 8765
+
+INDEX = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>LIVE — FORMS CLOTHING</title>
+<style>
+  body { margin: 0; padding: 48px; background: #f4fbf7; color: #0b3d22;
+         font-family: -apple-system, Helvetica, sans-serif; }
+  h1 { font-size: 20px; letter-spacing: .06em; text-transform: uppercase; }
+  a { display: block; margin: 14px 0; padding: 16px 20px; max-width: 560px;
+      background: #14663c; color: #ffffff; text-decoration: none;
+      border-radius: 8px; font-weight: 600; }
+  a.alt { background: #e3f5ea; color: #0b3d22; }
+  code { font-size: 13px; }
+  p { max-width: 560px; color: #3d6b52; }
+</style></head><body>
+<h1>FORMS CLOTHING — live</h1>
+<a href="/edit">Editor — write into 07-business-plan.md and save</a>
+<a class="alt" href="%s">Preview — the rendered plan</a>
+<p>Both pages reload themselves as the files change. Keep this tab open.
+The editor is <code>/edit</code>; the preview is <code>%s</code>.</p>
+</body></html>""" % (PAGE, PAGE)
 
 INJECT = """<script>
 (function () {
@@ -269,6 +291,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_error(404)
                 return
             body = html.replace("</body>", INJECT).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path in ("/", "/index.html"):
+            body = INDEX.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
