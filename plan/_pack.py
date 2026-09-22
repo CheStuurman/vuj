@@ -130,6 +130,67 @@ def index_html(prefix=""):
     return "".join(parts)
 
 
+def proposal_html(prefix=""):
+    """One self-contained file: every narrative page inline, nothing external.
+
+    Opens by double-clicking from any folder, from a zip, or from any static
+    host. The only things it links out to are the plan files and the annexures,
+    which travel beside it in the package.
+    """
+    text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
+
+    def block(start, end):
+        return md_to_html(text[text.index(start):text.index(end)])
+
+    def markdown(name):
+        body = (PLAN / name).read_text(encoding="utf-8")
+        return md_to_html("\n".join(line for line in body.splitlines()
+                                    if not line.startswith("# ")))
+
+    sections = [
+        ("statement", "Founder's statement", markdown("FOUNDER.md")),
+        ("cv", "Curriculum vitae", markdown("CV.md")),
+        ("management", "Management", block("## 12. MANAGEMENT",
+                                           "---\n\n## RULINGS CARRIED IN THIS VERSION")),
+        ("risks", "Risks and how they are controlled",
+         block("## 11. RISKS AND HOW THEY ARE CONTROLLED", "## 12. MANAGEMENT")),
+        ("balance", "Balance sheet", block("### 5.2 The balance sheet",
+                                           "### 5.3 The projected profit and loss")),
+        ("pnl", "Profit and loss", block("### 5.3 The projected profit and loss",
+                                         "---\n\n## 6. RETURNS PROVISION")),
+        ("loan", "Loan breakdown and terms", block("### 1.4 Loan and grant split",
+                                                   "### 1.6 Use of the full facility")
+         + block("## 3. REPAYMENT", "## 4. ONLINE UNIT ECONOMICS")),
+        ("sources", "Sources of the figures", markdown("SOURCES.md")),
+    ]
+
+    parts = [HEAD]
+    parts.append('<p class="sub">The whole proposal on one page — the statement, the director, '
+                 'the risks, the statements and the loan. The plan itself and every annexure '
+                 'travel beside this file and are linked at the foot of the page.</p>\n')
+    parts.append("<h2>Contents</h2>\n<ul>\n")
+    for anchor, heading, _ in sections:
+        parts.append('<li><a href="#%s">%s</a></li>\n' % (anchor, heading))
+    parts.append('<li><a href="#documents">The plan and the annexures</a></li>\n')
+    parts.append("</ul>\n")
+
+    for anchor, heading, html in sections:
+        parts.append('<h2 id="%s">%s</h2>\n' % (anchor, heading))
+        parts.append(html)
+
+    parts.append('<h2 id="documents">The plan and the annexures</h2>\n')
+    parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
+                      "The document to read or print."))
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; browsable",
+                      "The same plan as a web page.", alt=True))
+    parts.append(card(prefix + FILES[2], "Business plan &mdash; editable",
+                      "Word format, if you prefer to work in the document.", alt=True))
+    parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
+    parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
+    parts.append(FOOTER % prefix)
+    return "".join(parts)
+
+
 def sources_html():
     body = (PLAN / "SOURCES.md").read_text(encoding="utf-8")
     return (HEAD + '<h2>Sources</h2>\n' + md_to_html(body) + FOOTER)
@@ -306,11 +367,12 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "funding-proposal.html").write_text(proposal_html(), encoding="utf-8")
     # The funder-facing path: dist/funding-proposal/index.html, so a hosted link
-    # reads .../funding-proposal/ and every link inside points one level up.
+    # reads .../funding-proposal/index.html and every link inside points one level up.
     proposal = DIST / "funding-proposal"
     proposal.mkdir(exist_ok=True)
-    (proposal / "index.html").write_text(index_html(prefix="../"), encoding="utf-8")
+    (proposal / "index.html").write_text(proposal_html(prefix="../"), encoding="utf-8")
     (DIST / "funding-proposal-index.html").unlink(missing_ok=True)
     (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
