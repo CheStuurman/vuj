@@ -620,10 +620,14 @@ No card fee — the stockist takes the payment — and no delivery cost.
 | **Placement** | a stockist holds a curated range, replenished against what sells |
 | **Count** | capped at no more than five stockists while the online channel is being established |
 | **Stock accounting** | placement stock is stock, not a sale, until sold, and sits inside the run at 8 |
+| **Studio cover** | two of every live style-size are kept in the studio, so any size can be shown, swapped or shipped without drawing one back from a stockist |
+| **Consignment cap** | no more than 20% of a run sits with stockists at any time — R12,133.22 |
+| **Recall** | the brand may recall consignment stock on 7 days' notice, without penalty |
+| **Ship on instruction** | an online order for stock held by a stockist may be shipped by that stockist on the brand's instruction, earning its usual 30% commission |
 
 ### 10.5 The bound
 
-Consignment is the lowest-risk placement available: the goods stay the brand's property and come back if they do not sell, so the exposure is **the stock placed — returnable — plus the freight to move it.** Unlike wholesale, nothing is given away on goods that never sell — and it is the answer to a buyer who asks for sale-or-return: the brand carries the stock risk only where it keeps the price (9.7).
+Consignment is the lowest-risk placement available: the goods stay the brand's property and come back if they do not sell, so the exposure is **the stock placed — returnable — plus the freight to move it.** Under the cap at 10.4 that stock is at most 20% of a run — **R12,133.22** of the R60,666.11 a run carries (8.4). Unlike wholesale, nothing is given away on goods that never sell — and it is the answer to a buyer who asks for sale-or-return: the brand carries the stock risk only where it keeps the price (9.7).
 
 ### 10.6 The launch placement
 
@@ -653,6 +657,8 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | R-12 | Industry-cost basis: quotes evidence market rates, the plan is budgeted at the quoted rates, sourcing savings pass through | Disclosure, 4 and 10 |
 | R-13 | Equipment EST 1675 at **R34,950.80** replaces the original kit; the delta is absorbed by contingency | Equipment and contingency |
 | R-14 | Talent booking deposit taken at **50%** (R38,250 in T3 and R38,250 in T4) — to confirm | T3 / T4 split |
+| R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
+| R-16 | Consignment cover: **two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
 
 ---
 
