@@ -328,7 +328,7 @@ The returns provision is a **rate, not an estimate**: one return costs **R125.18
 
 ### 4.4 Break-even
 
-**198 garments a year** in steady state — fixed costs of **R492,782.23** (bank fees R180, the founder's salary R216,000 and the full loan service R276,602.23) against a contribution of R2,497.40 a garment. That is 197.32 garments, so **the 198th sale is the first profitable one**. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **204**.
+**198 garments a year** in steady state — fixed costs of **R492,782.23** (bank fees R180, the founder's salary R216,000 and the full loan service R276,602.23) against a contribution of R2,497.40 a garment. That is 197.32 garments, so **the 198th sale is the first profitable one**. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **203**.
 
 On price alone, the cost of goods, card fees and returns on a garment come to **R372.16** — R236.98 + R100.18 + R35.00 — against a shelf price of R3,299.99.
 
@@ -378,10 +378,43 @@ Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; eve
 
 ## 6. RETURNS PROVISION
 
-- **6.1** — R35.00 an order, R92,540.00 over five years.
-- **6.2** — the year-2 surplus is **R785,886.49**, and the break-even column reads **196 · 197 · 198 · 200 · 201 · 204**, against 192 · 193 · 193 · 195 · 196 · 199 before the restructure. The cost-a-year column is unchanged.
-- **6.3** — unchanged.
-- **6.4** — "break-even moves from 193 garments a year to 199" now reads **"from 198 to 204"**.
+### 6.1 The provision
+
+**R35.00 an order** — derived at 4.2: 28% of units returned and resold, at R125.18 a return.
+
+| | |
+|---|---|
+| Year 1 — 596 orders | R20,860.00 |
+| Years 2–5 — 512 orders each | R17,920.00 |
+| **Five years** | **R92,540.00** |
+
+### 6.2 What a higher provision costs
+
+Each R1 of provision an order costs R512 a year. The plan's annual surplus from Year 2 is **R785,886.47**, and it breaks even at **198** garments a year.
+
+| Return rate / policy | Provision an order | Cost a year | Break-even volume |
+|---|---|---|---|
+| 10% | R12.52 | R6,410.24 | 196 garments |
+| 20% | R25.04 | R12,820.48 | 197 |
+| **28% — the plan** | **R35.00** | **R17,920.00** | **198** |
+| 40% | R50.07 | R25,635.84 | 199 |
+| 28%, and we pay the return leg as well | R68.65 | R35,148.80 | 201 |
+| 28%, and we pay both legs | R102.25 | R52,352.00 | 203 |
+
+### 6.3 The returns policy
+
+**Delivery charges are non-refundable. Returns are at the customer's cost.** Both are stated at checkout, and the provision at 6.1 is priced on them: a return costs R125.18 (4.2), so R35 an order holds a 28% return rate.
+
+### 6.4 How the exposure is managed
+
+| | |
+|---|---|
+| **Reset** | the provision is reset when the next run is ordered (8), from the return rate observed over the preceding run |
+| **Trigger** | the contribution is reviewed if the observed return rate exceeds 35% |
+| **Policy change** | the terms at 6.3 are varied only with the provision restated |
+| **Reporting** | the return rate is reported with each run's trading results |
+
+The exposure is to margin, not to solvency. If both freight legs were absorbed, break-even moves from 198 garments a year to 203, against the 512 the plan sells.
 
 ---
 
