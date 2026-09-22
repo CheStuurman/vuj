@@ -6,7 +6,7 @@ _Version v3 · 22 September 2026 · Working register behind the plan at 07-busin
 
 | # | Ruling | Effect on the plan |
 |---|---|---|
-| R-1 | The venue is paid in full before the event — no booking deposit is required to hold it | Venue money leaves the initial request; it sits in T2 and T3 |
+| R-1 | The venue is paid in full before the event — no booking deposit is required to hold it | Venue money leaves the initial request; it sits in Tranche 2 and Tranche 3 |
 | R-2 | Venue confirmed at **R135,000 plus a refundable R5,000 breakages deposit = R140,000** | Venue line, project cost and facility |
 | R-3 | The showcase production supplier requires **no initial deposit** — the Tranche 2 deposit is the business's own commitment to secure the supplier and lock pricing | Wording at 1.2; tranche structure |
 | R-4 | **Three tranches replace the "set-up" phases** — Tranche 1 carries the whole first run, including manufacturing and equipment. "Set-up" refers only to the venue set-up on the eve of the event | Sections 1 and 2 |
