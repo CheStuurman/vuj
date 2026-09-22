@@ -649,7 +649,7 @@ Consignment is the lowest-risk placement available: the goods stay the brand's p
 
 ### 10.6 The launch placement
 
-Trading begins at the end of Tranche 2, when the first garments are placed into the two retail stores under the **existing commission terms** — no new terms are required and no store capital is committed. One store holds a signed residency agreement; the second has given a letter of intent. The two-store placement is the launch channel; the online store, built by the owner, trades alongside it.
+Trading begins at the end of Tranche 2, when the first garments are placed into the two retail stores under the **existing commission terms** — no new terms are required and no store capital is committed. One store holds a signed residency agreement; the second has given a non-binding letter of intent, with the commission to be agreed. The two-store placement is the launch channel; the online store, built by the owner, trades alongside it.
 
 ---
 
@@ -713,7 +713,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | D | Buyer's showcase quotation and costing — Delicious Films (EZ Trade 678 cc), quote version 1, 21 September 2026: supplier costs R947,350.00, production fee R94,735.00, VAT R156,312.75 — **R1,198,397.75**, itemised in full | On file — closes H10 |
 | E | Manufacturing, cutting, fabric and trims costings — the Vuj Pattern-to-Rail agreement with its signed terms, and the SK Textiles fabric quote. Making R120 and cutting R25 a garment: R40,800.00 + R8,500.00 = the R49,300.00 first-run line | On file |
 | F | Talent quotation — The Circle Model Management, 18 September 2026: R3,000 show fee plus R1,500 rehearsal = R4,500 a model, so 17 models make the R76,500.00 booking at R-6 | On file |
-| G | Retail placement — the signed NOI Collective in-store residency agreement, and the letter of intent from KITSUNE | On file |
+| G | Retail placement — the signed NOI Collective in-store residency agreement, and the KITSUNE letter of intent of 14 August 2025: non-binding, on consignment, with the commission to be agreed | On file |
 
 ---
 
