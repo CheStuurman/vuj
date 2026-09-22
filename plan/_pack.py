@@ -100,9 +100,9 @@ def index_html(prefix=""):
     parts.append("<h2>The plan</h2>\n")
     parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
-    parts.append(card(prefix + FILES[1], "Business plan &mdash; browsable",
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; WEB",
                       "The same plan as a web page, with the tables and figures.", alt=True))
-    parts.append(card(prefix + FILES[2], "Business plan &mdash; editable",
+    parts.append(card(prefix + FILES[2], "Business plan &mdash; DOCX",
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append("<h2>The director</h2>\n")
     parts.append(card(prefix + "cv.html", "Curriculum vitae",
@@ -179,9 +179,9 @@ def proposal_html(prefix=""):
     parts.append('<h2 id="documents">The plan and the annexures</h2>\n')
     parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
-    parts.append(card(prefix + FILES[1], "Business plan &mdash; browsable",
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; WEB",
                       "The same plan as a web page.", alt=True))
-    parts.append(card(prefix + FILES[2], "Business plan &mdash; editable",
+    parts.append(card(prefix + FILES[2], "Business plan &mdash; DOCX",
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
     parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
