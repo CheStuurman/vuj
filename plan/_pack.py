@@ -391,6 +391,40 @@ particular document. Nothing here needs an internet connection.
 """
 
 
+def pdf_pack():
+    """A zip of nothing but PDFs — no HTML at all, flat enough for any device.
+
+    Numbers put the plan and its sections in reading order ahead of the
+    annexures and the particulars, which keep their exhibit names.
+    """
+    folder = "FORMS-CLOTHING-pdfs"
+    out = PLAN / "export" / (folder + ".zip")
+    titles = {
+        "statement": "01-founder-statement.pdf",
+        "cv": "02-curriculum-vitae.pdf",
+        "management": "03-management.pdf",
+        "risks": "04-risks-and-how-they-are-controlled.pdf",
+        "balance": "05-balance-sheet.pdf",
+        "pnl": "06-profit-and-loss.pdf",
+        "loan": "07-loan-terms-and-schedule.pdf",
+        "sources": "08-sources-of-the-figures.pdf",
+    }
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(EXPORT / FILES[0], folder + "/00-business-plan.pdf")
+        for anchor, _, _, _ in proposal_sections():
+            path = DIST / "pdf" / (anchor + ".pdf")
+            if path.exists():
+                archive.write(path, "%s/%s" % (folder, titles[anchor]))
+        for group in ("annexures", "particulars"):
+            for path in sorted((DIST / group).glob("*.pdf")):
+                archive.write(path, "%s/%s/%s" % (folder, group, path.name))
+    with zipfile.ZipFile(out) as archive:
+        count = len(archive.namelist())
+    print("pdf pack: %s (%.1f MB, %d files)"
+          % (out, out.stat().st_size / 1024 / 1024, count))
+    return out
+
+
 def main():
     import subprocess
     import sys
@@ -436,6 +470,7 @@ def main():
         if result.returncode != 0:
             print("section PDF failed for", anchor, (result.stderr or "")[:120])
     print("section PDFs:", sum(1 for p in pdf_dir.glob("*.pdf")), "in", pdf_dir)
+    pdf_pack()
 
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(DIST.rglob("*")):
