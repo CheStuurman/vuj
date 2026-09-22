@@ -282,7 +282,7 @@ Interest inside the instalments R132,158.19, plus R27,412.64 capitalised over th
 | For a 256-garment run | Cost | Covered by |
 |---|---|---|
 | Fabric, trims and labels — bought first | R23,546.11 | the first **9 garments** sold |
-| Manufacturing R120.00/unit and cutting R500/style minimum | R37,120.00 | the same pot, continuing |
+| Manufacturing and cutting — R120.00 a unit plus a R500.00 minimum a style, blending to R145.00 a unit at these run sizes | R37,120.00 | the same pot, continuing |
 | **Full run** | **R60,666.11** | **22 garments** |
 
 If a run sells more slowly, the trigger arrives later and the delivery moves with it, so stock never accumulates and cash is never committed ahead of demand.
@@ -337,7 +337,7 @@ Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; eve
 
 ## 7. GROWTH CASE — ORDER-FUNDED
 
-The base case deliberately holds volume after the launch run — 340 garments in Run 1, 256 in Run 2 and 256 a run from there. This is what the plan looks like if reorder behaviour holds at launch scale: each run grows 10%, from 256 garments in Run 3 to 499 by Run 10, and **no additional capital is requested** — growth is funded by the sales of the run before it, on the same discipline as 3.7. The production carried in each run rises with the size of the next, and the trigger scales with it — 27 garments sold for a 282-garment run, against 22 for a 256.
+The base case deliberately holds volume after the launch run — 340 garments in Run 1, 256 in Run 2 and 256 a run from there. This is what the plan looks like if reorder behaviour holds at launch scale: each run grows 10%, from 256 garments in Run 3 to 499 by Run 10, and **no additional capital is requested** — growth is funded by the sales of the run before it, on the same discipline as 3.7. The production carried in each run rises with the size of the next, and the trigger scales with it — 24 garments sold for a 282-garment run, against 22 for a 256.
 
 | Run | Units | Sales | Production carried | Loan service | Closing cash |
 |---|---|---|---|---|---|
