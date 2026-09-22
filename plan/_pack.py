@@ -174,10 +174,8 @@ def proposal_html(prefix=""):
     parts.append('<li><a href="#documents">The plan and the annexures</a></li>\n')
     parts.append("</ul>\n")
 
-    for anchor, heading, html in sections:
-        parts.append('<h2 id="%s">%s</h2>\n' % (anchor, heading))
-        parts.append(html)
-
+    # Everything clickable comes first: the plan itself and every attachment,
+    # before the reading sections.
     parts.append('<h2 id="documents">The plan and the annexures</h2>\n')
     parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
@@ -187,6 +185,11 @@ def proposal_html(prefix=""):
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
     parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
+
+    for anchor, heading, html in sections:
+        parts.append('<h2 id="%s">%s</h2>\n' % (anchor, heading))
+        parts.append(html)
+
     # The sources are inline on this page, so the footer points at the section
     # itself rather than at sources.html — nothing here depends on a second file.
     parts.append((FOOTER % "#").replace('href="#sources.html"', 'href="#sources"'))
