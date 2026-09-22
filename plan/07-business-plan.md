@@ -330,7 +330,7 @@ The returns provision is a **rate, not an estimate**: one return costs **R125.18
 
 **198 garments a year** in steady state — fixed costs of R506,432.14 against a contribution of R2,497.40 a garment — the volume at which the business covers its cost of goods, card fees, returns, the founder's salary, bank fees and the full loan service. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **204**.
 
-On price alone, Run 1's costs and its first year of service are covered at **R773.46 a garment**; the plan sells at R3,299.99.
+On price alone, the cost of goods, card fees and returns on a garment come to **R372.16** — R236.98 + R100.18 + R35.00 — against a shelf price of R3,299.99.
 
 ---
 

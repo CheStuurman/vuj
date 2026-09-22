@@ -16,7 +16,7 @@ _Version v2 · 21 September 2026 · Sections 1 and 3 are restated in full in 01 
 
 - **4.1, 4.2, 4.3** — unchanged; the unit economics are price and cost driven.
 - **4.2 marketing** — "nil in Year 1" becomes: *the buyer's showcase, including the models booked for it, is the acquisition spend; there is no separate media-asset budget.*
-- **4.4** — break-even **193 → 198 garments** (fixed costs R506,432.14 ÷ R2,497.40 contribution). The R773.46 per-garment cover figure needs recomputing on the new service — its basis is not visible in 4.4.
+- **4.4** — break-even **193 → 198 garments** (fixed costs R506,432.14 ÷ R2,497.40 contribution). The R773.46 cover figure has been replaced at 4.4 by a verifiable line: cost of goods, card fees and returns come to R372.16 a garment against a R3,299.99 shelf price.
 
 ## 5. Five-year cash flow — rebuilt
 
