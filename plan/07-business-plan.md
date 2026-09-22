@@ -295,10 +295,34 @@ No run is ordered until the previous run's sales have earned its full production
 
 ## 4. ONLINE UNIT ECONOMICS
 
-The unit economics are price and cost driven, and are set out in the plan at 4.1 to 4.4. Two lines move with the restructure:
+### 4.1 One order — one garment
 
-- **Marketing, 4.2** — where the plan reads "nil in Year 1": the buyer's showcase, including the models booked for it, is the acquisition spend. There is no separate media-asset budget.
-- **Break-even, 4.4** — 193 garments becomes **198 garments**, on fixed costs of R506,432.14 divided by a contribution of R2,497.40 a garment. On the basis where both legs are absorbed the figure is **204**.
+| | Amount |
+|---|---|
+| Garment, including VAT | R3,299.99 |
+| **Ex-VAT revenue** | **R2,869.56** |
+| less cost of goods | −R236.98 |
+| less card processing fees — 2.9% + R1 on R3,419.99 | −R100.18 |
+| less returns provision | −R35.00 |
+| **Contribution a garment** | **R2,497.40** |
+
+### 4.2 Every cost, and its source
+
+| Cost | Source |
+|---|---|
+| Cost of goods R236.98 | fabric, trims and labels procured by VÚJ — R91.98 — and the manufacturing agreement — R145.00 |
+| Card processing 2.9% + R1 local, 3.1% + R1 international | Paystack, excluding VAT |
+| Bank account fees R15 a month | MyMoBiz |
+| Courier R120 national | charged to the customer at checkout |
+| Returns provision R35 an order | the second card fee on the resale plus handling — R100.18 + R25 = R125.18 × 28% |
+| Founder's salary R18,000 a month | from business Month 13 |
+| Marketing | the buyer's showcase is the acquisition spend — there is no separate media-asset budget |
+
+The returns provision is a **rate, not an estimate**: one return costs **R125.18** — the **R100.18** card fee paid again on the replacement sale, plus **R25.00** of handling, inspection and repack — and **28%** of orders carry it, which is R35.05 an order, provided at R35.00.
+
+### 4.3 Break-even
+
+Fixed costs of R506,432.14 against a contribution of R2,497.40 a garment put break-even at **198 garments**; on the basis where both legs are absorbed, **204**. Against the plan's volumes — 596 garments in year 1 and 512 a year after — that is 33% and 39% of volume.
 
 ---
 
@@ -331,7 +355,7 @@ Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; eve
 - **6.1** — R35.00 an order, R92,540.00 over five years.
 - **6.2** — the year-2 surplus is **R785,886.49**, and the break-even column reads **196 · 197 · 198 · 200 · 201 · 204**, against 192 · 193 · 193 · 195 · 196 · 199 before the restructure. The cost-a-year column is unchanged.
 - **6.3** — unchanged.
-- **6.4** — "break-even moves from 193 garments a year to 199" now reads **"from 203 to 204"**.
+- **6.4** — "break-even moves from 193 garments a year to 199" now reads **"from 198 to 204"**.
 
 ---
 
