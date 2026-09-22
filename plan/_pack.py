@@ -107,8 +107,11 @@ def index_html():
     parts.append("<h2>The director</h2>\n")
     parts.append(card("cv.html", "Curriculum vitae",
                       "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
-    parts.append(card("director.html", "The director, against this plan",
-                      "Each thing the plan asks of its director, and where it comes from.", alt=True))
+    parts.append(card("management.html", "Management",
+                      "Who runs the business, and the one drawing it takes.", alt=True))
+    parts.append("<h2>Risk and management</h2>\n")
+    parts.append(card("risks.html", "Risks and how they are controlled",
+                      "Each risk, and the mechanism in the plan that answers it.", alt=True))
     parts.append("<h2>Financial statements</h2>\n")
     parts.append(card("balance.html", "Balance sheet",
                       "Projected at each drawdown and at the end of year 1."))
@@ -226,6 +229,22 @@ def director_html():
     return page_from("DIRECTOR.md", "The director")
 
 
+def risks_html():
+    return section_from("## 11. RISKS AND HOW THEY ARE CONTROLLED",
+                        "## 12. MANAGEMENT",
+                        "Risks and how they are controlled",
+                        "Each risk, and the mechanism in the plan that answers it. Every control is a "
+                        "figure footed elsewhere in the plan, and the references say where. From chapter 11.")
+
+
+def management_html():
+    return section_from("## 12. MANAGEMENT",
+                        "---\n\n## RULINGS CARRIED IN THIS VERSION",
+                        "Management",
+                        "Who runs the business, and the one drawing it takes. From chapter 12; the "
+                        "curriculum vitae is filed as particular P11.")
+
+
 def section_from(start, end, heading, note):
     text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
     chunk = text[text.index(start):text.index(end)]
@@ -292,6 +311,10 @@ def main():
     (DIST / "loan.html").write_text(loan_html(), encoding="utf-8")
     (DIST / "balance.html").write_text(balance_html(), encoding="utf-8")
     (DIST / "pnl.html").write_text(pnl_html(), encoding="utf-8")
+    (DIST / "risks.html").write_text(risks_html(), encoding="utf-8")
+    (DIST / "management.html").write_text(management_html(), encoding="utf-8")
+    for retired in ("director.html",):
+        (DIST / retired).unlink(missing_ok=True)
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
     (DIST / "READ-ME-FIRST.txt").write_text(READ_ME, encoding="utf-8")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
