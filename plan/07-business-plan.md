@@ -406,13 +406,33 @@ Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; eve
 | Trading result to date | — | — | **−R1,409,897.75** | **R5,758.67** |
 | **Total liabilities and equity** | **R135,301.12** | **R845,250.00** | **R140,301.12** | **R1,414,850.00** |
 
-**How to read it.** The **grant is not a liability.** It is not repayable, so it sits with equity throughout and only the loan appears as money owed. Each tranche's assets equal the tranche exactly, because every draw is released against a payment and funds nothing ahead of it.
+
 
 At the third tranche the facility has bought the collection, the equipment, the prepaid showcase and the float, and **the showcase has been paid for: the trading result to date is −R1,409,897.75 — the venue, production and talent cost of the event, to the rand.** That is not a hidden loss. It is what the facility is for, and it is why the acquisition engine has to earn.
 
 By the end of year 1 the two runs have recovered almost all of it: the position is **R5,758.67 positive** and the loan is down to **R944,031.67**, nine instalments paid. There is **no inventory at the year end** because every run pays for its own making as it is ordered (2.1) — the business is never carrying stock it has not sold. **No depreciation is applied**, this being a cash plan: the equipment is carried at its cost of R34,950.80, which is the price quoted and paid.
 
 The retained figure is the balancing figure, and it reconciles to the cash flow. Rebuilding year 1's cash from the rows at 2.1 gives **R1,379,899.24** against the **R1,379,899.20** stated — four cents of rounding, which is where 5.1's note already lands.
+
+### 5.3 The projected profit and loss
+
+| | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|---|
+| Receipts | R1,710,255.69 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 | R1,469,212.94 |
+| Cost of sales | R147,687.99 | R121,332.22 | R121,332.22 | R121,332.22 | R60,666.11 |
+| **Gross profit** | **R1,562,567.70** | **R1,347,880.72** | **R1,347,880.72** | **R1,347,880.72** | **R1,408,546.83** |
+| Operating expenses | R1,490,464.86 | R285,392.02 | R285,392.02 | R285,392.02 | R285,392.02 |
+| **Operating profit** | **R72,102.84** | **R1,062,488.70** | **R1,062,488.70** | **R1,062,488.70** | **R1,123,154.81** |
+| Finance cost — interest only | R66,344.13 | R41,870.78 | R29,861.47 | R17,237.74 | R4,256.69 |
+| **Profit before tax** | **R5,758.71** | **R1,020,617.92** | **R1,032,627.23** | **R1,045,250.96** | **R1,118,898.12** |
+
+**On the same basis as the cash flow.** Receipts are the sales of each run, on the rows at 2.1. Cost of sales is the making of the garments sold: the 340-garment first run's R87,021.88, funded in Tranche 1, and R60,666.11 a run from there. Operating expenses are card processing, the returns provision, bank charges and, from Run 3, the R108,000 salary. **The finance cost is interest only** — repaying principal reduces the loan, it does not reduce profit. That is why year 1's cash service of R207,451.67 is charged as R66,344.13: the interest inside the nine instalments, plus the **R27,412.64 capitalised over the moratorium**, which is a cost of that year even though it was added to the balance (3.2).
+
+**Two lines worth explaining.** Year 1 carries the **whole showcase, R1,409,897.75**, which is why a year of R1.71 million of receipts shows only R5,758.71 of profit: the acquisition engine is paid for in the year it is built, and the trading recovers it from year 2 onwards. And year 5 charges only **one** run's making, because the tenth run's production, R60,666.11, is still stock in hand at the close and is carried as inventory.
+
+**Tax is not provided for.** This is a cash plan and no rate is assumed. Profit is stated before tax, and nothing in the plan depends on it.
+
+**The statements agree with each other.** Year 1's profit before tax of R5,758.71 reconciles to the retained figure on the balance sheet at 5.2, **R5,758.67** — four cents of rounding. Across five years the cumulative **R4,223,152.95** reconciles to the same balance sheet extended to the close: cash R4,592,595.45 plus equipment R34,950.80 plus the run in hand R60,666.11 less the grant R465,059.66 = **R4,223,152.70**. And interest over the whole term plus principal repaid gives **R1,244,710.01** against the R1,244,710.04 the schedule states.
 
 ---
 
