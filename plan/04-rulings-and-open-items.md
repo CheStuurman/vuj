@@ -24,6 +24,7 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
 | R-17 | The moratorium **accrues interest** on SEDFA's terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
 | R-18 | The submission is to **SEDFA under the Youth Challenge Fund — Blue Channel (Other Products & Services)**: 18 to 35, at least 51% youth shareholding and management, CIPC-registered, 100% South African owned, national, no sector restriction, up to **R2m** for start-up enterprises. The facility of R1,550,198.87 sits inside that ceiling | Section 1 and the submission pack |
+| R-19 | The applicant is a **youth entrepreneur under 35**, active in the business day to day — so the fund's youth condition is met on age and management. The **51% youth shareholding** must be evidenced in the pack by the CIPC share register or disclosure certificate, and it is pass or fail | Eligibility, section 1 |
 
 ## Verified tonight
 

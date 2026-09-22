@@ -8,7 +8,7 @@
 
 ### 1.1 Allocation
 
-FORMS CLOTHING requests **R135,301.12** from SEDFA, under the **Youth Challenge Fund — Blue Channel (Other Products & Services)**, as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
+FORMS CLOTHING requests **R135,301.12** from SEDFA, under the **Youth Challenge Fund — Blue Channel (Other Products & Services)**, as its initial funding requirement. The application is made as a youth-owned enterprise: the director is under 35 and is active in the business day to day, which meets the fund's youth conditions. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
 
 | Expense | Initial |
 |---|---|
@@ -698,6 +698,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | Item | Status |
 |---|---|
 | **§11** | Existence still unconfirmed |
+| Youth eligibility evidence | Certified copy of the director's ID (age 18–35), and the CIPC share register or disclosure certificate showing **at least 51% youth shareholding and youth management** — the one condition that is pass or fail |
 | **§12 / G1** | Content outstanding |
 | **Contents page / F2** | Outstanding. The plan carries a cash-flow section (2 and 5) and no profit-and-loss or balance-sheet section |
 | **CP1** | Revised buyer's showcase quote outstanding |
