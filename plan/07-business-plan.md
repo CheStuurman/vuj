@@ -19,7 +19,7 @@ FORMS CLOTHING requests **R135,301.12** from SEDFA, under the **Youth Challenge 
 | Minimum cash float | R13,328.44 |
 | **INITIAL FUNDING REQUIRED** | **R135,301.12** |
 
-The initial request funds the first run into retail stores — sample sets, the fabric, trims and labels for the 340-garment first run, the manufacturing and cutting of that run, and the equipment, which is held in storage — together with a R13,328.44 float so that the business holds cash from its first day of trading. The equipment and the making of the collection are funded up front so the run can be manufactured the moment the fabric is receipted.
+The initial request funds the first run into retail stores — sample sets, the fabric, trims and labels for the 340-garment first run, the manufacturing and cutting of that run, and the equipment, which is held in storage — together with a R13,328.44 float so that the business holds cash from its first day of trading. The making of the collection is funded up front so the run can be manufactured the moment the fabric is receipted, and the equipment — hangers and rails, the display kit used at the buyer's showcase and retained for pop-ups and future placements — is bought with the first tranche and held until the event.
 
 ### 1.2 Summary
 
@@ -73,8 +73,8 @@ These are the terms requested. The Youth Challenge Fund does not publish its loa
 | Line | Amount |
 |---|---|
 | Inventory — samples, fabric, manufacturing and cutting | R87,021.88 |
-| Equipment | R34,950.80 |
-| Talent — one booking, the buyer's showcase | R76,500.00 |
+| Equipment — hangers and rails, EST 1675 | R34,950.80 |
+| Talent — one booking, the buyer's showcase: 17 models at R4,500 | R76,500.00 |
 | Buyer's Showcase production | R1,198,397.75 |
 | Venue hire | R135,000.00 |
 | Contingency — minimum cash | R13,328.44 |
@@ -688,9 +688,9 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 |---|---|---|
 | **Y** | The parcel rate — Courier Guy and DHL delivery accounts: what a parcel costs, not a capital amount. The cost is per parcel and paid out of the sale, so no funded float is needed; an account needs only a payment method, and a small prepaid balance if a wallet is used | Unit economics, and the both-legs rows at 6.2 |
 | Talent deposit % | Confirm 50% or give the rate — R38,250 in Tranche 2 and R38,250 in Tranche 3; a deposit agreement is being requested | Tranche 2 / 3 split only |
-| **H10** | Itemisation of the R1,198,397.75 production budget — the itemised pages of the supplier quote | Section 1 and 4 detail |
+| **H10** | Itemisation of the R1,198,397.75 production budget — the itemised pages of the supplier quote | Closed |
 | **N5** | Both-legs rows of the returns table — final once the parcel rate at Y is known | Section 6.4 |
-| **Z3 / Z4** | Supplier tax invoices; De Arend's VAT number on the invoice. De Arend is believed VAT-registered, which puts about R17,608.70 of input VAT inside the R135,000 hire, with no VAT on the refundable R5,000. Recovery requires the business itself to be VAT-registered, which the plan's ex-VAT and incl-VAT pricing already assumes | VAT recovery, if the business is registered |
+| **Z3 / Z4** | Supplier tax invoices; the VAT inside the facility. The production quote carries **R156,312.75** of VAT and the equipment quote **R4,558.80** — and states "This is not a VAT Invoice", so a tax invoice is required before any claim — with about R17,608.70 inside the R135,000 venue hire: roughly **R178,480** recoverable if the business is VAT-registered, which the plan's ex-VAT and incl-VAT pricing assumes. De Arend is believed VAT-registered; the ICE talent quote appears to have used the CIPC number in its VAT field, so the business's own status must be confirmed | VAT recovery, if the business is registered |
 | Grant share | The submission is under the **Youth Challenge Fund (Blue Channel)**, which publishes no loan-and-grant split. Ask SEDFA for the split in writing — the plan requests 30%, R465,059.66. At a 20% grant the loan becomes R1,240,159.10 and the instalment R26,343.07, coverage 1.27×; at R100,000, R1,450,198.87 and R30,804.67, coverage 1.08× | Loan / grant split — and the instalment, coverage and closing cash |
 
 ## OPEN ITEMS — DOCUMENTS
@@ -701,20 +701,19 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | Youth eligibility evidence | Certified copy of the director's ID (age 18–35), and the CIPC share register or disclosure certificate showing **at least 51% youth shareholding and youth management** — the one condition that is pass or fail |
 | **§12 / G1** | Content outstanding |
 | **Contents page / F2** | Outstanding. The plan carries a cash-flow section (2 and 5) and no profit-and-loss or balance-sheet section |
-| **CP1** | Revised buyer's showcase quote outstanding |
-| Corrected De Arend quotation | Received — R140,000, of which R5,000 refundable. File with the submission |
-| Section 2.1 and 5.1 | The end-of-T2 receipts depend on the per-period revenue split, still to be completed |
+| **CP1** | Revised buyer's showcase quote | Closed — Delicious Films, quote version 1, 21 September 2026, R1,198,397.75 |
 
 ## EXHIBITS HELD ON FILE
 
 | Exhibit | What it is | Status |
 |---|---|---|
 | A | Repayment schedule — 54 instalments | Computed on the loan of R1,085,139.21; re-runs from `plan/_model.py` |
-| B | Equipment quotation, EST 1675 — R34,950.80 | On file |
-| C | Venue quotation, De Arend — R140,000, of which R5,000 refundable | On file |
-| D | Showcase production costing — R1,198,397.75 | On file; itemised in the supplier quote — file the itemised pages as Exhibit D |
-| E | Manufacturing, cutting, fabric and trims costings — 340-garment first run and the 256-garment runs | On file |
-| F | Buyer's showcase quote | Renewal outstanding |
+| B | Equipment quotation — hangers and rails: 12 clothes rails, 6 mobile change rooms, 80 steel hangers. EST 1675, Delicious Display, 21 September 2026 — R34,950.80 | On file |
+| C | Venue quotation, De Arend — QUOTATION #022, issued 21 September 2026: three full days, exclusive use — R135,000.00 plus the refundable R5,000.00 breakages deposit, and no booking deposit | On file |
+| D | Buyer's showcase quotation and costing — Delicious Films (EZ Trade 678 cc), quote version 1, 21 September 2026: supplier costs R947,350.00, production fee R94,735.00, VAT R156,312.75 — **R1,198,397.75**, itemised in full | On file — closes H10 |
+| E | Manufacturing, cutting, fabric and trims costings — the Vuj Pattern-to-Rail agreement with its signed terms, and the SK Textiles fabric quote. Making R120 and cutting R25 a garment: R40,800.00 + R8,500.00 = the R49,300.00 first-run line | On file |
+| F | Talent quotation — The Circle Model Management, 18 September 2026: R3,000 show fee plus R1,500 rehearsal = R4,500 a model, so 17 models make the R76,500.00 booking at R-6 | On file |
+| G | Retail placement — the signed NOI Collective in-store residency agreement, and the store 2 letter | On file |
 
 ---
 
