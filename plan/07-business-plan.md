@@ -697,6 +697,45 @@ Trading begins at the end of Tranche 2, when the first garments are placed into 
 
 ---
 
+## 11. RISKS AND HOW THEY ARE CONTROLLED
+
+These are the ordinary risks for a clothing label, and each one is met by a mechanism in the plan rather than by optimism. **Every control below is a figure that is footed elsewhere in this document** — the references say where.
+
+| Risk | The control, and where it is footed |
+|---|---|
+| **The stock does not sell** | No run is ordered until the sales of the run before it have paid for the next (3.7), so dead stock cannot accumulate. Production is capped by what has sold, and the next run's styles, sizes and depth follow the observed size curve (8.2). The most the business can ever be holding is one run's production, **R60,666.11**, and cleared at the wholesale price it still returns **R306,636.80** of contribution (8.4) |
+| **Returns run above the plan** | The provision is R35 an order and is reset from observed behaviour at every order (6.1, 6.4). Delivery is non-refundable and returns are at the customer's cost (6.3), and a run's contribution is reviewed if the observed rate passes 35% |
+| **Volume falls short of the plan** | Break-even is **198 garments a year** against the **512** modelled — 39% of plan, not 100% (2.3, 4.4). The business does not need the base case to be right, only to stay above a third of it |
+| **The showcase does not convert** | Nothing in the repayment depends on it. The base case is retail only and the loan is covered by two runs of ordinary trading (3.3). The showcase is the acquisition engine, not the repayment engine |
+| **A run's production is not affordable in time** | The trigger: the order goes in when, and only when, the sales of the run before it can pay for it (3.7). The R60,666.11 outlay carries R639,334.35 of contribution (3.5) |
+| **Stock with a store or stockist does not sell** | Consignment stock stays the brand's property and returns on an agreed cycle (10.4). It is capped at 20% of a run — R12,133.22 — with a 7-day recall. At wholesale the deposit covers the goods 3.03× (9.4), and the commission ceiling is 50% (10.3) |
+| **The price has to be held** | The RRP is fixed and not discounted (9.3, 10.4). If goods ever have to clear, wholesale at R1,434.78 still returns R1,197.80 a garment against a R236.98 cost (9.2); the floor is a 93% markdown (8.4) |
+| **Costs rise between runs** | Every run is ordered fresh and priced at the time of ordering, so a rise in making or fabric shows before the order is placed and not after. The plan is budgeted at quoted rates, and any saving passes through (R-12) |
+| **The director is one person** | The cost base is almost entirely variable: one salary of R108,000 a run and production only against orders, against a fixed base of R492,782.23 (4.4). If the business has to slow down, it can — a run not ordered is a run not paid for |
+
+**None of these controls costs money.** They are constraints the business runs under — what has sold, what a run may cost, what a garment must clear at — and they are why the plan is serviceable on a third of its modelled volume.
+
+## 12. MANAGEMENT
+
+The business is run by its director, **Che Torrez Stuurman-Moses**, its founder, sole director and designer, who is available to it full time. There is no management team to describe and the plan does not pretend otherwise: it is built by one person, and the constraints at 11 are what make that safe.
+
+**What the director brings.** More than five years in the industry, with the label led since its inception as creative director — designing women's clothing, taking collections through the phases of production, directing and styling the shoots around them. Casting and studio work: call sheets, casting calls, directing for camera, and casting software. Luxury consulting and showroom work in retail. Studio and gear operations management, which is where the cost discipline comes from. Training at City Varsity: a diploma in film and television, specialising in directing and scriptwriting, with producing and business management in the coursework. The curriculum vitae is filed as particular P11.
+
+**What the plan asks of its director, and where it comes from**
+
+| The plan asks for | Where it comes from |
+|---|---|
+| Collections run through manufacture, not bought in | Leading Vúj collections through the phases of production |
+| A showcase staged for buyers, press and the trade | Directing for camera, casting calls and call sheets; event planning; art department coordination |
+| Models booked and managed | Casting coordination, YouMe&Co casting software, and commercial modelling since 2020 |
+| Two stores and a wholesale door handled professionally | Luxury consulting and showroom consultancy, styling and clothing design |
+| An online store built and run in house | Content creation, content marketing, style guides, editorial and copywriting |
+| Cost control and operations | Studio and gear operations management |
+
+**What the facility pays the director.** One salary of R108,000 a run, from Run 3 (2.1). The design, the casting, the staging and the online store are the director's own work and are not paid for out of the facility, nor are the operating costs that have brought the brand to this point.
+
+---
+
 ## RULINGS CARRIED IN THIS VERSION
 
 | # | Ruling | Effect |
