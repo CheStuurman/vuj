@@ -94,6 +94,9 @@ def index_html():
                       "The same plan as a web page, with the tables and figures.", alt=True))
     parts.append(card(FILES[2], "Business plan &mdash; editable",
                       "Word format, if you prefer to work in the document.", alt=True))
+    parts.append(card("director.html", "The director",
+                      "Who runs the business, and where each part of the plan comes from.",
+                      alt=True))
     parts.append(card("loan.html", "Loan breakdown and terms",
                       "The loan and grant split, the terms, the moratorium accrual and the "
                       "full 54-instalment schedule, on one page.", alt=True))
@@ -170,6 +173,11 @@ def md_to_html(body):
     return "".join(out)
 
 
+def director_html():
+    body = (PLAN / "DIRECTOR.md").read_text(encoding="utf-8")
+    return (HEAD + '<h2>The director</h2>\n' + md_to_html(body) + FOOTER)
+
+
 def loan_html():
     """The loan and repayment blocks of the plan, standalone: 1.4, 1.5 and chapter 3."""
     text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
@@ -207,6 +215,7 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "director.html").write_text(director_html(), encoding="utf-8")
     (DIST / "loan.html").write_text(loan_html(), encoding="utf-8")
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
     (DIST / "READ-ME-FIRST.txt").write_text(READ_ME, encoding="utf-8")

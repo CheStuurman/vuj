@@ -22,6 +22,8 @@ PARTICULARS = [
     ("SEDFA CLIENT SELF DECLARATION .pdf", "particulars/P9-sedfa-client-self-declaration-2026-09-11.pdf"),
     ("SEDFA SHAREHOLDING AND BENEFICIAL OWNERSHIP DECLARATION 5% 2.pdf",
      "particulars/P10-sedfa-shareholding-and-beneficial-ownership-declaration-2025-07-28.pdf"),
+    ("/Users/user/Desktop/CV/CURRICULUM VITAE OF CHE STUURMAN-MOSES  2.pdf",
+     "particulars/P11-curriculum-vitae-che-stuurman-moses.pdf"),
 ]
 
 ANNEXURES = [
