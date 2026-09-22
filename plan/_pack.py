@@ -56,7 +56,8 @@ FOOTER = """<footer>
   Registration 2024/166584/07 &middot; Director Che Torrez Stuurman-Moses<br>
   Every figure in the plan traces to a quotation in the annexures &mdash;
   see <a href="sources.html">sources</a>. The application documents are filed with
-  the submission through eThuse.
+  the submission through eThuse.<br>
+  Follow the label: <a href="https://www.instagram.com/vujlabel/">instagram.com/vujlabel</a>
 </footer>
 </div></body></html>
 """
