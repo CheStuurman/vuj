@@ -107,9 +107,10 @@ def index_html():
     parts.append("<h2>The director</h2>\n")
     parts.append(card("cv.html", "Curriculum vitae",
                       "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
-    parts.append(card("management.html", "Management",
-                      "Who runs the business, and the one drawing it takes.", alt=True))
     parts.append("<h2>Risk and management</h2>\n")
+    parts.append(card("management.html", "Management",
+                      "Who runs the business, the one drawing it takes, and where each requirement "
+                      "of the plan is met."))
     parts.append(card("risks.html", "Risks and how they are controlled",
                       "Each risk, and the mechanism in the plan that answers it.", alt=True))
     parts.append("<h2>Financial statements</h2>\n")
