@@ -81,7 +81,7 @@ def build():
         if index >= 3:
             parts.append("Bank fees " + money(BANK))
             total += BANK
-            parts.append("Salary " + money(SALARY))
+            parts.append("Founder's salary " + money(SALARY))
             total += SALARY
         service = count * INSTALMENT
         total += service
@@ -126,7 +126,12 @@ def main():
         "grows. Volume is not what makes the repayment safe — **the plan breaks even at 198 garments "
         "a year against the 596 it models in year 1 and 512 a year after that.**\n\n"
         "Each tranche is released against a signed stage and funds exactly its own payments; nothing "
-        "is drawn ahead of the obligation it settles. The year-by-year cash flow is at chapter 5.")
+        "is drawn ahead of the obligation it settles. The year-by-year cash flow is at chapter 5.\n\n"
+        "**The making of each run is paid out of the sales that come before its order goes in** (3.7). "
+        "Run 1's sales carry Run 2's production, which is why the R60,666.11 sits in Run 1's row and "
+        "Run 2's row carries none; every run from Run 3 carries its own. Across the ten runs that is "
+        "nine payments of R60,666.11 for the nine runs made after the first — whose samples, fabric "
+        "and making, R87,021.88, Tranche 1 carries.")
     block_2_1 = "### 2.1 Cash flow table\n\n" + header + "\n" + body + "\n\n" + paragraph + "\n\n"
 
     run_closing = [row[4] for row in rows[4:]]

@@ -114,14 +114,14 @@ Every line is supported by a supplier quote or costing held on file: the equipme
 | **Showcase and launch** | R13,328.44 | Breakages deposit refunded R5,000.00 | — | R18,328.44 |
 | Run 1 — Months 1–6 | R18,328.44 | Sales R975,649.22 | Rebuild R60,666.11 · Card processing R34,061.10 · Returns provision R11,900.00 · Loan service 3 × R23,050.19 = R69,150.57 | R818,199.88 |
 | Run 2 — Months 7–12 | R818,199.88 | Orders R734,606.47 | Card processing R25,646.01 · Returns provision R8,960.00 · Loan service 6 × R23,050.19 = R138,301.14 | R1,379,899.20 |
-| Run 3 — Months 13–18 | R1,379,899.20 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R1,772,842.41 |
-| Run 4 — Months 19–24 | R1,772,842.41 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,165,785.62 |
-| Run 5 — Months 25–30 | R2,165,785.62 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,558,728.83 |
-| Run 6 — Months 31–36 | R2,558,728.83 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,951,672.04 |
-| Run 7 — Months 37–42 | R2,951,672.04 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,344,615.25 |
-| Run 8 — Months 43–48 | R3,344,615.25 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,737,558.46 |
-| Run 9 — Months 49–54 | R3,737,558.46 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R4,130,501.67 |
-| Run 10 — Months 55–60 | R4,130,501.67 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Salary R108,000.00 · Loan service 3 × R23,050.19 = R69,150.57, closing the loan | R4,592,595.45 |
+| Run 3 — Months 13–18 | R1,379,899.20 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R1,772,842.41 |
+| Run 4 — Months 19–24 | R1,772,842.41 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,165,785.62 |
+| Run 5 — Months 25–30 | R2,165,785.62 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,558,728.83 |
+| Run 6 — Months 31–36 | R2,558,728.83 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R2,951,672.04 |
+| Run 7 — Months 37–42 | R2,951,672.04 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,344,615.25 |
+| Run 8 — Months 43–48 | R3,344,615.25 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R3,737,558.46 |
+| Run 9 — Months 49–54 | R3,737,558.46 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 6 × R23,050.19 = R138,301.14 | R4,130,501.67 |
+| Run 10 — Months 55–60 | R4,130,501.67 | Orders R734,606.47 | Production R60,666.11 · Card processing R25,646.01 · Returns R8,960.00 · Bank fees R90.00 · Founder's salary R108,000.00 · Loan service 3 × R23,050.19 = R69,150.57, closing the loan | R4,592,595.45 |
 
 **Run 1 is the launch allocation** — 17 styles across five sizes at four units a size, 20 a style, 340 in all. That is the allocation the manufacturing agreement prices. **Runs 2 onward are replenishment:** the business manufactures what it has sold, and the base case holds that volume flat deliberately. The growth case at 7 shows the result if it grows. Volume is not what makes the repayment safe — **the plan breaks even at 198 garments a year against the 596 it models in year 1 and 512 a year after that.**
 
@@ -732,7 +732,7 @@ The business is run by its director, **Che Torrez Stuurman-Moses**, its founder,
 | An online store built and run in house | Content creation, content marketing, style guides, editorial and copywriting |
 | Cost control and operations | Studio and gear operations management |
 
-**What the facility pays the director.** One salary of R108,000 a run, from Run 3 (2.1). The design, the casting, the staging and the online store are the director's own work and are not paid for out of the facility, nor are the operating costs that have brought the brand to this point.
+**What the facility pays the director.** The facility pays no salary at all. It funds the first run, the equipment, the float and the showcase — the money that becomes stock and then sales. The business itself then pays **one salary of R108,000 a run, beginning with Run 3 at month 13, out of trading and not out of the facility** (2.1): the director's remuneration, and the only drawing on the business. The collection design and the online label are the director's own work and are not paid for out of the facility, nor are the operating costs that have brought the brand to this point.
 
 ---
 
