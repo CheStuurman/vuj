@@ -94,6 +94,9 @@ def index_html():
                       "The same plan as a web page, with the tables and figures.", alt=True))
     parts.append(card(FILES[2], "Business plan &mdash; editable",
                       "Word format, if you prefer to work in the document.", alt=True))
+    parts.append(card("loan.html", "Loan breakdown and terms",
+                      "The loan and grant split, the terms, the moratorium accrual and the "
+                      "full 54-instalment schedule, on one page.", alt=True))
     parts.append(card("sources.html", "Sources of the figures",
                       "Where every number comes from, and when each document was issued.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G"))
@@ -104,10 +107,83 @@ def index_html():
 
 def sources_html():
     body = (PLAN / "SOURCES.md").read_text(encoding="utf-8")
-    escaped = (body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
-    return (HEAD + '<h2>Sources</h2>\n<pre style="white-space:pre-wrap;font-size:13px;'
-            'line-height:1.6;background:#ffffff;padding:20px;border-radius:8px;'
-            'border:1px solid #cdebd9">' + escaped + "</pre>\n" + FOOTER)
+    return (HEAD + '<h2>Sources</h2>\n' + md_to_html(body) + FOOTER)
+
+
+def inline(text):
+    while "**" in text:
+        text = text.replace("**", "<strong>", 1).replace("**", "</strong>", 1)
+    return text
+
+
+def md_to_html(body):
+    """A small renderer: headings, tables, bold, bullet lists, paragraphs."""
+    out, rows, bullets = [], [], []
+    in_table, in_list = False, False
+
+    def close():
+        nonlocal in_table, in_list
+        if in_table:
+            out.append("</tbody></table>\n")
+            rows.clear()
+            in_table = False
+        if in_list:
+            out.append("</ul>\n")
+            bullets.clear()
+            in_list = False
+
+    for raw in body.splitlines():
+        line = raw.rstrip()
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if all(set(c) <= set("-: ") for c in cells):
+                continue
+            if not in_table:
+                close()
+                out.append('<table><thead><tr>'
+                           + "".join("<th>%s</th>" % inline(c) for c in cells)
+                           + "</tr></thead><tbody>\n")
+                in_table = True
+            else:
+                out.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in cells)
+                           + "</tr>\n")
+            continue
+        if line.startswith("- "):
+            if not in_list:
+                close()
+                out.append("<ul>\n")
+                in_list = True
+            bullets.append(line[2:])
+            out.append("<li>%s</li>\n" % inline(line[2:]))
+            continue
+        if line.startswith("#"):
+            close()
+            level = min(3, len(line) - len(line.lstrip("#")))
+            out.append("<h%d>%s</h%d>\n" % (level, inline(line.lstrip("# ")), level))
+            continue
+        if not line:
+            close()
+            continue
+        close()
+        out.append("<p>%s</p>\n" % inline(line))
+    close()
+    return "".join(out)
+
+
+def loan_html():
+    """The loan and repayment blocks of the plan, standalone: 1.4, 1.5 and chapter 3."""
+    text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
+    blocks = []
+    for start, end in (("### 1.4 Loan and grant split", "### 1.6 Use of the full facility"),
+                       ("## 3. REPAYMENT", "## 4. ONLINE UNIT ECONOMICS")):
+        chunk = text[text.index(start):text.index(end)]
+        blocks.append(md_to_html(chunk))
+    note = ("<p class=\"sub\">The whole of the repayment position — the loan and grant split, "
+            "the terms, the moratorium accrual and the full 54-instalment schedule. "
+            "The same figures appear in the plan at 1.4, 1.5 and chapter 3, which stays as it is.</p>\n")
+    return (HEAD + "<h2>Loan breakdown and terms</h2>\n" + note
+            + "".join(blocks) + FOOTER)
+
 
 
 READ_ME = """FORMS CLOTHING (PTY) LTD — business plan and application documents
@@ -131,6 +207,7 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "loan.html").write_text(loan_html(), encoding="utf-8")
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
     (DIST / "READ-ME-FIRST.txt").write_text(READ_ME, encoding="utf-8")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
