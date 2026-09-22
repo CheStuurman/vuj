@@ -207,7 +207,9 @@ R23,050.19 a month is **26% of the monthly contribution** from Month 13 (R88,540
 
 ### 3.5 The capital retained
 
-By the end of Run 2 the business holds **R1,379,899.20**.
+By the end of Run 2 the business holds **R1,379,899.20**. That is deliberate: each replenishment run's production outlay of R60,666.11 carries **R639,334.35** of contribution, and the growth in the plan is funded by keeping the capital rather than returning it early.
+
+The two runs contribute **R1,569,022.47** against a facility of **R1,550,198.87** — more than the whole facility — and R1,379,899.20 of it is still in the business at the end of Run 2.
 
 ### 3.6 Repayment schedule
 
