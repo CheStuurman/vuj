@@ -2,7 +2,7 @@
 
 _Compiled 22 September 2026 from the curriculum vitae held at particular P11. Every line below is drawn from that document._
 
-**Che Torrez Stuurman-Moses** is the founder, sole director and designer of FORMS CLOTHING (PTY) LTD, trading as Vúj. The business is run day to day by the director (R-19).
+**Che Torrez Stuurman-Moses** is the founder, sole director and designer of FORMS CLOTHING (PTY) LTD, trading as Vúj. The business is run day to day by the director (R-19), who is available to it full time and has led the label as creative director since its inception.
 
 ## Training
 
