@@ -51,7 +51,7 @@ Coursework: principles of photography · cinematography · post-production and e
 |---|---|---|---|
 | 2026 – current | Luxury consultant | Sava Lifestyle | Campaigns · consulting · clothing design · wardrobe styling · location manager · art department coordinator. Managing creative assets, directing and styling shoots, planning events, designing clothing products for the showroom, showroom consultancy |
 | February 2026 – current | Studio manager | The Studio CPT | Operations · bookings · studio and gear maintenance · striking. Setting up lighting, camera and backdrops, and assisting clients with studio shoots |
-| Since inception | Creative director | Vúj — Vújstore | Women's clothing design · photographer · cast coordinator · props master · production manager · art department coordinator. Leading collections through the phases of production and guiding concepts through studio shoots |
+| Since inception | Creative director | **Vúj** | Women's clothing design · photographer · cast coordinator · props master · production manager · art department coordinator. Leading collections through the phases of production and guiding concepts through studio shoots |
 | March 2025 – July 2025 | Casting coordinator and studio director | Kamikazi — Moonlighting Production Services ZA | Directing for camera while adhering to a client brief · call sheets · casting calls |
 | January 2025 – February 2025 | Operations manager | Gear House — Professional Blur Photo ZA | Operations · gear checking · technical assistant. Delivering gear from storage to front of house against checklist, maintaining it to industry standards |
 | 2025 | Assistant director | Double-Barrel Collective | Production support |
