@@ -8,7 +8,7 @@
 
 ### 1.1 Allocation
 
-FORMS CLOTHING requests **R135,301.12** as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
+FORMS CLOTHING requests **R135,301.12** from SEDFA as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
 
 | Expense | Initial |
 |---|---|
@@ -185,7 +185,7 @@ Trading begins once the first garments of the first run are placed into the stor
 
 We request the moratorium in full: **no payment of any kind falls due in the six months following drawdown.** The first instalment is payable in the seventh month from drawdown, and the 54 instalments that follow run to month 60 — the full term, with nothing brought forward.
 
-**The moratorium is on principal and instalments only. Interest is not waived — it accrues monthly and is capitalised**, which is why the balance when repayments begin is R1,112,551.85 rather than R1,085,139.21. The funder's own terms provide for this: interest continues to accrue over the moratorium. The accrual is R27,412.64 over the six months, at 5% a year compounding monthly.
+**The moratorium is on principal and instalments only. Interest is not waived — it accrues monthly and is capitalised**, which is why the balance when repayments begin is R1,112,551.85 rather than R1,085,139.21. SEDFA's moratorium terms provide for this: interest continues to accrue over the moratorium. The accrual is R27,412.64 over the six months, at 5% a year compounding monthly.
 
 | Month from drawdown | Interest accrued | Balance |
 |---|---|---|
@@ -675,7 +675,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | R-14 | Talent booking deposit taken at **50%** (R38,250 in Tranche 2 and R38,250 in Tranche 3) — to confirm | Tranche 2 / 3 split |
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
-| R-17 | The moratorium **accrues interest** on the funder's own terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
+| R-17 | The moratorium **accrues interest** on SEDFA's terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
 
 ---
 

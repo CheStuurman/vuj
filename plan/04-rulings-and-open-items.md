@@ -22,7 +22,7 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 | R-14 | Talent booking-deposit percentage taken at **50%** (R38,250 in Tranche 2, R38,250 in Tranche 3) — to confirm | Tranche 2 / 3 split |
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
-| R-17 | The moratorium **accrues interest** on the funder's own terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
+| R-17 | The moratorium **accrues interest** on SEDFA's terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
 
 ## Verified tonight
 
@@ -40,6 +40,7 @@ _Version v4 · 22 September 2026 · Working register behind the plan at 07-busin
 - Chapters 5 to 10 are written in the document's own structure. The commission ceiling at 10.3 was corrected by one cent in two rows (35% → R1,628.24, +R430.44; 40% → R1,484.76, +R286.96), and 10.4 now carries the consignment cover: studio cover, a 20% cap, a 7-day recall and ship-on-instruction.
 - The moratorium accrual was reproduced month by month from the loan and matches the plan: R4,521.41 · R4,540.25 · R4,559.17 · R4,578.17 · R4,597.24 · R4,616.40 = **R27,412.64**, balance **R1,112,551.85** at month 6, an effective 5.116% a year. The funder's own terms confirm interest accrues over the moratorium. Capitalising costs R284.16 more than servicing it in cash and defers R27,412.64.
 - The plan's rulings table was synced to this register (R-3 to R-6, R-8, R-14 still read four tranches and T3/T4), its open-items table no longer lists Q1 or P1, and the initial request labels the Tranche 2 and 3 venue and production payments as halves rather than deposits, since neither supplier requires one.
+- SEDFA is the funder, and its own site settles several things: it was formed on 1 October 2024 from sefa, Seda and the CBDA as a state-owned company (NCR 20821); its **term loan repays over 12 to 60 months**, so the plan's 60-month term sits at SEDFA's published maximum; asset finance covers serial-numbered moveable assets while term loans cover equipment used in production, and **SEDFA may take the financed asset as security** — the R34,950.80 equipment can carry its own line. Applications run through a free eThuse account. The moratorium and interest wording is **not published on the product pages**: it will be in the programme rules or the application guide, and should be quoted into 3.2 and R-17 once sighted.
 
 ## Open inputs — numbers
 
