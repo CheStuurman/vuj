@@ -320,9 +320,17 @@ No run is ordered until the previous run's sales have earned its full production
 
 The returns provision is a **rate, not an estimate**: one return costs **R125.18** — the **R100.18** card fee paid again on the replacement sale, plus **R25.00** of handling, inspection and repack — and **28%** of orders carry it, which is R35.05 an order, provided at R35.00.
 
-### 4.3 Break-even
+### 4.3 Shipping
 
-Fixed costs of R506,432.14 against a contribution of R2,497.40 a garment put break-even at **198 garments**; on the basis where both legs are absorbed, **204**. Against the plan's volumes — 596 garments in year 1 and 512 a year after — that is 33% and 39% of volume.
+**R120 economy, charged to the customer at checkout and matched by the courier cost.** The card fee on the freight is R3.48, absorbed — **R1,781.76 a year on 512 orders, 0.2% of the year's surplus.**
+
+**An express tier is held back.** R125 overnight is only honourable while the studio holds cover for every live line, and that is a claim the brand cannot keep once stock sits with a stockist. It can be added later as a paid upgrade on **studio-stocked lines only**, if launch shows the cover holding across a run or two — priced as an option, never as a blanket rate.
+
+### 4.4 Break-even
+
+**198 garments a year** in steady state — fixed costs of R506,432.14 against a contribution of R2,497.40 a garment — the volume at which the business covers its cost of goods, card fees, returns, the founder's salary, bank fees and the full loan service. **The plan sells 596 in its first year and 512 a year after**, so break-even sits at 33% of year 1 and 39% of steady-state volume; on the basis where both legs are absorbed the figure is **204**.
+
+On price alone, Run 1's costs and its first year of service are covered at **R773.46 a garment**; the plan sells at R3,299.99.
 
 ---
 
