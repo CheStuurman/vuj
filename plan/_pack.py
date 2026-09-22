@@ -61,7 +61,7 @@ Youth Challenge Fund, Blue Channel</p>
 FOOTER = """<footer>
   Registration 2024/166584/07 &middot; Director Che Torrez Stuurman-Moses<br>
   Every figure in the plan traces to a quotation in the annexures &mdash;
-  see <a href="sources.html">sources</a>. The application documents are filed with
+  see <a href="%ssources.html">sources</a>. The application documents are filed with
   the submission through eThuse.<br>
   Follow the label: <a href="https://www.instagram.com/vujlabel/">instagram.com/vujlabel</a>
 </footer>
@@ -80,53 +80,53 @@ def pretty(name):
     return "<b>%s</b> &mdash; %s" % (code, rest.replace("-", " "))
 
 
-def listing(folder, heading):
+def listing(folder, heading, prefix=""):
     root = DIST / folder
     if not root.exists():
         return ""
     files = sorted(root.glob("*.pdf"))
     if not files:
         return ""
-    rows = "".join('<li><a href="%s/%s">%s</a></li>\n' % (folder, p.name, pretty(p.name))
+    rows = "".join('<li><a href="%s%s/%s">%s</a></li>\n' % (prefix, folder, p.name, pretty(p.name))
                    for p in files)
     return "<h2>%s</h2>\n<ul>%s</ul>\n" % (heading, rows)
 
 
-def index_html():
+def index_html(prefix=""):
     parts = [HEAD]
     parts.append('<h2>Founder&rsquo;s statement</h2>\n')
-    parts.append(card("founder.html", "Founder's statement",
+    parts.append(card(prefix + "founder.html", "Founder's statement",
                       "Why this business, what is already in place, and what the money does."))
     parts.append("<h2>The plan</h2>\n")
-    parts.append(card(FILES[0], "Business plan &mdash; PDF",
+    parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
-    parts.append(card(FILES[1], "Business plan &mdash; browsable",
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; browsable",
                       "The same plan as a web page, with the tables and figures.", alt=True))
-    parts.append(card(FILES[2], "Business plan &mdash; editable",
+    parts.append(card(prefix + FILES[2], "Business plan &mdash; editable",
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append("<h2>The director</h2>\n")
-    parts.append(card("cv.html", "Curriculum vitae",
+    parts.append(card(prefix + "cv.html", "Curriculum vitae",
                       "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
     parts.append("<h2>Risk and management</h2>\n")
-    parts.append(card("management.html", "Management",
+    parts.append(card(prefix + "management.html", "Management",
                       "Who runs the business, the one drawing it takes, and where each requirement "
                       "of the plan is met."))
-    parts.append(card("risks.html", "Risks and how they are controlled",
+    parts.append(card(prefix + "risks.html", "Risks and how they are controlled",
                       "Each risk, and the mechanism in the plan that answers it.", alt=True))
     parts.append("<h2>Financial statements</h2>\n")
-    parts.append(card("balance.html", "Balance sheet",
+    parts.append(card(prefix + "balance.html", "Balance sheet",
                       "Projected at each drawdown and at the end of year 1."))
-    parts.append(card("pnl.html", "Profit and loss",
+    parts.append(card(prefix + "pnl.html", "Profit and loss",
                       "Five years, on the same basis as the cash flow.", alt=True))
-    parts.append(card("loan.html", "Loan breakdown and terms",
+    parts.append(card(prefix + "loan.html", "Loan breakdown and terms",
                       "The loan and grant split, the terms, the moratorium accrual and the "
                       "full 54-instalment schedule, on one page.", alt=True))
     parts.append("<h2>Evidence</h2>\n")
-    parts.append(card("sources.html", "Sources of the figures",
+    parts.append(card(prefix + "sources.html", "Sources of the figures",
                       "Where every number comes from, and when each document was issued.", alt=True))
-    parts.append(listing("annexures", "Annexures &mdash; A to G"))
-    parts.append(listing("particulars", "Particulars &mdash; P1 to P11"))
-    parts.append(FOOTER)
+    parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
+    parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
+    parts.append(FOOTER % prefix)
     return "".join(parts)
 
 
@@ -306,10 +306,12 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
-    # The funder-facing filename: the same page, so a hosted link can read
-    # .../funding-proposal-index.html while the zipped folder still opens on index.html.
-    (DIST / "funding-proposal-index.html").write_text(index_html(), encoding="utf-8")
-    (DIST / "funding-proposal.html").unlink(missing_ok=True)
+    # The funder-facing path: dist/funding-proposal/index.html, so a hosted link
+    # reads .../funding-proposal/ and every link inside points one level up.
+    proposal = DIST / "funding-proposal"
+    proposal.mkdir(exist_ok=True)
+    (proposal / "index.html").write_text(index_html(prefix="../"), encoding="utf-8")
+    (DIST / "funding-proposal-index.html").unlink(missing_ok=True)
     (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
     (DIST / "director.html").write_text(director_html(), encoding="utf-8")

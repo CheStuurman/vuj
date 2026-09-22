@@ -40,7 +40,7 @@ INDEX = """<!DOCTYPE html>
 <a href="/edit">Editor — write into 07-business-plan.md and save</a>
 <a class="alt" href="%s">Preview — the rendered plan</a>
 <a class="alt" href="/loan">Loan breakdown and terms — the standalone page</a>
-<a class="alt" href="/funding-proposal-index">The funding proposal — the funder's index, and the whole bundle behind it</a>
+<a class="alt" href="/funding-proposal/">The funding proposal — /funding-proposal/index, the whole bundle behind it</a>
 <p>Both pages reload themselves as the files change. Keep this tab open.
 The editor is <code>/edit</code>; the preview is <code>%s</code>; the loan page is <code>/loan</code>;
 the package is <code>/dist/</code>.</p>
@@ -259,7 +259,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         if self.path.startswith("/funding-proposal"):
-            self.path = "/dist/funding-proposal-index.html"
+            self.path = "/dist/funding-proposal/index.html"
         if self.path.startswith("/dist"):
             rel = self.path.split("?", 1)[0]
             if rel in ("/dist", "/dist/"):
@@ -278,6 +278,21 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return
             self.send_error(404)
             return
+        # Anything else that exists in the package is served from it, so the pages
+        # inside dist/ can be viewed at the root while the plan is being edited.
+        if not self.path.startswith(("/edit", "/loan", "/__")):
+            candidate = (PLAN / "dist" / self.path.split("?", 1)[0].lstrip("/")).resolve()
+            if str(candidate).startswith(str(PLAN / "dist")) and candidate.is_file():
+                payload = candidate.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type",
+                                 mimetypes.guess_type(str(candidate))[0]
+                                 or "application/octet-stream")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+                return
         if self.path.startswith("/loan"):
             try:
                 sys.path.insert(0, str(PLAN))
