@@ -30,20 +30,22 @@ The initial request funds the first run into retail stores — sample sets, the 
 | Tranche | Drawn when | Funds | Amount |
 |---|---|---|---|
 | 1 | Manufacturing order placed | Samples; fabric, trims and labels; manufacturing and cutting; equipment, held in storage; minimum cash float | R135,301.12 |
-| 2 |  Buyer showcase  | Venue deposit; production deposit; talent booking deposit | R709,948.88 |
-| 3 | On confirmation and delivery, ahead of the event | Venue balance; production balance; model booking settlement | R704,948.87 |
+| 2 |  Buyer showcase  | Venue, first half; production, first half; talent booking deposit | R709,948.88 |
+| 3 | On confirmation and delivery, ahead of the event | Venue, balance; production, balance; talent settlement | R704,948.87 |
 | **Facility** | | | **R1,550,198.87** |
 
 ### 1.3 Balances to be paid
 
 | Balance | Amount | Payable |
 |---|---|---|
-| **Tranche 2** — venue deposit R67,500.00 · refundable breakages R5,000.00 · production deposit R599,198.88 · model booking deposit R38,250.00 | R709,948.88 | On signed venue booking and production agreement |
-| **Tranche 3** — venue balance R67,500.00 · production balance R599,198.87 · model booking settlement R38,250.00 | R704,948.87 | On delivery confirmation, ahead of the event |
+| **Tranche 2** — venue, first half R67,500.00 · refundable breakages R5,000.00 · production, first half R599,198.88 · talent booking deposit R38,250.00 (50% — to be confirmed) | R709,948.88 | On signed venue booking and production agreement |
+| **Tranche 3** — venue, balance R67,500.00 · production, balance R599,198.87 · talent settlement R38,250.00 | R704,948.87 | On delivery confirmation, ahead of the event |
 | Initial request — samples, fabric, manufacturing and cutting, equipment, float | R135,301.12 | Signed funding agreement |
 | **FACILITY** | **R1,550,198.87** | |
 
 Of the R1,550,198.87 facility, R135,301.12 is requested up front. The remaining **R1,414,897.75** is payable only against the signed stages above.
+
+**Talent booking.** The plan carries a 50% talent booking deposit — R38,250.00 in Tranche 2 and R38,250.00 in Tranche 3 — and a deposit agreement is being requested from the agency. If the agency requires payment in full at booking, the whole R76,500.00 moves into Tranche 2 and Tranche 3 falls by R38,250.00; if it is settled on the event day, both halves sit in Tranche 3. The facility, the loan, the grant and the repayment schedule are unchanged in every case — only the drawdown timing moves.
 
 The venue and production balances can be negotiated where needed: **no agreement is signed before Tranche 2**. These companies have been selected to show industry rates, and the plan is budgeted at those rates — any saving negotiated before signature is held by the facility.
 
@@ -94,7 +96,7 @@ Trading begins once the first garments of the first run are placed into retail s
 
 ### 1.9 Basis of the figures
 
-Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87 — media-asset are billed into production budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
+Every line is supported by a supplier quote or costing held on file: the equipment quotation, the venue quotation, the showcase production costing, and the manufacturing, cutting, fabric and trims costings for the 340-garment first run and the 256-garment runs that follow. The facility is final at R1,550,198.87. The showcase production line carries the media-asset work, which is billed into that budget. The quotes evidence market rates; the plan is budgeted at the quoted rates, and any sourcing saving passes through.
 
 ---
 
@@ -645,18 +647,18 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 |---|---|---|
 | R-1 | The venue is paid in full before the event — no booking deposit is required to hold it | Venue money sits in T3 and T4, not in the initial request |
 | R-2 | Venue confirmed at **R135,000 plus a refundable R5,000 breakages deposit = R140,000** | Venue line, project cost and facility |
-| R-3 | The production supplier requires **no initial deposit** — the T3 deposit is the business's own commitment to secure the supplier and lock pricing | Tranche structure |
-| R-4 | **Four tranches replace the "set-up" phases.** "Set-up" now refers only to the venue set-up on the eve of the event | Sections 1 and 2 |
-| R-5 | Manufacturing and cutting paid in full in **T2**; equipment purchased in **T2 and held in storage** | T2 |
-| R-6 | Talent — the same agency and models — is **booked once, for the buyer's showcase**: booked in T3 and settled in T4 | Talent R76,500 |
+| R-3 | The production supplier requires **no initial deposit** — the Tranche 2 payment is the business's own commitment to secure the supplier and lock pricing | Tranche structure |
+| R-4 | **Three tranches replace the "set-up" phases** — Tranche 1 carries the whole first run, including manufacturing and equipment. "Set-up" refers only to the venue set-up on the eve of the event | Sections 1 and 2 |
+| R-5 | Manufacturing and cutting paid in full in **Tranche 1**; equipment purchased in **Tranche 1 and held in storage** | Tranche 1 |
+| R-6 | Talent — the same agency and models — is **booked once, for the buyer's showcase**: booked in Tranche 2 and settled in Tranche 3 | Talent R76,500 |
 | R-7 | The **media-asset creation day is withdrawn entirely** — no media-asset budget, no X in the facility and no studio booking | T2 reduced by R76,500 |
-| R-8 | **Trading begins at the end of T2** | Revenue timing, sections 2 and 5 |
+| R-8 | **Trading begins once the first garments of the first run are placed into the two stores** | Revenue timing, sections 2 and 5 |
 | R-9 | The two-store placement is covered by the **existing commission terms** | Section 10 |
 | R-10 | The **online store is built by the owner**; bank charges through launch are owner-funded (R225) | Funding sources |
 | R-11 | The R5,000 breakages deposit is repaid after the event and **credited to contingency** — not income | Cash flow |
 | R-12 | Industry-cost basis: quotes evidence market rates, the plan is budgeted at the quoted rates, sourcing savings pass through | Disclosure, 4 and 10 |
 | R-13 | Equipment EST 1675 at **R34,950.80** replaces the original kit; the delta is absorbed by contingency | Equipment and contingency |
-| R-14 | Talent booking deposit taken at **50%** (R38,250 in T3 and R38,250 in T4) — to confirm | T3 / T4 split |
+| R-14 | Talent booking deposit taken at **50%** (R38,250 in Tranche 2 and R38,250 in Tranche 3) — to confirm | Tranche 2 / 3 split |
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
 
@@ -666,13 +668,11 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 | Item | What is needed | What it moves |
 |---|---|---|
-| **Y** | Courier Guy and DHL delivery accounts — amount, and whether it draws the R13,328.44 float or sits as its own T2 cost | Contingency or T2 |
-| Talent deposit % | Confirm 50% or give the rate | T3 / T4 split only |
-| **H10** | Itemisation of the R1,198,397.75 production budget | Section 1 and 4 detail |
-| **Q1** | R2,100 a run from the 8.2 split against the R145 cost model | Section 8 |
-| **P1** | Trigger basis | Sections 3.7 and 8 |
-| **N5** | Both-legs row of the returns table, re-run at 203 | Section 6.4 |
-| **Z3 / Z4** | Supplier tax invoices; De Arend VAT status — input VAT of about R17,608.70 on the R135,000 hire if the vendor is registered, with no claim on the refundable R5,000 | VAT recovery |
+| **Y** | The parcel rate — Courier Guy and DHL delivery accounts: what a parcel costs, not a capital amount. The cost is per parcel and paid out of the sale, so no funded float is needed; an account needs only a payment method, and a small prepaid balance if a wallet is used | Unit economics, and the both-legs rows at 6.2 |
+| Talent deposit % | Confirm 50% or give the rate — R38,250 in Tranche 2 and R38,250 in Tranche 3; a deposit agreement is being requested | Tranche 2 / 3 split only |
+| **H10** | Itemisation of the R1,198,397.75 production budget — the itemised pages of the supplier quote | Section 1 and 4 detail |
+| **N5** | Both-legs rows of the returns table — final once the parcel rate at Y is known | Section 6.4 |
+| **Z3 / Z4** | Supplier tax invoices; De Arend's VAT number on the invoice. De Arend is believed VAT-registered, which puts about R17,608.70 of input VAT inside the R135,000 hire, with no VAT on the refundable R5,000. Recovery requires the business itself to be VAT-registered, which the plan's ex-VAT and incl-VAT pricing already assumes | VAT recovery, if the business is registered |
 | Grant cap | Confirm the 30% is a percentage and not a capped rand amount — on this facility R465,059.66 | Loan / grant split |
 
 ## OPEN ITEMS — DOCUMENTS
@@ -693,7 +693,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | A | Repayment schedule — 54 instalments | Computed on the loan of R1,085,139.21; re-runs from `plan/_model.py` |
 | B | Equipment quotation, EST 1675 — R34,950.80 | On file |
 | C | Venue quotation, De Arend — R140,000, of which R5,000 refundable | On file |
-| D | Showcase production costing — R1,198,397.75 | On file; itemisation outstanding |
+| D | Showcase production costing — R1,198,397.75 | On file; itemised in the supplier quote — file the itemised pages as Exhibit D |
 | E | Manufacturing, cutting, fabric and trims costings — 340-garment first run and the 256-garment runs | On file |
 | F | Buyer's showcase quote | Renewal outstanding |
 
@@ -703,4 +703,4 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 
 This is the plan in its revised state, prepared 21 September 2026. Every figure above is quote-backed and footed: the three tranches sum to the facility, each tranche's 70/30 split sums to the loan and grant, and the 54 instalments clear the loan to the rand.
 
-What is open is listed above — two numbers (Y and the talent deposit) and two document items (§11 and §12/G1). On your confirmation this document exports to DOCX and PDF for submission.
+What is open is listed above: the numbers are Y, the talent deposit percentage, H10's itemisation, N5's freight rows, Z3/Z4 and the grant cap; the documents are §11, §12/G1, CP1 and the contents page. None of them changes the facility, the loan, the grant or the repayment schedule. On your confirmation this document exports to DOCX and PDF for submission.
