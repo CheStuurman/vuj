@@ -92,16 +92,11 @@ def listing(folder, heading):
     return "<h2>%s</h2>\n<ul>%s</ul>\n" % (heading, rows)
 
 
-def statement_body():
-    text = (PLAN / "FOUNDER.md").read_text(encoding="utf-8")
-    lines = [line for line in text.splitlines() if not line.startswith("# ")]
-    return md_to_html("\n".join(lines))
-
-
 def index_html():
     parts = [HEAD]
     parts.append('<h2>Founder&rsquo;s statement</h2>\n')
-    parts.append('<div class="statement">%s</div>\n' % statement_body())
+    parts.append(card("founder.html", "Founder's statement",
+                      "Why this business, what is already in place, and what the money does."))
     parts.append("<h2>The plan</h2>\n")
     parts.append(card(FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
