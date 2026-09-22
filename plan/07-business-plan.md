@@ -277,6 +277,18 @@ Interest inside the instalments R132,158.19, plus R27,412.64 capitalised over th
 
 ### 3.7 Run funding mechanism
 
+**No run is ordered until the previous run's sales have earned its full production cost.** The money is needed in the order the work happens:
+
+| For a 256-garment run | Cost | Covered by |
+|---|---|---|
+| Fabric, trims and labels — bought first | R23,546.11 | the first **9 garments** sold |
+| Manufacturing R120.00/unit and cutting R500/style minimum | R37,120.00 | the same pot, continuing |
+| **Full run** | **R60,666.11** | **22 garments** |
+
+If a run sells more slowly, the trigger arrives later and the delivery moves with it, so stock never accumulates and cash is never committed ahead of demand.
+
+Run 1 is larger — **340 garments** — so its materials and making come to R80,572.18 (fabric, trims and labels R31,272.18 · manufacturing and cutting R49,300.00), which is 29 garments of sales. It is funded up front in Tranche 1 rather than from a prior run.
+
 No run is ordered until the previous run's sales have earned its full production cost: R60,666.11 for a 256-garment run, earned by 22 garments sold. If a run sells more slowly, the trigger arrives later and the delivery moves with it, so stock never accumulates and cash is never committed ahead of demand.
 
 ---
