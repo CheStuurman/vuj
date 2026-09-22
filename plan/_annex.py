@@ -3,12 +3,16 @@
 
 Run:  python3 plan/_annex.py
 Sources stay untouched on the Desktop. Re-run after adding or replacing a file.
+The CV at P11 is regenerated from CV.md, so it always carries the corrected brand.
 """
 import pathlib
 import shutil
+import subprocess
+import sys
 
 SRC = pathlib.Path("/Users/user/Desktop/LATEST")
-OUT = pathlib.Path(__file__).resolve().parent / "dist"
+PLAN = pathlib.Path(__file__).resolve().parent
+OUT = PLAN / "dist"
 
 PARTICULARS = [
     ("Annual Returns.pdf", "particulars/P1-annual-returns.pdf"),
@@ -22,8 +26,6 @@ PARTICULARS = [
     ("SEDFA CLIENT SELF DECLARATION .pdf", "particulars/P9-sedfa-client-self-declaration-2026-09-11.pdf"),
     ("SEDFA SHAREHOLDING AND BENEFICIAL OWNERSHIP DECLARATION 5% 2.pdf",
      "particulars/P10-sedfa-shareholding-and-beneficial-ownership-declaration-2025-07-28.pdf"),
-    ("/Users/user/Desktop/CV/CURRICULUM VITAE OF CHE STUURMAN-MOSES  2.pdf",
-     "particulars/P11-curriculum-vitae-che-stuurman-moses.pdf"),
 ]
 
 ANNEXURES = [
@@ -70,6 +72,16 @@ def main():
     print("copied %d files into %s" % (copied, OUT))
     for name in missing:
         print("MISSING:", name)
+
+    cv = OUT / "particulars" / "P11-curriculum-vitae-che-stuurman-moses.pdf"
+    cv.parent.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run([sys.executable, str(PLAN / "_md2pdf.py"),
+                             str(PLAN / "CV.md"), str(cv)],
+                            capture_output=True, text=True)
+    if result.returncode == 0 and cv.exists():
+        print("generated %s — %d KB" % (cv.name, cv.stat().st_size / 1024))
+    else:
+        print("CV PDF FAILED:", (result.stderr or result.stdout).strip()[:200])
 
 
 if __name__ == "__main__":

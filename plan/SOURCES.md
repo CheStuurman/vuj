@@ -33,7 +33,7 @@ _Every figure in the business plan traces to one of these documents. Compiled 22
 | P8 | Proof of residence, 10 September 2026 |
 | P9 | SEDFA client self-declaration, 11 September 2026 |
 | P10 | SEDFA shareholding and beneficial ownership declaration, 28 July 2025 — **older than three months** |
-| P11 | Curriculum vitae — Che Torrez Stuurman-Moses, June 2026 |
+| P11 | Curriculum vitae — Che Torrez Stuurman-Moses. Reformatted from the June 2026 original and regenerated from `plan/CV.md`, so the brand is named Vúj throughout. The original Pages CV is held on file |
 
 ## How the quotes were checked
 
