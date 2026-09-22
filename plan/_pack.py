@@ -10,6 +10,7 @@ application documents (IDs, CIPC, bank statements, quotations) go to SEDFA
 through eThuse; the exhibits are supplied separately.
 """
 import pathlib
+import re
 import shutil
 import zipfile
 
@@ -120,9 +121,27 @@ def sources_html():
     return (HEAD + '<h2>Sources</h2>\n' + md_to_html(body) + FOOTER)
 
 
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+BARE_URL = re.compile(r"(?<![\w/\"'=])(https?://[^\s<>\"\)]+)")
+EMAIL = re.compile(r"(?<![\w./])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+
+
 def inline(text):
+    """Bold, markdown links, bare URLs and email addresses — all clickable."""
+    links = []
+
+    def stash(match):
+        links.append((match.group(1), match.group(2)))
+        return "\ue000%d\ue001" % (len(links) - 1)
+
+    text = MD_LINK.sub(stash, text)
+    text = BARE_URL.sub(lambda m: '<a href="%s">%s</a>' % (m.group(1), m.group(1)), text)
+    text = EMAIL.sub(lambda m: '<a href="mailto:%s">%s</a>' % (m.group(1), m.group(1)), text)
     while "**" in text:
         text = text.replace("**", "<strong>", 1).replace("**", "</strong>", 1)
+    for index, (label, href) in enumerate(links):
+        text = text.replace("\ue000%d\ue001" % index,
+                            '<a href="%s">%s</a>' % (href, label))
     return text
 
 
