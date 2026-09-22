@@ -32,7 +32,7 @@ _Version v3 · 22 September 2026 · Working register behind the plan at 07-busin
 - 2.1 was rebuilt from the plan's own row economics rather than by carrying deltas: each run from Run 3 nets R392,943.21, and Runs 1–2 reconcile to chapter 5's year-1 closing.
 - 3.3's two run contributions reproduce from 2.1: R975,649.22 − R60,666.11 − R34,061.10 − R11,900.00 = **R869,022.01**, and R734,606.47 − R25,646.01 − R8,960.00 = **R700,000.46**.
 - 3.7 reproduces: fabric R91.977 a garment × 256 = R23,546.11 · making and cutting 256 × R145 = R37,120.00 · the two sum to R60,666.11 · the 282-garment trigger is 24 garments of sales.
-- Per sale at 4.4: direct cost **R372.16** · fixed-cost share **R962.47** at 512 a year, covered **2.59×** (3.0× on 596) · break-even price **R1,334.63 ex-VAT** against R2,869.56 · 512 sales cover the whole loan repayment **118% over**.
+- Per sale and coverage at **4.5**: direct cost R372.16 · contribution R2,497.40, which is **6.7×** the direct cost · fixed-cost share **R962.47** at 512 a year, covered **2.59×** (3.0× on 596) · break-even price **R1,334.63 ex-VAT** against R2,869.56 · a year's sales cover the whole loan repayment **118% over** · closing cash rises every run.
 - The fixed-cost base at 4.4 was corrected from R506,432.14 to **R492,782.23**, because the published figure still embedded the old loan service (12 × R24,187.68 rather than 12 × R23,050.19, R13,649.93 too much). Break-even is unchanged at 198, since 197.32 still makes the 198th sale the first profitable one.
 
 ## Open inputs — numbers

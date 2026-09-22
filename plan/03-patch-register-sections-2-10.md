@@ -16,7 +16,7 @@ _Version v2 · 21 September 2026 · Sections 1 and 3 are restated in full in 01 
 
 - **4.1, 4.2, 4.3** — unchanged; the unit economics are price and cost driven.
 - **4.2 marketing** — "nil in Year 1" becomes: *the buyer's showcase, including the models booked for it, is the acquisition spend; there is no separate media-asset budget.*
-- **4.4** — break-even **193 → 198 garments** (fixed costs R492,782.23 ÷ R2,497.40 contribution = 197.32 garments, so the 198th sale is the first profitable one). Per sale: R372.16 of direct cost · R962.47 of fixed-cost share at 512 a year, covered 2.59× · break-even price R1,334.63 ex-VAT against R2,869.56. The old R773.46 cover figure is replaced by these verifiable lines.
+- Per sale and coverage at **4.5**: direct cost R372.16 · contribution R2,497.40 (6.7× the direct cost) · fixed-cost share R962.47 at 512 a year, covered 2.59× (3.0× on 596) · break-even price R1,334.63 ex-VAT against R2,869.56 · a year's sales cover the whole loan repayment 118% over. The old R773.46 cover figure is replaced by these verifiable lines.
 
 ## 5. Five-year cash flow — rebuilt
 

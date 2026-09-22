@@ -332,9 +332,22 @@ The returns provision is a **rate, not an estimate**: one return costs **R125.18
 
 On price alone, the cost of goods, card fees and returns on a garment come to **R372.16** — R236.98 + R100.18 + R35.00 — against a shelf price of R3,299.99.
 
-**Per sale.** Each garment carries **R962.47** of the fixed costs at 512 a year and covers it **2.59 times** — 3.0 times in year 1, on 596. The **break-even price is R1,334.63 excluding VAT** (R1,534.82 including VAT) against a selling price of R2,869.56.
+### 4.5 Coverage
 
-**The price is not set by the funding requirement.** At 512 garments a year the sales cover the whole loan repayment 118% over, and the annual service of R276,602.23 is 18.8% of the price — the plan prices at 2.15 times break-even, which is where the margin for error sits.
+Every level of the plan is covered, and each test is stated so it can be checked:
+
+| Test | Figure |
+|---|---|
+| **A sale against its own costs** | R2,497.40 of contribution against R372.16 of cost of goods, card fees and returns — **6.7×** |
+| **A sale against its share of the fixed costs** | R962.47 at 512 garments a year — **covered 2.59×**, and 3.0× on year 1's 596 |
+| **A year's sales against the whole loan repayment** | R1,469,214.72 against R1,244,710.04 — **covered 118% over** |
+| **Two runs against the loan** | R1,569,022.47 against R1,085,139.21 — **1.45×** (3.3) |
+| **The annual service** | R276,602.23 — **18.8% of the price**, 26% of the monthly contribution |
+| **The price against break-even** | R2,869.56 against a break-even price of R1,334.63 — **2.15×** |
+| **Volume sold against break-even** | 596 in year 1 and 512 a year after, against 198 — **33% and 39%** |
+| **Cash** | closing cash rises every run — R818,199.88 at the end of Run 1, R1,379,899.20 at the end of Run 2 — and from Run 2 the service is met from trading without drawing on the opening balance |
+
+**The price is not set by the funding requirement.** The facility divided by a year's output is R3,027.73 a garment, which is not a per-garment cost: it is launch inventory, equipment, the venue and the production, repaid over 60 months out of contribution. At 512 garments the sales cover the whole loan repayment 118% over, and the plan prices at 2.15 times its break-even price — which is where the margin for error sits.
 
 ---
 
