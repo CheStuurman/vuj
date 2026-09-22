@@ -424,20 +424,22 @@ The base case deliberately holds volume after the launch run — 340 garments in
 
 | Run | Units | Sales | Production carried | Loan service | Closing cash |
 |---|---|---|---|---|---|
-| Run 3 | 256 | R734,606.46 | R66,828.36 | R138,301.14 | R1,766,680.16 |
-| Run 4 | 282 | R809,214.93 | R73,463.80 | R138,301.14 | R2,217,919.49 |
-| Run 5 | 310 | R889,562.52 | R80,810.18 | R138,301.14 | R2,738,375.01 |
-| Run 6 | 341 | R978,518.77 | R88,867.50 | R138,301.14 | R3,335,538.87 |
-| Run 7 | 375 | R1,076,083.69 | R97,872.74 | R138,301.14 | R4,016,666.32 |
-| Run 8 | 413 | R1,185,126.83 | R107,588.92 | R138,301.14 | R4,791,983.89 |
-| Run 9 | 454 | R1,302,778.65 | R118,253.02 | R138,301.14 | R5,668,746.82 |
-| Run 10 | 499 | R1,431,908.69 | R118,253.02 | R69,150.57 | **R6,737,707.26** |
+| Run 3 | 256 | R734,606.46 | R66,828.36 | R138,301.14 | R1,766,680.08 |
+| Run 4 | 282 | R809,214.93 | R73,463.80 | R138,301.14 | R2,217,919.31 |
+| Run 5 | 310 | R889,562.52 | R80,810.18 | R138,301.14 | R2,738,374.71 |
+| Run 6 | 341 | R978,518.77 | R88,867.50 | R138,301.14 | R3,335,538.46 |
+| Run 7 | 375 | R1,076,083.69 | R97,872.74 | R138,301.14 | R4,016,665.77 |
+| Run 8 | 413 | R1,185,126.83 | R107,588.92 | R138,301.14 | R4,791,983.20 |
+| Run 9 | 454 | R1,302,778.65 | R118,253.02 | R138,301.14 | R5,668,745.97 |
+| Run 10 | 499 | R1,431,908.69 | R118,253.02 | R69,150.57 | **R6,737,706.25** |
 
 | By year | Year 2 | Year 3 | Year 4 | Year 5 |
 |---|---|---|---|---|
-| Closing cash | R2,217,919.49 | R3,335,538.87 | R4,791,983.89 | R6,737,707.26 |
+| Closing cash | R2,217,919.31 | R3,335,538.46 | R4,791,983.20 | R6,737,706.25 |
 
-Against the base case's **R4,592,595.45**, the growth case closes **R2,145,111.81 higher**. The base case does not depend on growth to service the loan: it makes 340 garments in Run 1 and 256 a run from there, and the loan is covered on that basis alone.
+Each run also carries card processing at R100.18 a unit, returns at R35, bank fees R90 and salary R108,000 — which is what takes the sales line to the closing balance shown.
+
+Against the base case's **R4,592,595.45**, the growth case closes **R2,145,110.80 higher**. The base case does not depend on growth to service the loan: it makes 340 garments in Run 1 and 256 a run from there, and the loan is covered on that basis alone.
 
 ---
 
