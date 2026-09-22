@@ -306,6 +306,9 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    # The funder-facing filename: the same page, so a hosted link can read
+    # .../funding-proposal.html while the zipped folder still opens on index.html.
+    (DIST / "funding-proposal.html").write_text(index_html(), encoding="utf-8")
     (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
     (DIST / "director.html").write_text(director_html(), encoding="utf-8")

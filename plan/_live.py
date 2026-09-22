@@ -40,7 +40,7 @@ INDEX = """<!DOCTYPE html>
 <a href="/edit">Editor — write into 07-business-plan.md and save</a>
 <a class="alt" href="%s">Preview — the rendered plan</a>
 <a class="alt" href="/loan">Loan breakdown and terms — the standalone page</a>
-<a class="alt" href="/dist/index.html">The funder package — the whole bundle, exactly as the funder sees it</a>
+<a class="alt" href="/funding-proposal">The funding proposal — the funder's index, and the whole bundle behind it</a>
 <p>Both pages reload themselves as the files change. Keep this tab open.
 The editor is <code>/edit</code>; the preview is <code>%s</code>; the loan page is <code>/loan</code>;
 the package is <code>/dist/</code>.</p>
@@ -258,6 +258,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if self.path.startswith("/funding-proposal"):
+            self.path = "/dist/funding-proposal.html"
         if self.path.startswith("/dist"):
             rel = self.path.split("?", 1)[0]
             if rel in ("/dist", "/dist/"):
