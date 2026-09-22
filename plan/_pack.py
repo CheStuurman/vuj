@@ -109,7 +109,7 @@ def index_html():
     parts.append(card("sources.html", "Sources of the figures",
                       "Where every number comes from, and when each document was issued.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G"))
-    parts.append(listing("particulars", "Particulars &mdash; P1 to P10"))
+    parts.append(listing("particulars", "Particulars &mdash; P1 to P11"))
     parts.append(FOOTER)
     return "".join(parts)
 

@@ -1,6 +1,6 @@
 # Curriculum vitae — Che Torrez Stuurman-Moses
 
-_Filed with the submission as particular P11. Reformatting of the curriculum vitae of June 2026; no content added or removed._
+_The original curriculum vitae of June 2026 is filed with the submission as particular P11. This is the same content, arranged in columns and tables; nothing has been added or removed._
 
 ## Personal details
 
