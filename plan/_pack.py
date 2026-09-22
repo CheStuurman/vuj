@@ -307,8 +307,9 @@ def main():
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
     # The funder-facing filename: the same page, so a hosted link can read
-    # .../funding-proposal.html while the zipped folder still opens on index.html.
-    (DIST / "funding-proposal.html").write_text(index_html(), encoding="utf-8")
+    # .../funding-proposal-index.html while the zipped folder still opens on index.html.
+    (DIST / "funding-proposal-index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "funding-proposal.html").unlink(missing_ok=True)
     (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
     (DIST / "director.html").write_text(director_html(), encoding="utf-8")
