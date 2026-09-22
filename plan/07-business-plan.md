@@ -392,6 +392,28 @@ Every level of the plan is covered, and each test is stated so it can be checked
 
 Run 1 makes **340 garments** and Run 2 makes **256**, so year 1 carries 596; every later year carries 512 at 256 a run. Funding of R1,550,198.87 against set-up and showcase of R1,536,870.43 leaves the R13,328.44 float, and the refunded R5,000 breakages deposit takes Run 1's opening to R18,328.44. Total receipts are the funding, the sales and the refund; the closing balances are the Run 2, 4, 6, 8 and 10 closings from 2.1, which is why year 1's rows foot to R1,379,899.24 against a stated close of R1,379,899.20 — four cents of rounding.
 
+### 5.2 The balance sheet
+
+| | On first drawdown | At Tranche 2 | At Tranche 3, before trading | End of year 1 |
+|---|---|---|---|---|
+| Cash | R13,328.44 | R13,328.44 | R18,328.44 | R1,379,899.20 |
+| Inventory and production | R87,021.88 | R87,021.88 | R87,021.88 | — |
+| Equipment — hangers and rails | R34,950.80 | R34,950.80 | R34,950.80 | R34,950.80 |
+| Prepayments to suppliers | — | R709,948.88 | — | — |
+| **Total assets** | **R135,301.12** | **R845,250.00** | **R140,301.12** | **R1,414,850.00** |
+| Loan — repayable | R94,710.78 | R591,675.00 | R1,085,139.21 | R944,031.67 |
+| Grant — not repayable | R40,590.34 | R253,575.00 | R465,059.66 | R465,059.66 |
+| Trading result to date | — | — | **−R1,409,897.75** | **R5,758.67** |
+| **Total liabilities and equity** | **R135,301.12** | **R845,250.00** | **R140,301.12** | **R1,414,850.00** |
+
+**How to read it.** The **grant is not a liability.** It is not repayable, so it sits with equity throughout and only the loan appears as money owed. Each tranche's assets equal the tranche exactly, because every draw is released against a payment and funds nothing ahead of it.
+
+At the third tranche the facility has bought the collection, the equipment, the prepaid showcase and the float, and **the showcase has been paid for: the trading result to date is −R1,409,897.75 — the venue, production and talent cost of the event, to the rand.** That is not a hidden loss. It is what the facility is for, and it is why the acquisition engine has to earn.
+
+By the end of year 1 the two runs have recovered almost all of it: the position is **R5,758.67 positive** and the loan is down to **R944,031.67**, nine instalments paid. There is **no inventory at the year end** because every run pays for its own making as it is ordered (2.1) — the business is never carrying stock it has not sold. **No depreciation is applied**, this being a cash plan: the equipment is carried at its cost of R34,950.80, which is the price quoted and paid.
+
+The retained figure is the balancing figure, and it reconciles to the cash flow. Rebuilding year 1's cash from the rows at 2.1 gives **R1,379,899.24** against the **R1,379,899.20** stated — four cents of rounding, which is where 5.1's note already lands.
+
 ---
 
 ## 6. RETURNS PROVISION
