@@ -744,7 +744,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | **§11** | Existence still unconfirmed |
 | Youth eligibility evidence | Certified copy of the director's ID (age 18–35); the CIPC share register or disclosure certificate showing **at least 51% youth shareholding and youth management** — the one condition that is pass or fail; and the curriculum vitae at P11, which states the director has led the label since its inception and is available to the business full time |
 | **§12 / G1** | Content outstanding |
-| **Contents page / F2** | Outstanding. The plan carries a cash-flow section (2 and 5) and no profit-and-loss or balance-sheet section |
+| **Contents page / F2** | Closed — the plan carries a cash flow (2 and 5), a balance sheet (5.2) and a projected profit and loss (5.3). The package index is the contents page |
 | **CP1** | Revised buyer's showcase quote | Closed — Delicious Films, quote version 1, 21 September 2026, R1,198,397.75 |
 
 ## EXHIBITS HELD ON FILE

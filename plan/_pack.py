@@ -109,7 +109,11 @@ def index_html():
                       "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
     parts.append(card("director.html", "The director, against this plan",
                       "Each thing the plan asks of its director, and where it comes from.", alt=True))
-    parts.append("<h2>Repayment</h2>\n")
+    parts.append("<h2>Financial statements</h2>\n")
+    parts.append(card("balance.html", "Balance sheet",
+                      "Projected at each drawdown and at the end of year 1."))
+    parts.append(card("pnl.html", "Profit and loss",
+                      "Five years, on the same basis as the cash flow.", alt=True))
     parts.append(card("loan.html", "Loan breakdown and terms",
                       "The loan and grant split, the terms, the moratorium accrual and the "
                       "full 54-instalment schedule, on one page.", alt=True))
@@ -222,6 +226,29 @@ def director_html():
     return page_from("DIRECTOR.md", "The director")
 
 
+def section_from(start, end, heading, note):
+    text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
+    chunk = text[text.index(start):text.index(end)]
+    return (HEAD + "<h2>%s</h2>\n<p class=\"sub\">%s</p>\n" % (heading, note)
+            + md_to_html(chunk) + FOOTER)
+
+
+def balance_html():
+    return section_from("### 5.2 The balance sheet",
+                        "### 5.3 The projected profit and loss",
+                        "Balance sheet",
+                        "Projected at each drawdown and at the end of year 1, from 5.2 of the plan. "
+                        "The workings are at plan/_balance.py and reconcile to the rows at 2.1.")
+
+
+def pnl_html():
+    return section_from("### 5.3 The projected profit and loss",
+                        "---\n\n## 6. RETURNS PROVISION",
+                        "Profit and loss",
+                        "Five years, on the same basis as the cash flow, from 5.3 of the plan. "
+                        "The workings are at plan/_pnl.py. Profit is stated before tax.")
+
+
 def loan_html():
     """The loan and repayment blocks of the plan, standalone: 1.4, 1.5 and chapter 3."""
     text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
@@ -263,6 +290,8 @@ def main():
     (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
     (DIST / "director.html").write_text(director_html(), encoding="utf-8")
     (DIST / "loan.html").write_text(loan_html(), encoding="utf-8")
+    (DIST / "balance.html").write_text(balance_html(), encoding="utf-8")
+    (DIST / "pnl.html").write_text(pnl_html(), encoding="utf-8")
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
     (DIST / "READ-ME-FIRST.txt").write_text(READ_ME, encoding="utf-8")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
