@@ -69,9 +69,9 @@ FOOTER = """<footer>
 """
 
 
-def card(href, title, note, alt=False):
-    return ('<a class="card%s" href="%s">%s<span>%s</span></a>\n'
-            % (" alt" if alt else "", href, title, note))
+def card(href, title, note, alt=False, download=False):
+    return ('<a class="card%s" href="%s"%s>%s<span>%s</span></a>\n'
+            % (" alt" if alt else "", href, " download" if download else "", title, note))
 
 
 def pretty(name):
@@ -87,7 +87,8 @@ def listing(folder, heading, prefix=""):
     files = sorted(root.glob("*.pdf"))
     if not files:
         return ""
-    rows = "".join('<li><a href="%s%s/%s">%s</a></li>\n' % (prefix, folder, p.name, pretty(p.name))
+    rows = "".join('<li><a href="%s%s/%s" download>%s</a></li>\n'
+                   % (prefix, folder, p.name, pretty(p.name))
                    for p in files)
     return "<h2>%s</h2>\n<ul>%s</ul>\n" % (heading, rows)
 
@@ -100,7 +101,7 @@ def index_html(prefix=""):
     parts.append("<h2>The plan</h2>\n")
     parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
                       "The document to read or print."))
-    parts.append(card(prefix + FILES[1], "Business plan &mdash; WEB",
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; BROWSABLE",
                       "The same plan as a web page, with the tables and figures.", alt=True))
     parts.append(card(prefix + FILES[2], "Business plan &mdash; DOCX",
                       "Word format, if you prefer to work in the document.", alt=True))
@@ -130,6 +131,48 @@ def index_html(prefix=""):
     return "".join(parts)
 
 
+def proposal_sections():
+    """The reading sections of the proposal: anchor, heading, HTML, and the
+    markdown they came from, so each can be rendered as a PDF of its own."""
+    plan_text = (PLAN / "07-business-plan.md").read_text(encoding="utf-8")
+
+    def from_plan(start, end):
+        raw = plan_text[plan_text.index(start):plan_text.index(end)]
+        return md_to_html(raw), raw
+
+    def from_markdown(name):
+        body = (PLAN / name).read_text(encoding="utf-8")
+        raw = "\n".join(line for line in body.splitlines() if not line.startswith("# "))
+        return md_to_html(raw), raw
+
+    statement_html, statement_md = from_markdown("FOUNDER.md")
+    cv_html, cv_md = from_markdown("CV.md")
+    sources_html_body, sources_md = from_markdown("SOURCES.md")
+    management = from_plan("## 12. MANAGEMENT", "---\n\n## RULINGS CARRIED IN THIS VERSION")
+    risks = from_plan("## 11. RISKS AND HOW THEY ARE CONTROLLED", "## 12. MANAGEMENT")
+    balance = from_plan("### 5.2 The balance sheet", "### 5.3 The projected profit and loss")
+    pnl = from_plan("### 5.3 The projected profit and loss", "---\n\n## 6. RETURNS PROVISION")
+    loan = (md_to_html(plan_text[plan_text.index("### 1.4 Loan and grant split"):
+                                 plan_text.index("### 1.6 Use of the full facility")]
+                       + plan_text[plan_text.index("## 3. REPAYMENT"):
+                                   plan_text.index("## 4. ONLINE UNIT ECONOMICS")]),
+            plan_text[plan_text.index("### 1.4 Loan and grant split"):
+                      plan_text.index("### 1.6 Use of the full facility")]
+            + plan_text[plan_text.index("## 3. REPAYMENT"):
+                        plan_text.index("## 4. ONLINE UNIT ECONOMICS")])
+
+    return [
+        ("statement", "Founder's statement", statement_html, statement_md),
+        ("cv", "Curriculum vitae", cv_html, cv_md),
+        ("management", "Management", management[0], management[1]),
+        ("risks", "Risks and how they are controlled", risks[0], risks[1]),
+        ("balance", "Balance sheet", balance[0], balance[1]),
+        ("pnl", "Profit and loss", pnl[0], pnl[1]),
+        ("loan", "Loan breakdown and terms", loan[0], loan[1]),
+        ("sources", "Sources of the figures", sources_html_body, sources_md),
+    ]
+
+
 def proposal_html(prefix=""):
     """One self-contained file: every narrative page inline, nothing external.
 
@@ -147,22 +190,7 @@ def proposal_html(prefix=""):
         return md_to_html("\n".join(line for line in body.splitlines()
                                     if not line.startswith("# ")))
 
-    sections = [
-        ("statement", "Founder's statement", markdown("FOUNDER.md")),
-        ("cv", "Curriculum vitae", markdown("CV.md")),
-        ("management", "Management", block("## 12. MANAGEMENT",
-                                           "---\n\n## RULINGS CARRIED IN THIS VERSION")),
-        ("risks", "Risks and how they are controlled",
-         block("## 11. RISKS AND HOW THEY ARE CONTROLLED", "## 12. MANAGEMENT")),
-        ("balance", "Balance sheet", block("### 5.2 The balance sheet",
-                                           "### 5.3 The projected profit and loss")),
-        ("pnl", "Profit and loss", block("### 5.3 The projected profit and loss",
-                                         "---\n\n## 6. RETURNS PROVISION")),
-        ("loan", "Loan breakdown and terms", block("### 1.4 Loan and grant split",
-                                                   "### 1.6 Use of the full facility")
-         + block("## 3. REPAYMENT", "## 4. ONLINE UNIT ECONOMICS")),
-        ("sources", "Sources of the figures", markdown("SOURCES.md")),
-    ]
+    sections = proposal_sections()
 
     parts = [HEAD]
     parts.append('<p class="sub">The whole proposal on one page — the statement, the director, '
@@ -178,16 +206,18 @@ def proposal_html(prefix=""):
     # before the reading sections.
     parts.append('<h2 id="documents">The plan and the annexures</h2>\n')
     parts.append(card(prefix + FILES[0], "Business plan &mdash; PDF",
-                      "The document to read or print."))
-    parts.append(card(prefix + FILES[1], "Business plan &mdash; WEB",
+                      "Opens or downloads immediately.", download=True))
+    parts.append(card(prefix + FILES[1], "Business plan &mdash; BROWSABLE",
                       "The same plan as a web page.", alt=True))
     parts.append(card(prefix + FILES[2], "Business plan &mdash; DOCX",
                       "Word format, if you prefer to work in the document.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G", prefix))
     parts.append(listing("particulars", "Particulars &mdash; P1 to P11", prefix))
 
-    for anchor, heading, html in sections:
+    for anchor, heading, html, _ in sections:
         parts.append('<h2 id="%s">%s</h2>\n' % (anchor, heading))
+        parts.append('<p class="sub">Download this section as a PDF: '
+                     '<a href="%spdf/%s.pdf" download>%s.pdf</a></p>\n' % (prefix, anchor, anchor))
         parts.append(html)
 
     # The sources are inline on this page, so the footer points at the section
@@ -363,6 +393,7 @@ particular document. Nothing here needs an internet connection.
 def main():
     import subprocess
     import sys
+    import tempfile
 
     missing = [name for name in FILES if not (EXPORT / name).exists()]
     if missing:
@@ -393,6 +424,19 @@ def main():
         (DIST / retired).unlink(missing_ok=True)
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
     (DIST / "READ-ME-FIRST.txt").write_text(READ_ME, encoding="utf-8")
+    # A PDF of every reading section, so each can be downloaded on its own.
+    pdf_dir = DIST / "pdf"
+    pdf_dir.mkdir(exist_ok=True)
+    for anchor, heading, _, raw in proposal_sections():
+        source = pathlib.Path(tempfile.gettempdir()) / ("section-%s.md" % anchor)
+        source.write_text("# %s\n\n%s" % (heading, raw), encoding="utf-8")
+        result = subprocess.run([sys.executable, str(PLAN / "_md2pdf.py"),
+                                 str(source), str(pdf_dir / (anchor + ".pdf"))],
+                                capture_output=True, text=True)
+        if result.returncode != 0:
+            print("section PDF failed for", anchor, (result.stderr or "")[:120])
+    print("section PDFs:", sum(1 for p in pdf_dir.glob("*.pdf")), "in", pdf_dir)
+
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(DIST.rglob("*")):
             if path.is_file():
