@@ -45,7 +45,9 @@ HEAD = """<!DOCTYPE html>
   ul { list-style: none; margin: 0; padding: 0; }
   li { padding: 7px 0; border-bottom: 1px solid #e3f5ea; font-size: 14px; }
   li b { display: inline-block; min-width: 34px; color: #14663c; }
-  a { color: #14663c; }
+  a { color: #0f7a45; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #0b5c33; }
+  footer a { font-weight: 600; }
   footer { margin-top: 40px; font-size: 13px; color: #3d6b52; line-height: 1.7; }
 </style></head><body><div class="wrap">
 <h1>FORMS CLOTHING (PTY) LTD</h1>

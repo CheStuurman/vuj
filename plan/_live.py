@@ -10,6 +10,7 @@ Every time 07-business-plan.md is saved the HTML is rebuilt and the page
 refreshes itself (it polls /__version about once a second). Stop with Ctrl+C.
 """
 import http.server
+import mimetypes
 import pathlib
 import subprocess
 import sys
@@ -39,8 +40,10 @@ INDEX = """<!DOCTYPE html>
 <a href="/edit">Editor — write into 07-business-plan.md and save</a>
 <a class="alt" href="%s">Preview — the rendered plan</a>
 <a class="alt" href="/loan">Loan breakdown and terms — the standalone page</a>
+<a class="alt" href="/dist/index.html">The funder package — the whole bundle, exactly as the funder sees it</a>
 <p>Both pages reload themselves as the files change. Keep this tab open.
-The editor is <code>/edit</code>; the preview is <code>%s</code>; the loan page is <code>/loan</code>.</p>
+The editor is <code>/edit</code>; the preview is <code>%s</code>; the loan page is <code>/loan</code>;
+the package is <code>/dist/</code>.</p>
 </body></html>""" % (PAGE, PAGE)
 
 INJECT = """<script>
@@ -254,6 +257,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if self.path.startswith("/dist"):
+            rel = self.path.split("?", 1)[0]
+            if rel in ("/dist", "/dist/"):
+                rel = "/dist/index.html"
+            target = (PLAN / rel.lstrip("/")).resolve()
+            if str(target).startswith(str(PLAN / "dist")) and target.is_file():
+                payload = target.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type",
+                                 mimetypes.guess_type(str(target))[0]
+                                 or "application/octet-stream")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+                return
+            self.send_error(404)
             return
         if self.path.startswith("/loan"):
             try:
