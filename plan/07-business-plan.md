@@ -8,7 +8,7 @@
 
 ### 1.1 Allocation
 
-FORMS CLOTHING requests **R135,301.12** from SEDFA as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
+FORMS CLOTHING requests **R135,301.12** from SEDFA, under the **Youth Challenge Fund — Blue Channel (Other Products & Services)**, as its initial funding requirement. This is the first of three tranches of a **R1,550,198.87** facility. Manufacturing and cutting and the equipment are funded up front with the first run, and the balance is drawn only as each next stage is contracted and confirmed.
 
 | Expense | Initial |
 |---|---|
@@ -65,6 +65,8 @@ The venue and production balances can be negotiated where needed: **no agreement
 - **Repayment** — 54 monthly instalments of R23,050.19. Total repaid R1,244,710.04; total cost of the money R159,570.83.
 - **Coverage** — the instalment is covered 1.45× by two runs of steady trading and represents 26% of the R88,540.73 gross contribution earned in a month of steady trading. Annual loan service R276,602.23.
 - **Grant** — R465,059.66, 30% of the facility, not repayable.
+
+These are the terms requested. The Youth Challenge Fund does not publish its loan-and-grant split, its rate, its term or its moratorium, so each is confirmed against SEDFA's facility letter before signature — and any difference passes through to the instalment, the coverage and the closing cash. The facility of R1,550,198.87 sits inside the fund's **R2 million** ceiling for start-up enterprises.
 
 ### 1.6 Use of the full facility
 
@@ -676,6 +678,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | R-15 | The shop channel rate is **30% commission, with 50% the ceiling** — at 50% the channel earns exactly what wholesale earns, so no agreement above it is signed | Section 10, 10.3 |
 | R-16 | Consignment cover: **up to two of every live style-size held in the studio; consignment capped at 20% of a run; recall on 7 days' notice; ship-on-instruction at the stockist's usual commission** | Section 10, 10.4 |
 | R-17 | The moratorium **accrues interest** on SEDFA's terms — interest is not waived, and the plan capitalises it: R27,412.64 over six months, opening balance R1,112,551.85 | Sections 3.1 and 3.2 |
+| R-18 | The submission is to **SEDFA under the Youth Challenge Fund — Blue Channel (Other Products & Services)**: 18 to 35, at least 51% youth shareholding and management, CIPC-registered, 100% South African owned, national, no sector restriction, up to **R2m** for start-up enterprises | Section 1 and the submission pack |
 
 ---
 
@@ -688,7 +691,7 @@ Chapter 11 is outstanding. Paste it here and it drops into place — nothing in 
 | **H10** | Itemisation of the R1,198,397.75 production budget — the itemised pages of the supplier quote | Section 1 and 4 detail |
 | **N5** | Both-legs rows of the returns table — final once the parcel rate at Y is known | Section 6.4 |
 | **Z3 / Z4** | Supplier tax invoices; De Arend's VAT number on the invoice. De Arend is believed VAT-registered, which puts about R17,608.70 of input VAT inside the R135,000 hire, with no VAT on the refundable R5,000. Recovery requires the business itself to be VAT-registered, which the plan's ex-VAT and incl-VAT pricing already assumes | VAT recovery, if the business is registered |
-| Grant cap | SEDFA's published caps are far below the plan's 30%: TREP's grant is capped at **R100,000** and SEMSP's at **20% of the amount, R310,039.77** on this facility; the Youth Challenge Fund does not publish its grant share. Confirm the programme and its split in writing | Loan / grant split — and the instalment, coverage and closing cash |
+| Grant share | The submission is under the **Youth Challenge Fund (Blue Channel)**, which publishes no loan-and-grant split. Ask SEDFA for the split in writing — the plan requests 30%, R465,059.66. At a 20% grant the loan becomes R1,240,159.10 and the instalment R26,343.07, coverage 1.27×; at R100,000, R1,450,198.87 and R30,804.67, coverage 1.08× | Loan / grant split — and the instalment, coverage and closing cash |
 
 ## OPEN ITEMS — DOCUMENTS
 
