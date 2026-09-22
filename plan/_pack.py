@@ -193,9 +193,6 @@ def proposal_html(prefix=""):
     sections = proposal_sections()
 
     parts = [HEAD]
-    parts.append('<p class="sub">The whole proposal on one page — the statement, the director, '
-                 'the risks, the statements and the loan. The plan itself and every annexure '
-                 'travel beside this file and are linked at the foot of the page.</p>\n')
     parts.append("<h2>Contents</h2>\n<ul>\n")
     parts.append('<li><a href="#documents">The plan and the annexures &mdash; to read or download</a></li>\n')
     for anchor, heading, *_ in sections:
