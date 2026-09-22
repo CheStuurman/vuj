@@ -30,28 +30,28 @@ HEAD = """<!DOCTYPE html>
 <title>FORMS CLOTHING (PTY) LTD — business plan and application</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; padding: 48px 24px; background: #f4fbf7; color: #0b3d22;
+  body { margin: 0; padding: 48px 24px; background: #f1f7fd; color: #0b2545;
          font-family: -apple-system, Helvetica, Arial, sans-serif; }
   .wrap { max-width: 700px; margin: 0 auto; }
   h1 { font-size: 20px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
   h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
-       color: #3d6b52; margin: 38px 0 10px; border-bottom: 1px solid #cdebd9; padding-bottom: 6px; }
-  .sub { color: #3d6b52; margin: 0 0 28px; font-size: 14px; }
-  a.card { display: block; margin: 12px 0; padding: 18px 22px; background: #14663c;
+       color: #3a6b93; margin: 38px 0 10px; border-bottom: 1px solid #cfe3f5; padding-bottom: 6px; }
+  .sub { color: #3a6b93; margin: 0 0 28px; font-size: 14px; }
+  a.card { display: block; margin: 12px 0; padding: 18px 22px; background: #1568ad;
            color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; }
-  a.card span { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; color: #d8f3e2; }
-  a.card.alt { background: #e3f5ea; color: #0b3d22; }
-  a.card.alt span { color: #3d6b52; }
+  a.card span { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; color: #d6ebfa; }
+  a.card.alt { background: #e6f0fa; color: #0b2545; }
+  a.card.alt span { color: #3a6b93; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 7px 0; border-bottom: 1px solid #e3f5ea; font-size: 14px; }
-  li b { display: inline-block; min-width: 34px; color: #14663c; }
-  a { color: #0f7a45; text-decoration: underline; text-underline-offset: 3px; }
-  a:hover { color: #0b5c33; }
+  li { padding: 7px 0; border-bottom: 1px solid #e6f0fa; font-size: 14px; }
+  li b { display: inline-block; min-width: 34px; color: #1568ad; }
+  a { color: #0b6cc0; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #084f8f; }
   footer a { font-weight: 600; }
-  .statement { background: #ffffff; border: 1px solid #cdebd9; border-radius: 8px;
+  .statement { background: #ffffff; border: 1px solid #cfe3f5; border-radius: 8px;
                padding: 6px 24px 18px; }
   .statement p { line-height: 1.65; }
-  footer { margin-top: 40px; font-size: 13px; color: #3d6b52; line-height: 1.7; }
+  footer { margin-top: 40px; font-size: 13px; color: #3a6b93; line-height: 1.7; }
 </style></head><body><div class="wrap">
 <h1>FORMS CLOTHING (PTY) LTD</h1>
 <p class="sub">Business plan and application documents &middot; prepared for SEDFA &middot;
