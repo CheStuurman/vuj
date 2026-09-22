@@ -94,12 +94,18 @@ def index_html():
                       "The same plan as a web page, with the tables and figures.", alt=True))
     parts.append(card(FILES[2], "Business plan &mdash; editable",
                       "Word format, if you prefer to work in the document.", alt=True))
-    parts.append(card("director.html", "The director",
-                      "Who runs the business, and where each part of the plan comes from.",
-                      alt=True))
+    parts.append("<h2>Founder statement</h2>\n")
+    parts.append(card("founder.html", "Founder's statement",
+                      "Why this business, what is already in place, and what the money does."))
+    parts.append(card("cv.html", "Curriculum vitae",
+                      "Che Torrez Stuurman-Moses — training, software, skills and experience.", alt=True))
+    parts.append(card("director.html", "The director, against this plan",
+                      "Each thing the plan asks of its director, and where it comes from.", alt=True))
+    parts.append("<h2>Repayment</h2>\n")
     parts.append(card("loan.html", "Loan breakdown and terms",
                       "The loan and grant split, the terms, the moratorium accrual and the "
                       "full 54-instalment schedule, on one page.", alt=True))
+    parts.append("<h2>Evidence</h2>\n")
     parts.append(card("sources.html", "Sources of the figures",
                       "Where every number comes from, and when each document was issued.", alt=True))
     parts.append(listing("annexures", "Annexures &mdash; A to G"))
@@ -173,9 +179,21 @@ def md_to_html(body):
     return "".join(out)
 
 
+def page_from(filename, heading):
+    body = (PLAN / filename).read_text(encoding="utf-8")
+    return HEAD + "<h2>%s</h2>\n" % heading + md_to_html(body) + FOOTER
+
+
+def founder_html():
+    return page_from("FOUNDER.md", "Founder's statement")
+
+
+def cv_html():
+    return page_from("CV.md", "Curriculum vitae")
+
+
 def director_html():
-    body = (PLAN / "DIRECTOR.md").read_text(encoding="utf-8")
-    return (HEAD + '<h2>The director</h2>\n' + md_to_html(body) + FOOTER)
+    return page_from("DIRECTOR.md", "The director")
 
 
 def loan_html():
@@ -215,6 +233,8 @@ def main():
         shutil.copy2(EXPORT / name, DIST / name)
     subprocess.run([sys.executable, str(PLAN / "_annex.py")], check=False)
     (DIST / "index.html").write_text(index_html(), encoding="utf-8")
+    (DIST / "founder.html").write_text(founder_html(), encoding="utf-8")
+    (DIST / "cv.html").write_text(cv_html(), encoding="utf-8")
     (DIST / "director.html").write_text(director_html(), encoding="utf-8")
     (DIST / "loan.html").write_text(loan_html(), encoding="utf-8")
     (DIST / "sources.html").write_text(sources_html(), encoding="utf-8")
