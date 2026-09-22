@@ -169,9 +169,9 @@ def proposal_html(prefix=""):
                  'the risks, the statements and the loan. The plan itself and every annexure '
                  'travel beside this file and are linked at the foot of the page.</p>\n')
     parts.append("<h2>Contents</h2>\n<ul>\n")
+    parts.append('<li><a href="#documents">The plan and the annexures &mdash; to read or download</a></li>\n')
     for anchor, heading, _ in sections:
         parts.append('<li><a href="#%s">%s</a></li>\n' % (anchor, heading))
-    parts.append('<li><a href="#documents">The plan and the annexures</a></li>\n')
     parts.append("</ul>\n")
 
     # Everything clickable comes first: the plan itself and every attachment,
