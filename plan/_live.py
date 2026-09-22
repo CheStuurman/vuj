@@ -38,8 +38,9 @@ INDEX = """<!DOCTYPE html>
 <h1>FORMS CLOTHING — live</h1>
 <a href="/edit">Editor — write into 07-business-plan.md and save</a>
 <a class="alt" href="%s">Preview — the rendered plan</a>
+<a class="alt" href="/loan">Loan breakdown and terms — the standalone page</a>
 <p>Both pages reload themselves as the files change. Keep this tab open.
-The editor is <code>/edit</code>; the preview is <code>%s</code>.</p>
+The editor is <code>/edit</code>; the preview is <code>%s</code>; the loan page is <code>/loan</code>.</p>
 </body></html>""" % (PAGE, PAGE)
 
 INJECT = """<script>
@@ -249,6 +250,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 body = b"0"
             self.send_response(200)
             self.send_header("Content-Type", "text/plain")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.startswith("/loan"):
+            try:
+                sys.path.insert(0, str(PLAN))
+                from _pack import loan_html
+                page = loan_html()
+            except Exception as exc:
+                page = ("<!DOCTYPE html><html><body style=\"font-family:Helvetica;padding:40px\">"
+                        "<h2>Loan page unavailable</h2><p>%s</p></body></html>" % exc)
+            body = page.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
