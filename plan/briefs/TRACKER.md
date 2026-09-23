@@ -4,7 +4,7 @@ One row per brief. As quotes arrive, fill the three supplier columns with the pr
 
 | # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Terms · price holds until · turnaround | Status |
 |---|---|---|---|---|---|---|---|
-| 01 | [Venue — location scout and hire](brief-01-venue-location-scout-and-hire.md) | De Arend (open) · cold search for two or three alternatives | | | | | not sent |
+| 01 | [Venue — location scout and hire](brief-01-venue-location-scout-and-hire.md) | Western Cape Winelands venues · location agencies · cold search | | | | | not sent |
 | 01a | [Location scout — finding and comparing venues](brief-01a-location-scout-finding-and-comparing-ven.md) | Location agencies · event venue finders · cold search | | | | | not sent |
 | 02 | [Power and distribution](brief-02-power-and-distribution.md) | CCPP · generator and power rental firms | | | | | not sent |
 | 03 | [Stage, runway and sets](brief-03-stage-runway-and-sets.md) | CCPP · stage and deck hire firms | | | | | not sent |

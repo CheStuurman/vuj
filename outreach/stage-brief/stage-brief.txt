@@ -1,0 +1,33 @@
+VÚJ — Runway Scope
+
+{{GREETING}}
+
+{{TRADING}} ({{CLIENT}}) is presenting a 17-look runway collection. This is the runway scope; we would like {{COMPANY}} to quote the runway stage items below — in-house where you deliver it, arranged where you do not.
+
+Client: {{CLIENT}}
+Trading brand: {{TRADING}}
+Location: {{LOCATION}}
+Venue: {{VENUE}}
+Duration: {{DURATION}}
+
+RUNWAY STAGE, DIVIDER WALL & STAGE LIGHTING
+
+1. Runway / ramp — 12 m long × 2.5 m wide × 0.4 m high, with ramp access; closed on all sides
+2. Colour — soft grey, applied to the stage surfaces and skirting — tone matched to the reference renders below
+3. Matte finish — matte on the standard finish
+4. Entry divider wall — approx. 6 m wide, standing approx. 5 m above the runway (approx. 5.4 m overall from floor level). Runs from floor level, with the bottom 0.4 m concealed by the runway. Three wings: left, centre and right
+5. Stage lighting — rigged from above onto the runway
+6. Floor-up wash — gradient lighting on the centre wing, as in the reference render — uplighters at its base, brightest at the bottom and falling off toward the top
+7. Style — minimalist, clean, fashion-led — reference: Calvin Klein Fall 1995 ready-to-wear runway — {{STYLE_URL}}
+
+Reference renders — two images attached: the stage with no seating, and the same stage with the audience laid in. Soft grey deck, matte finish, three-wing divider wall.
+
+PLEASE NOTE
+
+This brief covers the runway stage, divider wall and stage lighting only. Please quote each item separately. Dates are still to be confirmed.
+
+info@vujlabel.com
++27 72 582 09 53
+
+VÚJ
+Exclusively made in Cape Town.

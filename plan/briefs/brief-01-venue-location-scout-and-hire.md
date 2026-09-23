@@ -1,8 +1,8 @@
 # Brief 01 — Venue — location scout and hire
 
-**Targets:** De Arend (open) · cold search for two or three alternatives
+**Targets:** Western Cape Winelands venues · location agencies · cold search
 
-**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — at De Arend, Klein Zouterivier, Atlantis, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
+**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — in the Western Cape Winelands, venue to be confirmed, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
 
 **What we need from you.** A written quotation against the scope below, stating five things:
 

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""
+The supplier directory for the RFQ pack — outreach/rfq/suppliers.csv.
+
+One row per section per company. `build-briefs.py` writes this to suppliers.csv
+and `send-rfq.mjs` reads it, so the CSV is the sender's list of who gets what.
+
+STATUS — what the sender does with each value
+  contacted   already logged 2xx in an earlier wave; skipped unless the send is
+              run with --include-contacted=<company>
+  ready       researched, address taken from the company's own site, never mailed
+  unverified  address could not be confirmed from the company's own site
+  no-address  the company is named and has quoted, but no address is readable in
+              this repo — the quote PDFs are the only record
+  none        no company has been named for this section: nothing to send to
+
+Nothing here is invented. Every `ready` address comes from a company's own site
+via the research files in outreach/, and every `contacted` row matches a line in
+a sent-*.jsonl log. Sections with no company carry `none` deliberately, so the
+gap is visible rather than silent.
+"""
+
+RECIPIENTS = [
+    # ── 02 Power and distribution ──────────────────────────────────────────
+    ("02", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted",
+     "holds the whole scope; general line info@ccppgroup.com"),
+    ("02", "", "", "", "none", "generator and power rental firms — cold search"),
+
+    # ── 03 Stage, runway and sets ─────────────────────────────────────────
+    ("03", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
+    ("03", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "staging and structure"),
+    ("03", "DWR Distribution", "", "sales@dwrdistribution.co.za", "contacted", "staging and lighting"),
+    ("03", "In2Structures", "Linda", "linda@in2structures.co.za", "contacted", "structures"),
+    ("03", "In2Structures", "Otto", "otto@in2structures.co.za", "contacted", "structures"),
+
+    # ── 04 Truss and rigging ──────────────────────────────────────────────
+    ("04", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
+    ("04", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "rigging"),
+    ("04", "In2Structures", "Linda", "linda@in2structures.co.za", "contacted", "structures and rigging"),
+    ("04", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "ready",
+     "lighting and grip; also regan@ / kenny@ / kim@ — Maitland"),
+
+    # ── 05 Lighting ───────────────────────────────────────────────────────
+    ("05", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
+    ("05", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "lighting"),
+    ("05", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "ready", "lighting and grip"),
+
+    # ── 06 Audio and DJ ───────────────────────────────────────────────────
+    ("06", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
+    ("06", "Trilogy Audio", "Clive", "clive@trilogyaudio.co.za", "contacted", "sound"),
+    ("06", "Velk Hiring", "Larry", "larry@velkhiring.co.za", "contacted", "hiring"),
+    ("06", "Ultra Events", "", "info@ultraevents.co.za", "contacted",
+     "also had a VÚJ quotation request on 13 Sep, logged in Brevo only"),
+
+    # ── 07 Hair and make-up ───────────────────────────────────────────────
+    ("07", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted",
+     "quoted R112,450 for hair and make-up"),
+
+    # ── 08 Models ─────────────────────────────────────────────────────────
+    ("08", "The Circle Model Management", "", "", "no-address",
+     "quoted in annexure G1 — R4,500 a model; address is only in the PDF"),
+    ("08", "My Friend NED", "", "", "no-address", "quoted in annexure G4"),
+    ("08", "BOSS", "", "", "no-address", "quoted in annexure G2"),
+    ("08", "ICE", "", "", "no-address", "quoted in annexure G3"),
+
+    # ── 09 Model transport ────────────────────────────────────────────────
+    ("09", "Howie's Transport", "Howie", "howie@howiestransport.co.za", "ready",
+     "brief built and verified, never sent"),
+    ("09", "Airport Shuttle (ASCT)", "", "info@asct.co.za", "ready", "POPI line popi@asct.co.za"),
+    ("09", "Shuttle Cape Town", "", "info@shuttlecapetown.co.za", "ready", ""),
+    ("09", "Cape Town Chauffeur", "", "info@capetownchauffeur.co.za", "ready", ""),
+    ("09", "Cape Town Shuttles", "", "info@capetownshuttles.com", "unverified",
+     "JS-only site, address not published — lead only"),
+
+    # ── 10 Photography ────────────────────────────────────────────────────
+    ("10", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "quoted R130,950"),
+    ("10", "Butterfly Films", "", "hello@butterflyfilms.com", "contacted", "media scope sent 17 Sep"),
+    ("10", "Hero Creative", "", "info@herocreative.co.za", "ready",
+     "studio@herocreative.co.za; fashion photographers on the roster, own location house"),
+    ("10", "Orange Films", "Vivian", "vivian@orangefilms.co.za", "contacted", "wave 3, 16 Sep"),
+    ("10", "Euroconnection", "Julie", "julie@euroconnection.co.za", "contacted", "wave 3, 16 Sep"),
+    ("10", "France Production", "", "info@franceproduction.co.za", "contacted", "wave 3, 16 Sep"),
+    ("10", "TinToy Films", "", "production@tintoy.tv", "contacted", "wave 3, 16 Sep"),
+    ("10", "Moonlighting", "", "beccy@moonlighting.co.za", "contacted", "wave 3, 16 Sep"),
+    ("10", "Carbon Films", "Kirsten", "kirsten@carbonfilms.tv", "contacted", "wave 3, 16 Sep"),
+    ("10", "Monkey Films", "Clare", "clare@monkeyfilms.co.za", "contacted", "wave 3, 16 Sep"),
+    ("10", "MR Film", "", "info@mrfilmsa.com", "contacted", "wave 3, 16 Sep"),
+    ("10", "Epitome Studios", "", "info@thisisepitome.com", "contacted", "wave 3, 16 Sep"),
+    ("10", "Farm Film Productions", "Skip", "skip@farmfilm.tv", "contacted", "wave 3, 16 Sep"),
+
+    # ── 11 Video and post-production ──────────────────────────────────────
+    ("11", "Aidan", "", "", "no-address",
+     "R126,000 verbal, media only — address is not in this repo"),
+    ("11", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "excludes the full show edit"),
+    ("11", "Butterfly Films", "", "hello@butterflyfilms.com", "contacted", "media scope sent 17 Sep"),
+    ("11", "Delicious Films", "Nicci", "nicci@deliciousfilms.tv", "contacted", "wave 3, 16 Sep"),
+    ("11", "Delicious Films", "", "delicious@deliciousfilms.tv", "contacted", "wave 3, 16 Sep"),
+    ("11", "AfterDark Post", "Matthys", "matthys@afterdarkpost.com", "ready",
+     "edit, grade and cutdowns if the video arrives unfinished"),
+
+    # ── 12 Producer and show management ───────────────────────────────────
+    ("12", "", "", "", "none",
+     "freelance event producers — cold search; CCPP excludes a full production manager"),
+
+    # ── 13 Model coordinator and dressers ─────────────────────────────────
+    ("13", "", "", "", "none",
+     "already inside CCPP's runway team (one coordinator, one dresser) — decide before briefing separately"),
+
+    # ── 14 Security ───────────────────────────────────────────────────────
+    ("14", "", "", "", "none",
+     "no company named; was to sit in the venue brief, which is now retired"),
+
+    # ── 15a–15e guest experience ──────────────────────────────────────────
+    ("15a", "", "", "", "none", "invitation designers and printers — cold search"),
+    ("15b", "", "", "", "none", "guest-list and check-in platforms — cold search"),
+    ("15c", "", "", "", "none", "event staffing agencies — cold search"),
+    ("15d", "", "", "", "none", "fashion and lifestyle PR — cold search"),
+    ("15e", "", "", "", "none", "large-format printers — cold search"),
+
+    # ── 16 Chairs and furniture ───────────────────────────────────────────
+    ("16", "", "", "", "none",
+     "CCPP holds a steel-chair line for 40–60 pax inside the scope — decide whether to re-brief"),
+
+    # ── 17 Catering and crew meals ────────────────────────────────────────
+    ("17", "", "", "", "none", "no company named — cold search; was to sit in the venue brief"),
+
+    # ── 18 Cleaning and waste ─────────────────────────────────────────────
+    ("18", "", "", "", "none", "no company named — cold search; was to sit in the venue brief"),
+
+    # ── 19 Insurance, COC and public liability ────────────────────────────
+    ("19", "", "", "", "none", "event insurance brokers — cold search"),
+]

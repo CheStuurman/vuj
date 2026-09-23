@@ -16,7 +16,7 @@ PREAMBLE = """# Brief {number} — {title}
 
 **Targets:** {targets}
 
-**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — at De Arend, Klein Zouterivier, Atlantis, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
+**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — in the Western Cape Winelands, venue to be confirmed, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
 
 **What we need from you.** A written quotation against the scope below, stating five things:
 
@@ -39,7 +39,7 @@ PREAMBLE = """# Brief {number} — {title}
 
 BRIEFS = [
     ("01", "Venue — location scout and hire",
-     "De Arend (open) · cold search for two or three alternatives",
+     "Western Cape Winelands venues · location agencies · cold search",
      "An exclusive-use venue for three days — load-in, show day and load-out — seating about 70, with "
      "space for a runway of 12 to 18 metres, fully indoor and covered, a ceiling height and rigging points "
      "able to carry lighting, a power supply stated in amps and phases, dressing-room space for seventeen "
@@ -58,9 +58,12 @@ BRIEFS = [
      "instead."),
     ("03", "Stage, runway and sets",
      "CCPP · stage and deck hire firms",
-     "A runway 12m × 3m at 0.5m height, decked and level; four 3-step stair sets; a 6m × 2m stage behind "
-     "the entrance with stairs; walling and set elements; three front-of-house tech surrounds; delivery, "
-     "setup and strike.",
+     "A runway 12 m long × 2.5 m wide × 0.4 m high, closed on all sides, with ramp access; a soft grey "
+     "finish on the stage surfaces and skirting, matte on the standard finish, tone matched to the "
+     "reference renders; an entry divider wall approx. 6 m wide, standing approx. 5 m above the runway "
+     "(approx. 5.4 m overall from floor level), three wings — left, centre and right; stage lighting "
+     "rigged from above onto the runway; a floor-up wash on the centre wing; steel seating for 40–60 "
+     "pax; delivery, setup and strike.",
      "The stage built, dressed and struck, with the deck loading stated.",
      "**Quote separately: the runway without MDF walling and cladding, and a printed backdrop instead.** "
      "State whether chairs, drapes and flooring are included."),

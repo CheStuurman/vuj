@@ -1,0 +1,56 @@
+MODEL TRANSPORT BRIEF
+
+{{GREETING}}
+
+{{TRADING}} ({{CLIENT}}) would like {{COMPANY}} to quote the requirement below, item by item.
+
+Client: {{CLIENT}}
+Trading brand: {{TRADING}}
+Venue: {{VENUE}}
+Location: {{LOCATION}}
+Models: 17
+Operating days: 2 — rehearsal day and show day
+
+THE REQUIREMENT
+
+1. Transport manager / coordinator — 1, rehearsal and show day — owns the full model transport schedule, routes, driver coordination and model communication
+2. Drivers — Approx. 3–4, rehearsal and show day
+3. Vehicles — Approx. 3–4, rehearsal and show day
+4. Model pickups — 17 — from each model's home to the venue, rehearsal and show day
+5. Model drop-offs — 17 — from the venue to each model's home, rehearsal and show day
+6. Route planning and coordination — Included
+7. Contingency — Contingency vehicle and driver recommended
+
+TRANSPORT MANAGER — RESPONSIBILITIES
+
+1. Collection — Collects the 17 models from their individual homes
+2. Schedule — Creates the pickup schedule and routes for both days
+3. Confirmations — Confirms each model's pickup time and location
+4. Drivers — Coordinates drivers throughout the day
+5. Tracking — Tracks arrivals and departures
+6. Communication — Communicates with models, drivers and the production team
+7. On-time arrival — Ensures all models arrive at the venue on time
+8. Return journeys — Coordinates return journeys after rehearsal and after the show
+9. Disruptions — Handles delays, missed pickups or changes
+10. Sign-off — Confirms that all 17 models have been safely returned home
+
+ROUTE PLANNING
+
+Vehicle 1 — Northern suburbs route
+Vehicle 2 — Southern suburbs / Cape Town route
+Vehicle 3 — Cape Flats / southern route
+Vehicle 4 — Gardens / Atlantic Seaboard route
+
+PLEASE QUOTE ON THIS BASIS
+
+Please quote for 17 models, each requiring individual home pickup and return transport, operating across two event days. Models are transported from their respective homes to the venue and returned home after the day's programme. A dedicated transport manager / coordinator is required to manage the full operation, including route planning, driver coordination, model communication, pickups, drop-offs and timing.
+
+PLEASE NOTE
+
+Pickup addresses will follow once the model list is confirmed.
+
+info@vujlabel.com
++27 72 582 09 53
+
+VÚJ
+Exclusively made in Cape Town.
