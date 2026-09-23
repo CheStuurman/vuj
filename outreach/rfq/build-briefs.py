@@ -30,7 +30,7 @@ them from SKIP below.
 
 This script sends nothing. It writes files only.
 """
-import csv, os, re, sys
+import csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -189,11 +189,50 @@ BANNED = ["De Arend", "dearend", "12m × 3m", "12 m × 3m", "0.5m height",
           "Klein Zouterivier", "Atlantis", "%s", "%d"]
 
 
+def sent_addresses():
+    """Every address that has ever been accepted, from every log in outreach/.
+
+    The rule is that no company is contacted twice. The sender enforces it at
+    send time; this enforces it at build time, so a row wrongly marked `ready`
+    is caught while the pack is being built rather than the moment before a mail
+    leaves."""
+    out = set()
+    for root, _dirs, files in os.walk(os.path.join(REPO, "outreach")):
+        for name in files:
+            if not name.endswith(".jsonl"):
+                continue
+            try:
+                lines = open(os.path.join(root, name), encoding="utf-8").read().split("\n")
+            except OSError:
+                continue
+            for line in lines:
+                if not line.strip():
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                status = rec.get("status")
+                email = (rec.get("email") or "").lower()
+                if email and isinstance(status, int) and 200 <= status < 300:
+                    out.add(email)
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rows = sorted([b for b in _briefs.BRIEFS if b[0] not in SKIP],
                   key=lambda b: (int(b[0][:2]), b[0]))
     built, problems = [], []
+
+    already_contacted = sent_addresses()
+    for sec, company, _contact, email, status, _note in RECIPIENTS:
+        if status == "ready" and email and email.lower() in already_contacted:
+            problems.append(
+                "%s %s: marked ready, but %s is already in a sent log — it must be `contacted`"
+                % (sec, company, email))
+        if status == "ready" and not email:
+            problems.append("%s %s: marked ready with no address" % (sec, company))
 
     for number, name, targets, spec, deliverables, exclusions in rows:
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:36]
@@ -239,9 +278,12 @@ def main():
     for number, name, stem, h2, labels, imgs in built:
         print("%-5s %-42s %4d %5d %5d" % (number, name[:42], h2, labels, imgs))
     print("\ndirectory: outreach/rfq/suppliers.csv — %d rows" % len(RECIPIENTS))
-    for k in ("ready", "contacted", "unverified", "no-address", "none"):
+    for k in ("ready", "contacted", "unverified", "candidate", "no-address", "none"):
         if k in by_status:
             print("  %-11s %d" % (k, by_status[k]))
+    print("\nno-company-contacted-twice check: %d addresses are already logged as accepted "
+          "across every sent-*.jsonl in outreach/, and no `ready` row conflicts with any of them"
+          % len(already_contacted))
     print("\nno company named at all (%d): %s" % (len(truly_empty), ", ".join(truly_empty)))
     print("named but only already-contacted (%d): %s" % (len(contacted_only), ", ".join(contacted_only)))
     missing = sorted(sections - {r[0] for r in RECIPIENTS})

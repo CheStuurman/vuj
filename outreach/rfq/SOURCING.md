@@ -1,0 +1,54 @@
+# Sourcing the empty sections — the cold search
+
+Thirteen sections have no company. This is the worksheet for filling them, and
+the record of what has already been tried so nobody repeats it.
+
+## The rule
+
+**No company is contacted twice.** `build-briefs.py` reads every `sent-*.jsonl`
+under `outreach/` and refuses to pass a row marked `ready` whose address is
+already in one of them — it must be `contacted` instead. `send-rfq.mjs` enforces
+the same rule again at send time. A company that has had a brief is not written
+to again, whether or not the new brief is different.
+
+## What has been tried
+
+| Source | Result |
+|---|---|
+| DuckDuckGo, Mojeek (search) | **blocked** — bot challenge and captcha. The fetch tool has no working search engine |
+| EXSA — `exsa.co.za` | reaches, and it **does** have a member directory, but the homepage path is not `/member-directory/` or `/members/`. Its members are exhibition and stand-building suppliers, so it fits stand build more than catering, security or staffing |
+| SAACI — `saaci.co.za` | reaches; no member directory published on the site |
+| CPASA — `cpasa.co.za` | **unreachable** from here. It was the source for Orange Films, so you can reach it in a browser |
+| By Word Of Mouth | real caterer, but **Johannesburg**, and the address is obfuscated. Rejected |
+| MUA — `mua.co.za` | insurer, but executive homes, classic cars and art — **no event liability**. Rejected |
+| Vetus Schola — `vetusschola.co.za` | **kept as `candidate`** — Western Cape guarding and close protection. The only published addresses are control rooms, so it is not quotable yet |
+
+## The fastest way to fill these
+
+Paste me **one** of these and I will build the rows from it, rather than
+guessing domains:
+
+1. **EXSA member directory** — the page the homepage links to as "Member Directory".
+2. **CPASA member register** — the register that produced Orange Films. You have reached it before.
+3. **SAACI members list**, if there is one behind the login.
+4. A **Cape Town supplier directory**: Cape Town Tourism, or a wedding/event directory with caterers, furniture, printing and security categories.
+
+## What each section needs
+
+| Section | Looking for | Search terms that work in a browser |
+|---|---|---|
+| 12 Producer | freelance event producer / show caller | "event producer" OR "show producer" freelance Cape Town |
+| 13 Coordinator and dressers | backstage coordinator, dressers | "backstage coordinator" OR "dresser" fashion show Cape Town |
+| 14 Security | event security, guarding | event security company Cape Town; Vetus Schola is already a candidate |
+| 15a Invitations | invitation designers, printers | invitation designer Cape Town; letterpress Cape Town |
+| 15b Guest list | check-in and RSVP platforms | event registration South Africa; guest list app events |
+| 15c Front of house | event staffing agencies | event staff agency Cape Town; ushers Cape Town |
+| 15d PR | fashion and lifestyle PR | fashion PR agency Cape Town |
+| 15e Signage | large-format printers | large format printing Cape Town; step and repeat printing |
+| 16 Chairs | event furniture hire | event furniture hire Cape Town; chair hire Cape Town |
+| 17 Catering | event caterers | event catering Cape Town; canape catering Cape Town |
+| 18 Cleaning | event cleaning, waste | event cleaning Cape Town; waste removal events Cape Town |
+| 19 Insurance | event public liability | event insurance South Africa; public liability event cover |
+
+For each one the brief already exists in `briefs/`, so a name and an address is
+all that is missing.

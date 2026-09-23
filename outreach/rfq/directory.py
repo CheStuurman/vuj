@@ -12,6 +12,9 @@ STATUS — what the sender does with each value
   unverified  address could not be confirmed from the company's own site
   no-address  the company is named and has quoted, but no address is readable in
               this repo — the quote PDFs are the only record
+  candidate   a real company found in a cold search, but no quotable address yet
+              (only a switchboard, a control room or an enquiry form). Never
+              mailed: fill in an address and change the status to `ready` first
   none        no company has been named for this section: nothing to send to
 
 Nothing here is invented. Every `ready` address comes from a company's own site
@@ -107,8 +110,11 @@ RECIPIENTS = [
      "already inside CCPP's runway team (one coordinator, one dresser) — decide before briefing separately"),
 
     # ── 14 Security ───────────────────────────────────────────────────────
-    ("14", "", "", "", "none",
-     "no company named; was to sit in the venue brief, which is now retired"),
+    ("14", "Vetus Schola", "", "", "candidate",
+     "Western Cape guarding and close protection — Paarl and SW control rooms, (021) 852 9009. "
+     "Published addresses are control-room lines (control@ / paarlcontrol@teamvs.co.za), not a "
+     "quoting contact: ask for one before this row becomes sendable"),
+    ("14", "", "", "", "none", "no other company named — cold search"),
 
     # ── 15a–15e guest experience ──────────────────────────────────────────
     ("15a", "", "", "", "none", "invitation designers and printers — cold search"),
