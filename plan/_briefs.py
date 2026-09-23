@@ -224,12 +224,14 @@ def main():
 
     lines = ["# Quote tracker — the showcase, brief by brief", "",
              "One row per brief. As quotes arrive, fill the three supplier columns with the price, whether it "
-             "**includes VAT**, and **what that supplier excludes**. A blank means still to quote, and the "
-             "exclusions column is the one that matters: it is what made the first comparison wrong.", "",
-             "| # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Status |",
-             "|---|---|---|---|---|---|---|"]
+             "**includes VAT**, and **what that supplier excludes** — then the terms column with the deposit, "
+             "balance and cancellation window, the date the price holds until, and the delivery turnaround. "
+             "A blank means still to quote, and the exclusions column is the one that matters: it is what made "
+             "the first comparison wrong.", "",
+             "| # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Terms · price holds until · turnaround | Status |",
+             "|---|---|---|---|---|---|---|---|"]
     for number, title, targets, name in rows:
-        lines.append("| %s | [%s](%s) | %s | | | | not sent |" % (number, title, name, targets))
+        lines.append("| %s | [%s](%s) | %s | | | | | not sent |" % (number, title, name, targets))
     (OUT / "TRACKER.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote %d briefs and TRACKER.md into %s" % (len(rows), OUT))
 
