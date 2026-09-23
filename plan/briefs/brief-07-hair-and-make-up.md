@@ -1,0 +1,23 @@
+# Brief 07 — Hair and make-up
+
+**Targets:** CCPP (quoted at R112,450) · independent teams
+
+**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — at De Arend, Klein Zouterivier, Atlantis, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
+
+**What we need from you.** A written quotation against the scope below, stating five things:
+
+1. the price, and **whether it includes VAT**;
+2. exactly what is **excluded**, listed explicitly — not left to us to discover;
+3. **payment terms** — deposit, balance, and the cancellation window;
+4. the date the price **holds until**;
+5. delivery dates, turnaround and revisions, where relevant.
+
+**Scope.** Two lead or key hair stylists, two hair stylists, two lead or key make-up artists and two make-up artists, for a rehearsal day and show day, including touch-ups between looks.
+
+**Deliverables.** A team on site from call time to the last look, with kit and consumables.
+
+**Quote separately, or declare as excluded.** State kit fees, travel, the number of looks a model, and whether assistants are included.
+
+**Quotes by:** within 14 days of receipt · info@vujlabel.com
+
+---
