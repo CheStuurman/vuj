@@ -59,6 +59,31 @@ and the repo had carried it as an open question since 16 September:
 second contact, even though what they hold is superseded. The runway build is
 therefore blocked on **new companies**, not on wording. Nothing has been sent.
 
+## Section 03 — runway build: the Cape Town list, 23 Sep
+
+Found through Brave Search and verified on each company's own site. Two of the
+three were reached directly; every address below was read on the company's own
+site, not from a directory.
+
+| Company | Address | Why they fit | City |
+|---|---|---|---|
+| **Corporate Event Staging** | `info@eventstaging.co.za` | trading since 1999, *"stage and set construction"* alongside AV, from its own warehouse | Cape Town |
+| **Ampere Event Technology** | `team@ampere.co.za` | founded 2009; event sets, staging structures, rigging, scenic production — *"sweeping stairs, branded back walls, decorative stage elements"* | Paarden Eiland, Cape Town |
+| **Alpine Scaffolding** | `info@alpinescaffolding.co.za` | event scaffolds and seating stands, Layher Allround, SANS 10085 compliant | Beaconvale, Cape Town and Huguenot, Paarl |
+
+**Candidates without a confirmed address** — real, Cape Town, but no address read
+on their own site, so `candidate` and never mailed: **Brand Exposed** (site will
+not load — staging, podiums, trussing, scaffolding), **Events Guys** (27 Castle
+Street), **Cape Sound Hire** (101 Plein Street).
+
+**Rejected on city:** **Connection House** (10B's) — stage and truss hire, but its
+own footer gives Kya Sands, Johannesburg; **MGG** — structures, staging and
+fabrication, on an 011 Johannesburg number.
+
+**Not a new prospect:** **C&S Audio** at Ndabeni publishes `info@ccppgroup.com`,
+so it sits with CCPP — who already hold the whole scope. Mailing it would reach an
+already-contacted client.
+
 ## The import path, since the search cannot run here
 
 ```
@@ -76,7 +101,13 @@ a directory page is evidence, not proof.
 
 | Source | Result |
 |---|---|
-| DuckDuckGo, Mojeek (search) | **blocked** — bot challenge and captcha. The fetch tool has no working search engine |
+| Source | Result |
+|---|---|
+| **Brave Search** — `search.brave.com/search?q=…` | **works, and is the one to use.** It returns Cape Town results, local map listings with street addresses, and surfaces company contact pages. Everything below was found through it |
+| DuckDuckGo, Mojeek, Ecosia, Bing | blocked or useless — bot challenge, captcha, 403, and Bing returns dictionary definitions for "stage" |
+| Yellow Pages SA — `yellowpages.co.za` | returns an **empty body** (290 bytes) to this tool |
+| Snupit — `snupit.co.za` | reaches, but **"your search for Stage Hire in Cape Town did not match any business listings"** |
+| `eventzone.co.za` | **parked domain** — "Domain Registered", no site |
 | EXSA — `exsa.co.za` | reaches, and it **does** have a member directory, but the homepage path is not `/member-directory/` or `/members/`. Its members are exhibition and stand-building suppliers, so it fits stand build more than catering, security or staffing |
 | SAACI — `saaci.co.za` | reaches; no member directory published on the site |
 | CPASA — `cpasa.co.za` | **unreachable** from here. It was the source for Orange Films, so you can reach it in a browser |

@@ -35,6 +35,23 @@ RECIPIENTS = [
     ("03", "DWR Distribution", "", "sales@dwrdistribution.co.za", "contacted", "staging and lighting"),
     ("03", "In2Structures", "Linda", "linda@in2structures.co.za", "contacted", "structures"),
     ("03", "In2Structures", "Otto", "otto@in2structures.co.za", "contacted", "structures"),
+    ("03", "Corporate Event Staging", "", "info@eventstaging.co.za", "ready",
+     "Cape Town, trading since 1999 — AV plus stage and set construction; info@ is published "
+     "on its own site, tel 068 836 9995"),
+    ("03", "Ampere Event Technology", "", "team@ampere.co.za", "ready",
+     "Paarden Eiland, Cape Town, founded 2009, with a Johannesburg office too — event sets, "
+     "staging structures, rigging and scenic production; its own portfolio pages give "
+     "info@ampere.co.za and Cape Town +27 21 300 0600"),
+    ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "ready",
+     "Beaconvale, Cape Town and Huguenot, Paarl — scaffolding, event scaffolds and seating stands, "
+     "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za"),
+    ("03", "Brand Exposed", "", "", "candidate",
+     "Cape Town area — \"a large inventory of staging & structures for hire\", stage podiums, "
+     "trussing and scaffolding. Its site will not load from this machine, so no address is confirmed"),
+    ("03", "Events Guys", "", "", "candidate",
+     "27 Castle Street, Cape Town 8000 in a directory listing — no address found on its own site"),
+    ("03", "Cape Sound Hire", "", "", "candidate",
+     "101 Plein Street, Cape Town City Centre 2000 in a directory listing — no address on its own site"),
 
     # ── 04 Truss and rigging ──────────────────────────────────────────────
     ("04", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
@@ -54,6 +71,9 @@ RECIPIENTS = [
     ("06", "Velk Hiring", "Larry", "larry@velkhiring.co.za", "contacted", "hiring"),
     ("06", "Ultra Events", "", "info@ultraevents.co.za", "contacted",
      "also had a VÚJ quotation request on 13 Sep, logged in Brevo only"),
+    ("06", "Audio Elite", "", "info@audioelite.co.za", "ready",
+     "Strand, Helderberg, Cape Town — sound, lighting and AV hire with trussing, covering the "
+     "Winelands; info@audioelite.co.za and 084 506 7336 published on its own site"),
 
     # ── 07 Hair and make-up ───────────────────────────────────────────────
     ("07", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted",
@@ -155,6 +175,12 @@ CITIES = {
     "Hero Creative": "Woodstock, Cape Town — also a Johannesburg office",
     "Gearhouse Cape Town": "Cape Town",
     "Vetus Schola": "Western Cape — Paarl and the southern-suburbs control rooms",
+    "Corporate Event Staging": "Cape Town",
+    "Ampere Event Technology": "Paarden Eiland, Cape Town — also a Johannesburg office",
+    "Alpine Scaffolding": "Beaconvale, Cape Town and Huguenot, Paarl",
+    "Audio Elite": "Strand, Helderberg, Cape Town",
+    "Events Guys": "Cape Town (directory listing only)",
+    "Cape Sound Hire": "Cape Town (directory listing only)",
 }
 
 # Never add these: checked, real, and the wrong city. Kept so nobody re-searches
@@ -165,4 +191,6 @@ OUT_OF_TOWN = {
     "Stage Audio Works": "Midrand — AV distributor, serves staging houses rather than hiring decks",
     "Muano Tours": "Johannesburg and Pretoria — minibus hire, rejected on city",
     "EXSA": "Randburg — the industry association, not a supplier",
+    "Connection House": "Kya Sands, Johannesburg — stage and truss hire; its own footer gives the JHB address",
+    "MGG": "Johannesburg (011 dialling code) — structures, staging and fabrication, out of town",
 }
