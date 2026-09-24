@@ -48,6 +48,24 @@ RECIPIENTS = [
     ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "ready",
      "Beaconvale, Cape Town and Huguenot, Paarl — scaffolding, event scaffolds and seating stands, "
      "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za"),
+    ("03", "Levo Staging", "", "info@levostaging.co.za", "ready",
+     "Cape Town — staging by name and by trade. Address read on its own site; Brevo holds "
+     "nothing for it, so this is genuine first contact"),
+    ("03", "EPH Group", "", "cameron@ephevents.co.za", "ready",
+     "Cape Town — its own site carries a /stage-structures page. Address read on its own site, "
+     "Brevo clean"),
+    ("03", "Alhambra Events", "", "info@alhambraevents.co.za", "ready",
+     "Cape Town events and catering with a staging and décor line. Address read on its own site, "
+     "Brevo clean — staging is a service line rather than the core business, so read its quote closely"),
+    ("03", "Stage and Truss South Africa", "", "info@stageandtruss.co.za", "candidate",
+     "The strongest staging evidence in the whole screen — 24 staging words on its own site — but "
+     "it states no city. Brevo is clean. Confirm it is Cape Town before this becomes `ready`"),
+    ("03", "Concept Inc", "", "hello@conceptinc.co.za", "contacted",
+     "Cape Town event production — ALREADY BRIEFED in the 13 Sep campaign. Brevo holds the message; "
+     "no log here does. Do not mail"),
+    ("05", "Resonance Studios", "", "info@resonancestudios.co.za", "contacted",
+     "Cape Town event lighting and AV — ALREADY BRIEFED in the 13 Sep campaign, found in Brevo only. "
+     "Do not mail"),
     ("03", "Brand Exposed", "", "", "candidate",
      "Cape Town area — \"a large inventory of staging & structures for hire\", stage podiums, "
      "trussing and scaffolding. Its site will not load from this machine, so no address is confirmed"),
@@ -147,6 +165,10 @@ RECIPIENTS = [
     ("15e", "", "", "", "none", "large-format printers — cold search"),
 
     # ── 16 Chairs and furniture ───────────────────────────────────────────
+    ("16", "Macstyle Hire", "", "info@macstylehire.co.za", "ready",
+     "18 Benbow Ave, Epping 1, Cape Town — chairs, couches, tables, plinths, linen, crockery, tents "
+     "and draping by hire. Its \"Platforms & Stages\" line is two round display platforms, not stage "
+     "decks, so it fits furniture rather than the runway build"),
     ("16", "", "", "", "none",
      "CCPP holds a steel-chair line for 40–60 pax inside the scope — decide whether to re-brief"),
 
@@ -184,6 +206,11 @@ CITIES = {
     "Audio Elite": "Strand, Helderberg, Cape Town",
     "Events Guys": "Cape Town (directory listing only)",
     "Cape Sound Hire": "Cape Town (directory listing only)",
+    "Levo Staging": "Cape Town",
+    "EPH Group": "Cape Town",
+    "Alhambra Events": "Cape Town",
+    "Stage and Truss South Africa": "city not stated on its own site — unconfirmed",
+    "Macstyle Hire": "Epping 1, Cape Town",
 }
 
 # Never add these: checked, real, and the wrong city. Kept so nobody re-searches
@@ -196,6 +223,9 @@ OUT_OF_TOWN = {
     "EXSA": "Randburg — the industry association, not a supplier",
     "Connection House": "Kya Sands, Johannesburg — stage and truss hire; its own footer gives the JHB address",
     "MGG": "Johannesburg (011 dialling code) — structures, staging and fabrication, out of town",
+    "Show Equip": "Johannesburg (011 dialling code) — hires a fashion show stage and set at R15,500 excl VAT, but out of town",
+    "Event Hire Network": "Gqeberha (041 dialling code) — builds fashion-show catwalks and stages, but out of town",
+    "Events For Africa": "Senderwood, Bedfordview, Johannesburg — stages, decking and trusses, out of town",
 }
 
 # Contacted outside this repo. The no-double-contact check reads outreach/*.jsonl,
