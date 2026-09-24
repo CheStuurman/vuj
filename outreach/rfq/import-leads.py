@@ -34,6 +34,21 @@ COMPANY = re.compile(r"^[A-Z][A-Za-z0-9&'’.,()\- ]{2,60}?"
 SKIP_WORDS = ("privacy", "copyright", "cookie", "terms", "login", "signup", "newsletter",
               "unsubscribe", "www", "http", "email address", "phone", "contact us")
 
+# Cape Town only, on instruction. A lead outside the Western Cape is rejected
+# rather than flagged, because a Johannesburg supplier cannot build a runway in
+# the Winelands without carrying the cost of coming down.
+OUT_TOWN = re.compile(
+    r"\b(Johannesburg|Sandton|Midrand|Randburg|Pretoria|Centurion|Kempton Park|Benoni|"
+    r"Boksburg|Germiston|Roodepoort|Soweto|Fourways|Bryanston|Rosebank|Durban|"
+    r"Bloemfontein|Gqeberha|Port Elizabeth|East London|Polokwane|Nelspruit|Mbombela|"
+    r"Kimberley|Pietermaritzburg|Vanderbijlpark|Potchefstroom)\b", re.I)
+CAPE_TOWN = re.compile(
+    r"\b(Cape Town|Western Cape|Winelands|Paarl|Stellenbosch|Franschhoek|Somerset West|"
+    r"Woodstock|Maitland|Bellville|Milnerton|Ndabeni|Salt River|Observatory|Atlantis|"
+    r"Kalk Bay|Cape Flats|Paarden Eiland|Epping|Table View|Muizenberg|Hout Bay|Constantia|"
+    r"Claremont|Sea Point|Durbanville|Kuils River|Pinelands|Rondebosch|Newlands|Wynberg|"
+    r"Simon's Town|Kommetjie|Noordhoek)\b", re.I)
+
 
 def already_contacted():
     """Every address accepted in any log under outreach/ — the no-double-contact rule."""
@@ -75,36 +90,71 @@ def lines_of(text):
     return out
 
 
+def blocks_of(text):
+    """Directory entries are separated by blank lines. Keeping that structure is
+    what stops one company's city being read as another's."""
+    blocks, current = [], []
+    for raw in text.split("\n"):
+        line = " ".join(raw.split())
+        if line:
+            current.append(line)
+        elif current:
+            blocks.append(current)
+            current = []
+    if current:
+        blocks.append(current)
+    return blocks
+
+
+def block_verdict(block):
+    """Cape Town, unstated, or out of town — from the entry's own lines only.
+
+    An out-of-town marker wins a tie: the conservative answer is to reject."""
+    best = None
+    for j, line in enumerate(block):
+        for pattern, kind in ((OUT_TOWN, "out"), (CAPE_TOWN, "cape")):
+            m = pattern.search(line)
+            if m and (best is None or j < best[0]):
+                best = (j, kind, m.group(0))
+    if best is None:
+        return "unknown", ""
+    return best[1], best[2]
+
+
 def proposals(path):
-    lines = lines_of(read(path))
+    blocks = blocks_of(read(path))
     known = already_contacted()
     found, obfuscated = [], set()
 
-    for i, line in enumerate(lines):
-        if "[email protected]" in line or "email-protection" in line:
+    for block in blocks:
+        blob = " ".join(block)
+        if "[email protected]" in blob or "email-protection" in blob:
             obfuscated.add(path)
-        for email in EMAIL.findall(line):
-            email = email.strip(".,;:").lower()
-            if email.endswith(("@example.com", "@sentry.io", "@wixpress.com")):
-                continue
-            # the company name is usually the nearest non-sentence line above
-            company = ""
-            for back in range(i, max(-1, i - 4), -1):
-                cand = lines[back]
-                if (len(cand) > 2 and not EMAIL.search(cand) and not any(
-                        w in cand.lower() for w in SKIP_WORDS) and COMPANY.match(cand)
-                        and not cand.lower().startswith(("home", "about", "services"))):
-                    company = cand
-                    break
-            found.append((company, email, email.split("@")[1]))
-
-    seen, uniq = set(), []
-    for company, email, domain in found:
-        if email in seen:
+        emails = []
+        for line in block:
+            for email in EMAIL.findall(line):
+                email = email.strip(".,;:").lower()
+                if not email.endswith(("@example.com", "@sentry.io", "@wixpress.com")):
+                    emails.append(email)
+        emails = list(dict.fromkeys(emails))
+        if not emails:
             continue
-        seen.add(email)
-        uniq.append((company, email, domain))
-    return uniq, known, obfuscated
+
+        company = ""
+        for line in block:
+            if (EMAIL.search(line) or len(line) <= 2
+                    or any(w in line.lower() for w in SKIP_WORDS)):
+                continue
+            if COMPANY.match(line) and not line.lower().startswith(
+                    ("home", "about", "services", "stage hire", "results", "search")):
+                company = line
+                break
+
+        verdict, where = block_verdict(block)
+        for email in emails:
+            found.append((company, email, verdict, where))
+
+    return found, known, obfuscated
 
 
 def main():
@@ -118,7 +168,7 @@ def main():
               "outreach/rfq/leads/ and run again.")
         return
 
-    total = 0
+    total, rejected, unstated = 0, 0, 0
     for path in paths:
         rows, known, obfuscated = proposals(path)
         print("== %s" % os.path.basename(path))
@@ -128,15 +178,26 @@ def main():
                 print("   addresses are Cloudflare-obfuscated ([email protected]) — open the page "
                       "and copy them by hand")
             continue
-        for company, email, domain in rows:
+        for company, email, verdict, where in rows:
+            if verdict == "out":
+                print("   REJECTED — not Cape Town (%s):  %s  %s" % (where, company, email))
+                rejected += 1
+                continue
             clash = "  !! ALREADY CONTACTED — do not add" if email in known else ""
+            note = ("found in %s; confirm the address on the company's own site first"
+                    % os.path.basename(path))
+            if verdict == "unknown":
+                note += ". LOCATION NOT STATED — confirm it is Cape Town before mailing"
+                unstated += 1
             print('   ("", "%s", "", "%s", "unverified",' % (company, email))
-            print('    "found in %s; confirm the address on the company\'s own site first"),%s'
-                  % (os.path.basename(path), clash))
+            print('    "%s"),%s' % (note, clash))
             total += 1
         print()
 
-    print("%d proposed row(s). None is `ready`: a directory page is evidence, not proof." % total)
+    print("%d proposed row(s); %d rejected as out of town; %d with no location stated."
+          % (total, rejected, unstated))
+    print("Cape Town only: a rejected lead is not proposed at all.")
+    print("None is `ready`: a directory page is evidence, not proof.")
     print("Check each against the company's own site, then set the status to `ready`.")
     print("The no-double-contact check has already been applied above.")
 

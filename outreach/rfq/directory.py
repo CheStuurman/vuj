@@ -136,3 +136,33 @@ RECIPIENTS = [
     # ── 19 Insurance, COC and public liability ────────────────────────────
     ("19", "", "", "", "none", "event insurance brokers — cold search"),
 ]
+
+
+# ── Cape Town only ─────────────────────────────────────────────────────────
+# The rule, on instruction: the showcase is in the Western Cape, so a supplier
+# that is not Cape Town based is not briefed. This is not a preference — the
+# build fails if a company named here appears in OUT_OF_TOWN, and the lead
+# importer rejects out-of-town results before they reach the directory.
+
+# Cities stated in this repo's own research. A company with no entry has no
+# location evidence on file: that is `unconfirmed`, not Cape Town by default.
+CITIES = {
+    "Howie's Transport": "Kalk Bay, Cape Town",
+    "Airport Shuttle (ASCT)": "Cape Town (branches in Johannesburg and Durban)",
+    "Shuttle Cape Town": "Cape Town",
+    "Cape Town Chauffeur": "Matroosfontein, Cape Town",
+    "The Film Warehouse": "Maitland, Cape Town",
+    "Hero Creative": "Woodstock, Cape Town — also a Johannesburg office",
+    "Gearhouse Cape Town": "Cape Town",
+    "Vetus Schola": "Western Cape — Paarl and the southern-suburbs control rooms",
+}
+
+# Never add these: checked, real, and the wrong city. Kept so nobody re-searches
+# what has already been ruled out.
+OUT_OF_TOWN = {
+    "Stageworks": "Midrand — considered for the runway build on 16 Sep, never contacted, out of town",
+    "By Word Of Mouth": "Johannesburg (Sandton) — event caterer, rejected on city",
+    "Stage Audio Works": "Midrand — AV distributor, serves staging houses rather than hiring decks",
+    "Muano Tours": "Johannesburg and Pretoria — minibus hire, rejected on city",
+    "EXSA": "Randburg — the industry association, not a supplier",
+}

@@ -3,13 +3,39 @@
 Thirteen sections have no company. This is the worksheet for filling them, and
 the record of what has already been tried so nobody repeats it.
 
-## The rule
+## The two rules
 
-**No company is contacted twice.** `build-briefs.py` reads every `sent-*.jsonl`
+**1. Cape Town only.** The showcase is in the Western Cape, so a supplier based
+elsewhere is not briefed — a Johannesburg company cannot build a runway in the
+Winelands without carrying the cost of coming down. The rule is enforced, not
+preferred:
+
+- `import-leads.py` **rejects** an out-of-town lead rather than flagging it, and
+  marks a lead with no location as *LOCATION NOT STATED — confirm it is Cape Town
+  before mailing*.
+- `build-briefs.py` writes a `city` column into `suppliers.csv` from the cities
+  this repo actually records, and **fails** if a company named in `directory.py`
+  appears in the out-of-town list below.
+- A company with no city on file is recorded as **unconfirmed**, not assumed to
+  be Cape Town. 25 of the 33 named companies are unconfirmed today — that is a
+  gap in the research, not a statement that they are local.
+
+**Never add these** — checked, real, wrong city:
+
+| Company | Why it is out |
+|---|---|
+| **Stageworks** | Midrand. Considered for the runway build on 16 Sep and never contacted |
+| **By Word Of Mouth** | Johannesburg (Sandton). Event caterer |
+| **Stage Audio Works** | Midrand. AV distributor that serves staging houses rather than hiring decks |
+| **Muano Tours** (`minibushire.co.za`) | Johannesburg and Pretoria. Minibus hire, closest profile match for the model transport |
+| **EXSA** | Randburg. The industry association, not a supplier |
+
+**2. No company is contacted twice.** `build-briefs.py` reads every `sent-*.jsonl`
 under `outreach/` and refuses to pass a row marked `ready` whose address is
 already in one of them — it must be `contacted` instead. `send-rfq.mjs` enforces
-the same rule again at send time. A company that has had a brief is not written
-to again, whether or not the new brief is different.
+the same rule again at send time, and `import-leads.py` applies it to incoming
+leads. A company that has had a brief is not written to again, whether or not the
+new brief is different.
 
 ## Section 03 — runway build: confirmed and then declined
 

@@ -40,7 +40,7 @@ OUT = os.path.join(HERE, "briefs")
 sys.path.insert(0, os.path.join(REPO, "plan"))
 import _briefs  # noqa: E402  section content lives with the reading copies
 sys.path.insert(0, HERE)
-from directory import RECIPIENTS  # noqa: E402
+from directory import RECIPIENTS, CITIES, OUT_OF_TOWN  # noqa: E402
 
 SKIP = {"01", "01a"}          # no venue brief; the scout is parked
 
@@ -234,6 +234,8 @@ def main():
                 % (sec, company, email))
         if status == "ready" and not email:
             problems.append("%s %s: marked ready with no address" % (sec, company))
+        if company and company in OUT_OF_TOWN:
+            problems.append("%s %s: out of town — %s" % (sec, company, OUT_OF_TOWN[company]))
 
     for number, name, targets, spec, deliverables, exclusions in rows:
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:36]
@@ -264,9 +266,10 @@ def main():
     # ── the directory ─────────────────────────────────────────────────────
     with open(os.path.join(HERE, "suppliers.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["section", "company", "contact", "email", "status", "note"])
-        for row in RECIPIENTS:
-            w.writerow(row)
+        w.writerow(["section", "company", "contact", "email", "status", "city", "note"])
+        for section, company, contact, email, status, note in RECIPIENTS:
+            w.writerow([section, company, contact, email, status,
+                        CITIES.get(company, ""), note])
 
     by_status = {}
     for r in RECIPIENTS:
@@ -287,6 +290,14 @@ def main():
     print("\nno-company-contacted-twice check: %d addresses are already logged as accepted "
           "across every sent-*.jsonl in outreach/, and no `ready` row conflicts with any of them"
           % len(already_contacted))
+    named = sorted({r[1] for r in RECIPIENTS if r[1]})
+    unconfirmed = sorted(n for n in named if n not in CITIES)
+    print("Cape Town only: %d companies named, %d with a city on file, %d unconfirmed"
+          % (len(named), len(CITIES), len(unconfirmed)))
+    if unconfirmed:
+        print("  city unconfirmed — do not treat as Cape Town by default: %s"
+              % ", ".join(unconfirmed))
+    print("  out of town and deliberately excluded: %s" % "; ".join(sorted(OUT_OF_TOWN)))
     print("\nno company named at all (%d): %s" % (len(truly_empty), ", ".join(truly_empty)))
     print("named but only already-contacted (%d): %s" % (len(contacted_only), ", ".join(contacted_only)))
     missing = sorted(sections - {r[0] for r in RECIPIENTS})
