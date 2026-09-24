@@ -79,13 +79,16 @@ async function brevoFor(email) {
     }
     if (!res.ok) return { error: res.status + " " + (await res.text()).slice(0, 90) };
     const body = await res.json();
-    const events = body.transactionalEmails || body.events || [];
-    const sends = events.filter((e) => (e.event || "") === "requests" || (e.event || "") === "delivered");
+    /* The list endpoint returns {email, subject, messageId, uuid, date, from, tags}
+       — there is NO `event` field. Filtering on one matches nothing and reports
+       every address as never contacted, which is the false "clean" the first
+       version of this printed. The count is the record; `{}` means nothing. */
+    const items = body.transactionalEmails || [];
     return {
-      total: events.length,
-      sends: sends.length,
-      first: sends.length ? sends[sends.length - 1] : null,
-      last: sends.length ? sends[0] : null,
+      sends: items.length,
+      last: items[0] || null,
+      subjects: items.slice(0, 4).map((e) => e.subject).filter(Boolean),
+      replied: items.some((e) => /^re:/i.test(e.subject || "")),
     };
   }
   return { error: "429 after 4 attempts — NOT checked, do not read this as clear" };
@@ -130,9 +133,9 @@ for (const row of ready) {
   if (hit) {
     clashes++;
     console.log("!! " + row.section + "  " + row.company + "  " + row.email);
-    console.log("   marked `ready`, but Brevo shows " + hit.sends + " send(s)" +
-      (hit.last?.date ? ", most recently " + hit.last.date : "") +
-      (hit.last?.subject ? " — \"" + hit.last.subject + "\"" : ""));
+    console.log("   marked `ready`, but Brevo holds " + hit.sends + " message(s) for it" +
+      (hit.last?.date ? ", most recently " + hit.last.date : ""));
+    if (hit.subjects.length) console.log("   subjects: " + hit.subjects.join(" | ").slice(0, 120));
     console.log("   this row must become `contacted` before anything goes out\n");
   }
 }
@@ -142,22 +145,26 @@ if (!clashes) {
 }
 
 console.log("=== addresses Brevo already holds, per directory row ===");
+let held = 0;
 for (const email of directoryEmails) {
   const hit = everSent(email);
   if (!hit) continue;
+  held++;
   const who = rows.filter((r) => (r.email || "").toLowerCase() === email).map((r) => r.section + " " + r.company);
-  console.log("   " + email.padEnd(38) + hit.sends + " send(s)  " +
-    (hit.last?.date || "").slice(0, 24) + "  " + who.join(" / ").slice(0, 46));
+  console.log("   " + email.padEnd(38) + String(hit.sends).padStart(3) + " msg  " +
+    (hit.last?.date || "").slice(0, 16) + "  " + who.join(" / ").slice(0, 44) +
+    (hit.replied ? "  [has replied]" : ""));
 }
+if (!held) console.log("   none of the " + directoryEmails.length + " directory addresses has any Brevo history");
 
 console.log("\n=== addresses asked about that sit in no directory row ===");
 for (const email of EXTRA) {
   const h = history.get(email);
   if (h && h.sends > 0) {
-    console.log("   " + email.padEnd(38) + h.sends + " send(s)  " + (h.last?.date || "").slice(0, 24) +
-      "  " + (h.last?.subject || "").slice(0, 50));
+    console.log("   " + email.padEnd(38) + String(h.sends).padStart(3) + " msg  " + (h.last?.date || "").slice(0, 16) +
+      "  " + (h.subjects[0] || "").slice(0, 48));
   } else {
-    console.log("   " + email.padEnd(38) + "nothing in Brevo's history");
+    console.log("   " + email.padEnd(38) + "   no history in Brevo");
   }
 }
 console.log("\nRead-only: nothing was sent and nothing written.");

@@ -35,13 +35,16 @@ RECIPIENTS = [
     ("03", "DWR Distribution", "", "sales@dwrdistribution.co.za", "contacted", "staging and lighting"),
     ("03", "In2Structures", "Linda", "linda@in2structures.co.za", "contacted", "structures"),
     ("03", "In2Structures", "Otto", "otto@in2structures.co.za", "contacted", "structures"),
-    ("03", "Corporate Event Staging", "", "info@eventstaging.co.za", "ready",
-     "Cape Town, trading since 1999 — AV plus stage and set construction; info@ is published "
-     "on its own site, tel 068 836 9995"),
-    ("03", "Ampere Event Technology", "", "team@ampere.co.za", "contacted",
-     "Paarden Eiland, Cape Town, founded 2009 — event sets, staging structures, rigging and scenic "
-     "production; its own pages also give info@ampere.co.za and +27 21 300 0600. "
-     "ALREADY BRIEFED — recorded as contacted on instruction, 23 Sep. Do not mail"),
+    ("03", "Corporate Event Staging", "", "info@eventstaging.co.za", "contacted",
+     "Cape Town, trading since 1999 — AV plus stage and set construction. ALREADY BRIEFED: "
+     "Brevo holds one message to this address on 13 Sep 2026, subject \"VÚJ - Quotation Request: "
+     "17-Look Runway & Content Production\" — the campaign that lives only in Brevo and in no log "
+     "here. Do not mail"),
+    ("03", "Ampere Event Technology", "", "info@ampere.co.za", "contacted",
+     "Paarden Eiland, Cape Town, founded 2009 — event sets, staging structures, rigging, scenic "
+     "production. ALREADY BRIEFED: Brevo holds one message on 13 Sep 2026 to info@ampere.co.za, "
+     "the same runway and content quotation request. Its other address, team@ampere.co.za, has no "
+     "history. Do not mail"),
     ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "ready",
      "Beaconvale, Cape Town and Huguenot, Paarl — scaffolding, event scaffolds and seating stands, "
      "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za"),
@@ -203,8 +206,10 @@ OUT_OF_TOWN = {
 # is also marked `ready`.
 CONTACTED_OUTSIDE = {
     "Ampere Event Technology":
-        "briefed before this pack; recorded as contacted on instruction, 23 Sep — "
-        "not present in any sent-*.jsonl, which is why the automatic check cannot see it",
+        "briefed in the 13 Sep campaign — confirmed in Brevo at info@ampere.co.za, and flagged by "
+        "you first; it appears in no sent-*.jsonl here",
+    "Corporate Event Staging":
+        "briefed in the 13 Sep campaign — Brevo holds the message; it appears in no sent-*.jsonl here",
     "Ultra Events":
         "a VÚJ quotation request on 13 Sep, visible in Brevo only, not in any log here",
 }

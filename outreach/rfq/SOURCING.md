@@ -3,7 +3,7 @@
 Thirteen sections have no company. This is the worksheet for filling them, and
 the record of what has already been tried so nobody repeats it.
 
-## The two rules
+## The three rules
 
 **1. Cape Town only.** The showcase is in the Western Cape, so a supplier based
 elsewhere is not briefed — a Johannesburg company cannot build a runway in the
@@ -36,6 +36,32 @@ already in one of them — it must be `contacted` instead. `send-rfq.mjs` enforc
 the same rule again at send time, and `import-leads.py` applies it to incoming
 leads. A company that has had a brief is not written to again, whether or not the
 new brief is different.
+
+**3. Every new address is checked against Brevo before it can be `ready`.**
+
+```
+node outreach/rfq/reconcile-brevo.mjs          # the sendable list
+node outreach/rfq/reconcile-brevo.mjs --all    # every directory address
+```
+
+This exists because rule 2 has a blind spot: it reads `outreach/*.jsonl` and
+nothing else, and **there is a whole campaign that exists only in Brevo** — 13 Sep
+2026, subject *"VÚJ - Quotation Request: 17-Look Runway & Content Production"*.
+Two rows were sitting in this pack marked `ready` that Brevo shows were already
+briefed in it: **Ampere Event Technology** and **Corporate Event Staging**. Ampere
+was caught first because you said so; Brevo then confirmed it and turned up the
+second.
+
+So a new lead is not sendable until this script comes back clean for it. The
+13-Sep recipient list cannot be enumerated from the API — it must be asked address
+by address, which is what the script does.
+
+Note on Brevo's endpoint, learned the hard way: `GET /v3/smtp/emails` refuses an
+unfiltered call, throttles with 429 if asked quickly, and its list items have **no
+`event` field** — so filtering on one reports every address as never contacted.
+The first version of the script did exactly that and printed a clean bill of health
+that was worth nothing. It now backs off on 429, treats a failed check as
+*NOT CHECKED* rather than clear, and counts messages instead of events.
 
 ## Section 03 — runway build: confirmed and then declined
 
