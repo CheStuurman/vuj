@@ -97,9 +97,10 @@ FIVE = [
     ("5. Turnaround", "Delivery dates, turnaround and revisions, where relevant"),
 ]
 
-OPENING = ("{{TRADING}} ({{CLIENT}}) would like {{COMPANY}} to quote the requirement below, item by "
+OPENING = ("{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below, item by "
            "item. A rough estimate is acceptable where a final figure depends on the venue, and the "
-           "venue itself is still to be confirmed.")
+           "venue itself is still to be confirmed. Nothing in this brief identifies a company: it is "
+           "the same document however many suppliers receive it.")
 
 
 # ── building blocks ────────────────────────────────────────────────────────
@@ -246,6 +247,8 @@ def main():
         left = sorted(set(re.findall(r"\{\{[A-Za-z0-9_]+\}\}", html + txt)) - SENDER_FILLS)
         if left:
             problems.append("%s: unresolved placeholder(s) %s" % (number, ", ".join(left)))
+        if "{{COMPANY}}" in html or "{{COMPANY}}" in txt:
+            problems.append("%s: carries {{COMPANY}} — no brief may name a company" % number)
         for bad in BANNED:
             if bad in html or bad in txt:
                 problems.append("%s: carries %r" % (number, bad))

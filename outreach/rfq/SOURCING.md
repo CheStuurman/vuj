@@ -11,6 +11,41 @@ already in one of them — it must be `contacted` instead. `send-rfq.mjs` enforc
 the same rule again at send time. A company that has had a brief is not written
 to again, whether or not the new brief is different.
 
+## Section 03 — runway build: confirmed and then declined
+
+**23 Sep 2026.** The runway build brief was assembled and the recipient list
+checked. Every address for section 03 is already in a send log, so the dry run
+selected **nothing**. The position was put as three groups:
+
+| Group | Companies | What they hold |
+|---|---|---|
+| Corrected brief — protected by the rule | CCPP · Trilogy Audio · Velk Hiring · Ultra Events · Booth Exhibits | the corrected runway stage scope, 17 Sep |
+| Superseded brief — 2.3 m runway, gloss finish | **Gearhouse Cape Town** · **DWR Distribution** · **In2Structures** (Linda and Otto) | the 16 Sep 14:41 wording, never corrected |
+| Never contacted | none | — |
+
+Sending the corrected brief to the middle group was the only available route,
+and the repo had carried it as an open question since 16 September:
+
+> *"Whether the four wave-5 staging suppliers also receive the correction — they
+> still hold the 14:41 wording — is to be confirmed before any supplier send."*
+
+**Decision, on instruction: leave them alone.** They have had a brief, so no
+second contact, even though what they hold is superseded. The runway build is
+therefore blocked on **new companies**, not on wording. Nothing has been sent.
+
+## The import path, since the search cannot run here
+
+```
+# 1. search in a browser, using the terms in the table below
+# 2. save or paste the results into outreach/rfq/leads/ as .txt or .html
+python3 outreach/rfq/import-leads.py
+```
+
+It prints rows ready to paste into `directory.py`, and applies the
+no-company-contacted-twice rule to every one of them — a lead that is already in
+a send log comes out flagged **do not add**. Nothing is ever emitted as `ready`:
+a directory page is evidence, not proof.
+
 ## What has been tried
 
 | Source | Result |
@@ -22,6 +57,10 @@ to again, whether or not the new brief is different.
 | By Word Of Mouth | real caterer, but **Johannesburg**, and the address is obfuscated. Rejected |
 | MUA — `mua.co.za` | insurer, but executive homes, classic cars and art — **no event liability**. Rejected |
 | Vetus Schola — `vetusschola.co.za` | **kept as `candidate`** — Western Cape guarding and close protection. The only published addresses are control rooms, so it is not quotable yet |
+| Snupit — `snupit.co.za` | reaches, but **"your search for Stage Hire in Cape Town did not match any business listings"**. No stage or deck suppliers listed |
+| Yellow Pages SA — `yellowpages.co.za` | returns an **empty body** (290 bytes) to this tool |
+| `eventzone.co.za` | **parked domain** — "Domain Registered", no site |
+| Stage Audio Works — `stageaudioworks.co.za` | real, but a **Midrand AV distributor/integrator** serving rental and staging houses rather than hiring decks, and its addresses are **Cloudflare-obfuscated**. Wrong business, no quotable address |
 
 ## The fastest way to fill these
 

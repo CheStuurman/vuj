@@ -183,8 +183,7 @@ function build(section, company) {
     : SENDER.email;
   const fill = (s) =>
     s
-      .replaceAll("{{GREETING}}", "Hello " + company + " team,")
-      .replaceAll("{{COMPANY}}", company)
+      .replaceAll("{{GREETING}}", "Hello,")
       .replaceAll("{{CLIENT}}", CLIENT)
       .replaceAll("{{TRADING}}", TRADING)
       .replaceAll("{{LOCATION}}", LOCATION)
@@ -196,7 +195,9 @@ function build(section, company) {
   const text = fill(readFileSync(brief.txtPath, "utf8"));
   return {
     stem: brief.stem,
-    subject: "VÚJ × " + company + " — " + heading(html) + " — quote request",
+    /* No company name in the subject either: names inferred from a domain can be
+       wrong, and a wrong name is worse than none. The recipient is its own address. */
+    subject: "VÚJ — " + heading(html) + " — quote request",
     html, text, replyTo,
   };
 }
