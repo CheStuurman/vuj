@@ -68,10 +68,17 @@ site, not from a directory.
 | Company | Address | Why they fit | City |
 |---|---|---|---|
 | **Corporate Event Staging** | `info@eventstaging.co.za` | trading since 1999, *"stage and set construction"* alongside AV, from its own warehouse | Cape Town |
-| **Ampere Event Technology** | `team@ampere.co.za` | founded 2009; event sets, staging structures, rigging, scenic production — *"sweeping stairs, branded back walls, decorative stage elements"* | Paarden Eiland, Cape Town |
+| ~~**Ampere Event Technology**~~ | `team@ampere.co.za` | founded 2009; event sets, staging structures, rigging, scenic production — *"sweeping stairs, branded back walls, decorative stage elements"* | Paarden Eiland, Cape Town. **Already briefed** — recorded on instruction 23 Sep, now `contacted` |
 | **Alpine Scaffolding** | `info@alpinescaffolding.co.za` | event scaffolds and seating stands, Layher Allround, SANS 10085 compliant | Beaconvale, Cape Town and Huguenot, Paarl |
 
-**Candidates without a confirmed address** — real, Cape Town, but no address read
+**The rule has a blind spot, and Ampere proved it.** The no-double-contact check
+reads `outreach/*.jsonl` and nothing else, so a brief sent from anywhere else is
+invisible to it. This project already had one such case — the 13 Sep quotation
+request to Ultra Events exists only in Brevo. Anything briefed away from this repo
+must be written into `CONTACTED_OUTSIDE` in `directory.py` by hand; the build then
+fails if such a company is also marked `ready`.
+
+## Candidates without a confirmed address — real, Cape Town, but no address read
 on their own site, so `candidate` and never mailed: **Brand Exposed** (site will
 not load — staging, podiums, trussing, scaffolding), **Events Guys** (27 Castle
 Street), **Cape Sound Hire** (101 Plein Street).

@@ -40,7 +40,7 @@ OUT = os.path.join(HERE, "briefs")
 sys.path.insert(0, os.path.join(REPO, "plan"))
 import _briefs  # noqa: E402  section content lives with the reading copies
 sys.path.insert(0, HERE)
-from directory import RECIPIENTS, CITIES, OUT_OF_TOWN  # noqa: E402
+from directory import RECIPIENTS, CITIES, OUT_OF_TOWN, CONTACTED_OUTSIDE  # noqa: E402
 
 SKIP = {"01", "01a"}          # no venue brief; the scout is parked
 
@@ -236,6 +236,9 @@ def main():
             problems.append("%s %s: marked ready with no address" % (sec, company))
         if company and company in OUT_OF_TOWN:
             problems.append("%s %s: out of town — %s" % (sec, company, OUT_OF_TOWN[company]))
+        if company and company in CONTACTED_OUTSIDE and status == "ready":
+            problems.append("%s %s: marked ready, but it was briefed outside this repo — %s"
+                            % (sec, company, CONTACTED_OUTSIDE[company]))
 
     for number, name, targets, spec, deliverables, exclusions in rows:
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:36]
@@ -298,6 +301,8 @@ def main():
         print("  city unconfirmed — do not treat as Cape Town by default: %s"
               % ", ".join(unconfirmed))
     print("  out of town and deliberately excluded: %s" % "; ".join(sorted(OUT_OF_TOWN)))
+    print("briefed outside this repo, so no log here can see them (%d): %s"
+          % (len(CONTACTED_OUTSIDE), "; ".join(sorted(CONTACTED_OUTSIDE))))
     print("\nno company named at all (%d): %s" % (len(truly_empty), ", ".join(truly_empty)))
     print("named but only already-contacted (%d): %s" % (len(contacted_only), ", ".join(contacted_only)))
     missing = sorted(sections - {r[0] for r in RECIPIENTS})

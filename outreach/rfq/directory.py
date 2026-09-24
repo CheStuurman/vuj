@@ -38,10 +38,10 @@ RECIPIENTS = [
     ("03", "Corporate Event Staging", "", "info@eventstaging.co.za", "ready",
      "Cape Town, trading since 1999 — AV plus stage and set construction; info@ is published "
      "on its own site, tel 068 836 9995"),
-    ("03", "Ampere Event Technology", "", "team@ampere.co.za", "ready",
-     "Paarden Eiland, Cape Town, founded 2009, with a Johannesburg office too — event sets, "
-     "staging structures, rigging and scenic production; its own portfolio pages give "
-     "info@ampere.co.za and Cape Town +27 21 300 0600"),
+    ("03", "Ampere Event Technology", "", "team@ampere.co.za", "contacted",
+     "Paarden Eiland, Cape Town, founded 2009 — event sets, staging structures, rigging and scenic "
+     "production; its own pages also give info@ampere.co.za and +27 21 300 0600. "
+     "ALREADY BRIEFED — recorded as contacted on instruction, 23 Sep. Do not mail"),
     ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "ready",
      "Beaconvale, Cape Town and Huguenot, Paarl — scaffolding, event scaffolds and seating stands, "
      "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za"),
@@ -193,4 +193,18 @@ OUT_OF_TOWN = {
     "EXSA": "Randburg — the industry association, not a supplier",
     "Connection House": "Kya Sands, Johannesburg — stage and truss hire; its own footer gives the JHB address",
     "MGG": "Johannesburg (011 dialling code) — structures, staging and fabrication, out of town",
+}
+
+# Contacted outside this repo. The no-double-contact check reads outreach/*.jsonl,
+# so an approach made elsewhere is invisible to it — and this project has form for
+# that: runway-suppliers.md records a VÚJ quotation request to Ultra Events on
+# 13 Sep that exists only in Brevo, not in any log here. Anything briefed away from
+# this repo is recorded here by hand, and the build fails if a company listed here
+# is also marked `ready`.
+CONTACTED_OUTSIDE = {
+    "Ampere Event Technology":
+        "briefed before this pack; recorded as contacted on instruction, 23 Sep — "
+        "not present in any sent-*.jsonl, which is why the automatic check cannot see it",
+    "Ultra Events":
+        "a VÚJ quotation request on 13 Sep, visible in Brevo only, not in any log here",
 }
