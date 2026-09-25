@@ -4,32 +4,26 @@ Screened by `screen-candidates.mjs`: each site fetched, the evidence read off th
 every address it publishes asked of Brevo — because a brief already sent is invisible to our
 logs if it went out in the 13 September campaign, which lives only in Brevo.
 
-**3 viable and never mailed · 4 already contacted · 34 rejected or unreadable**
+**0 viable and never mailed · 7 already contacted · 34 rejected or unreadable**
 
 ## Viable — Cape Town, staging evidence, and Brevo has never mailed them
 
 | Company | Site | Address | City | Verdict |
 |---|---|---|---|---|
-| Levo Staging &#8211; Welcome site | levostaging.co.za | `info@levostaging.co.za` | Cape Town |  |
-| EPH Group | ephevents.co.za | `cameron@ephevents.co.za` | Cape Town |  |
-| Events & Catering Cape Town &#8211; Even | alhambraevents.co.za | `info@alhambraevents.co.za` | Cape Town |  |
 
 ### Rows to paste into directory.py
 
 ```python
-    ("03", "Levo Staging &#8211; Welcome site", "", "info@levostaging.co.za", "unverified",
-     "found in the candidate list; Cape Town per its own site — confirm the address before `ready`"),
-    ("03", "EPH Group", "", "cameron@ephevents.co.za", "unverified",
-     "found in the candidate list; Cape Town per its own site — confirm the address before `ready`"),
-    ("03", "Events & Catering Cape Town &#8211; Even", "", "info@alhambraevents.co.za", "unverified",
-     "found in the candidate list; Cape Town per its own site — confirm the address before `ready`"),
 ```
 
 ## Already contacted — do not brief
 
 | Company | Site | Address | City | Verdict |
 |---|---|---|---|---|
+| Levo Staging &#8211; Welcome site | levostaging.co.za | `info@levostaging.co.za` | Cape Town | info@levostaging.co.za — 1 msg 2026-09-25 |
 | Technical Events Partner - Gearhouse Gro | gearhouse.co.za | `jhb@gearhouse.co.za` | Cape Town | ctn@gearhouse.co.za — 1 msg 2026-09-16 |
+| EPH Group | ephevents.co.za | `cameron@ephevents.co.za` | Cape Town | cameron@ephevents.co.za — 1 msg 2026-09-25 |
+| Events & Catering Cape Town &#8211; Even | alhambraevents.co.za | `info@alhambraevents.co.za` | Cape Town | info@alhambraevents.co.za — 1 msg 2026-09-25 |
 | Resonance Studios /Event Lighting & AV P | resonancestudios.co.za | `user@domain.com` | Cape Town | info@resonancestudios.co.za — 1 msg 2026-09-13 |
 | Concept Inc. / Event Production in Cape | conceptinc.co.za | `hello@conceptinc.co.za` | Cape Town | hello@conceptinc.co.za — 1 msg 2026-09-13 |
 | AV Company Cape Town /Audio visual equip | eventstaging.co.za | `info@eventstaging.co.za` | Cape Town | info@eventstaging.co.za — 1 msg 2026-09-13 |
