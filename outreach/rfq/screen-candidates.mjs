@@ -25,8 +25,6 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
-const LIST = join(HERE, "candidates.txt");
-const REPORT = join(HERE, "CANDIDATES-SCREEN.md");
 
 const BCC = "chestuurmanmoses@gmail.com";
 
@@ -41,6 +39,42 @@ const CAPE = /\b(Cape Town|Western Cape|Winelands|Paarl|Stellenbosch|Franschhoek
 /* what a runway build actually needs */
 const STAGING = /\b(stag(e|ing)|deck(ing|s)?|platform|riser|truss|scaffold|runway|catwalk|modular|structure|set build|set construction|rigging)\b/gi;
 const NOT_STAGING = /\b(wedding venue|guest house|photographer|dj hire|karaoke)\b/i;
+
+/* what the runway lighting actually needs — section 05. The fixtures and the
+   desk a lighting house advertises, not the word "light", which a chandelier
+   showroom also publishes. */
+const LIGHTING = /\b(lighting|lights?|moving heads?|intelligent|profile|fresnel|parcans?|par cans?|gobos?|dimmers?|dmx|lighting desks?|control desks?|fixtures?|uplighters?|up-?lights?|strobes?|stage wash|wash lights?|follow spots?|theatrical|rigging|effects)\b/gi;
+/* Decorative and architectural lighting is a shop, not a supplier: a brief for
+   a rig, a design and an operator is not something a lamp showroom can quote.
+   Kept narrow — an unambiguous retail signal, not the word "showroom", which
+   Event Staging and others use for the warehouse they rent from. */
+const NOT_LIGHTING = /\b(chandeliers?|pendant light|ceiling light|wall light|table lamps?|floor lamps?|architectural lighting|interior design|lampshades?)\b/i;
+
+/* One screener, two disciplines. The runway build is screened for staging
+   evidence, the runway lighting for lighting evidence; the city rules, the
+   Brevo history and the report are the same code, because a second copy of
+   this script would only be a second place for those rules to drift. */
+const MODES = {
+  staging: {
+    list: "candidates.txt", report: "CANDIDATES-SCREEN.md",
+    section: "03", subject: "the runway stage build",
+    evidence: STAGING, off: null, word: "staging",
+  },
+  lighting: {
+    list: "candidates-lighting.txt", report: "LIGHTING-SCREEN.md",
+    section: "05", subject: "the runway lighting",
+    evidence: LIGHTING, off: NOT_LIGHTING, word: "lighting",
+  },
+};
+const FOR = ((process.argv.slice(2).find((a) => a.startsWith("--for=")) || "--for=staging")
+  .split("=")[1] || "").toLowerCase();
+const MODE = MODES[FOR];
+if (!MODE) {
+  console.error("unknown --for=" + FOR + " — expected: " + Object.keys(MODES).join(", "));
+  process.exit(2);
+}
+const LIST = join(HERE, MODE.list);
+const REPORT = join(HERE, MODE.report);
 
 /* A page title that names the page rather than the company. Only the front
    page's title is trusted as a name; a fallback page titled "Contact us" is
@@ -129,7 +163,7 @@ console.log("screening " + domains.length + " domains…\n");
 
 const results = [];
 for (const domain of domains) {
-  const row = { domain, name: "", emails: [], cape: false, out: false, staging: 0, blocked: "", history: [], tels: new Set() };
+  const row = { domain, name: "", emails: [], cape: false, out: false, evidence: 0, off: false, blocked: "", history: [], tels: new Set() };
 
   /* The front page first. If it is readable but names no city — and the front
      page very often does not — the contact pages are read too, because that is
@@ -153,7 +187,8 @@ for (const domain of domains) {
       for (const n of t.match(DIAL) || []) row.tels.add(n.replace(/\D/g, ""));
       row.cape = row.cape || CAPE.test(t);
       row.out = row.out || OUT_TOWN.test(t);
-      row.staging += (t.match(STAGING) || []).length;
+      row.evidence += (t.match(MODE.evidence) || []).length;
+      if (MODE.off && MODE.off.test(t)) row.off = true;
       read = true;
       if (row.cape || row.out) break;   /* the city is settled — stop asking */
       continue;
@@ -187,24 +222,25 @@ for (const domain of domains) {
     : contacted.length ? "ALREADY CONTACTED"
     : row.out && !row.cape ? "OUT OF TOWN"
     : !row.cape ? "CITY UNCLEAR"
-    : row.staging < 4 ? "LITTLE STAGING EVIDENCE"
+    : row.off ? "NOT EVENT " + MODE.word.toUpperCase()
+    : row.evidence < 4 ? "LITTLE " + MODE.word.toUpperCase() + " EVIDENCE"
     : clean.length ? "VIABLE — never mailed" : "NO ADDRESS FOUND";
 
   row.flag = flag;
   results.push(row);
   const hit = row.history.find((h) => h.sends > 0);
   console.log("  " + domain.padEnd(32) + flag.padEnd(24) +
-    (row.emails[0] || "—").padEnd(34) + "staging words: " + String(row.staging).padEnd(4) +
+    (row.emails[0] || "—").padEnd(34) + MODE.word + " words: " + String(row.evidence).padEnd(4) +
     (hit ? "  hit: " + hit.email + " (" + hit.sends + ")" : ""));
 }
 
 /* ── the report ───────────────────────────────────────────────────────── */
 const viable = results.filter((r) => r.flag === "VIABLE — never mailed");
 const contactedRows = results.filter((r) => r.flag === "ALREADY CONTACTED");
-const rejected = results.filter((r) => ["OUT OF TOWN", "CITY UNCLEAR", "LITTLE STAGING EVIDENCE", "NO ADDRESS FOUND", "COULD NOT READ"].some((f) => r.flag.startsWith(f.split(" ")[0])));
+const rejected = results.filter((r) => !viable.includes(r) && !contactedRows.includes(r));
 
 const L = [];
-L.push("# Candidates for the runway stage build — screened " + new Date().toISOString().slice(0, 10), "");
+L.push("# Candidates for " + MODE.subject + " — screened " + new Date().toISOString().slice(0, 10), "");
 L.push("Screened by `screen-candidates.mjs`: each site fetched, the evidence read off the page, then");
 L.push("every address it publishes asked of Brevo — because a brief already sent is invisible to our");
 L.push("logs if it went out in the 13 September campaign, which lives only in Brevo.", "");
@@ -236,16 +272,16 @@ function table(rows) {
   return out.join("\n");
 }
 
-L.push("## Viable — Cape Town, staging evidence, and Brevo has never mailed them", "", table(viable), "");
+L.push("## Viable — Cape Town, " + MODE.word + " evidence, and Brevo has never mailed them", "", table(viable), "");
 L.push("### Rows to paste into directory.py", "", "```python");
 for (const r of viable) {
   const email = (r.history.find((h) => h.sends === 0) || {}).email || r.emails[0] || "";
-  L.push('    ("03", "' + (r.name || r.domain).replace(/["|].*$/, "").trim().slice(0, 40) + '", "", "' + email +
+  L.push('    ("' + MODE.section + '", "' + (r.name || r.domain).replace(/["|].*$/, "").trim().slice(0, 40) + '", "", "' + email +
     '", "unverified",\n     "found in the candidate list; Cape Town per its own site — confirm the address before `ready`"),');
 }
 L.push("```", "");
 L.push("## Already contacted — do not brief", "", table(contactedRows), "");
-L.push("## Rejected, unclear or unreadable", "", table(results.filter((r) => !viable.includes(r) && !contactedRows.includes(r))), "");
+L.push("## Rejected, unclear or unreadable", "", table(rejected), "");
 L.push("---", "");
 L.push("Nothing here is `ready`. A row becomes sendable only once the address is confirmed on the");
 L.push("company's own site **and** Brevo comes back clean for it.");

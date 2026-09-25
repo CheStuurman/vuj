@@ -86,6 +86,14 @@ RECIPIENTS = [
     ("05", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
     ("05", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "lighting"),
     ("05", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "ready", "lighting and grip"),
+    ("05", "Golden Circle", "", "info@goldencircle.co.za", "ready",
+     "Cape Town — Golden Circle Events, a technical music production company. Its own site lists "
+     "**Lighting Design** among its services, with AV and stage technicians on the crew, and stocks "
+     "intelligent moving head spots and washes, scanners, LED and lasers as well as generic fixtures — "
+     "LED par cans and profiles, smoke machines and hazers. 021 448 2848 (Cape Town dialling code). "
+     "Cited work includes a Rocking the Daisies main stage, a Design Indaba afterparty, fashion shows "
+     "and product launches. Screened 25 Sep through the lighting gate of screen-candidates.mjs: 21 "
+     "lighting words on its own pages, and Brevo has never mailed it — see LIGHTING-SCREEN.md"),
 
     # ── 06 Audio and DJ ───────────────────────────────────────────────────
     ("06", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
@@ -211,6 +219,7 @@ CITIES = {
     "EPH Group": "Cape Town",
     "Alhambra Events": "Cape Town",
     "Macstyle Hire": "Epping 1, Cape Town",
+    "Golden Circle": "Cape Town",
 }
 
 # Never add these: checked, real, and the wrong city. Kept so nobody re-searches
@@ -231,6 +240,29 @@ OUT_OF_TOWN = {
                                     "truss, modular decking and staging. The strongest staging evidence "
                                     "in the whole screen (24 staging words) and its front page names no "
                                     "city at all, so it read as CITY UNCLEAR until /contact was fetched",
+    "Socialight": "Johannesburg — lighting and sound hire, screened 25 Sep for the lighting brief and "
+                  "rejected on city: its own footer reads \"quality lighting and sound for hire in "
+                  "Gauteng and Durban from our office in Johannesburg\", the number is an 087, and its "
+                  "delivery table prices Gauteng suburbs. The screen read it as Cape Town because the "
+                  "words \"Wynberg\" and \"Blackheath\" appear in that courier price list — a Cape Town "
+                  "suburb name inside a Johannesburg delivery schedule, which is exactly why the city "
+                  "column is a clue and not a verdict",
+    "AVS Hire": "Nelspruit (013 752 7782) — the strongest lighting evidence in the whole section 05 "
+                "sweep: intelligent moving fixtures, LED PARs, stage wash, fresnels, profiles, spots "
+                "and strobes, plus its own AV, lighting, sound and rigging technicians to run them, "
+                "which is the rig, the design and the operator in one company. 013 is Nelspruit, so "
+                "out of town. Screened 25 Sep, and the one to come back to if the showcase ever "
+                "travels to Mpumalanga",
+    "Southern Lighting Solutions": "\"Illuminati\" — Johannesburg: its /contact page gives 41 5th "
+                                   "Street, Wynberg, Johannesburg, rentals 011 887 9351, plus a "
+                                   "Durban branch at Brairdene. Two reasons, not one: out of town, and "
+                                   "the wrong trade — it is a film lighting rental house (HMI, "
+                                   "tungsten, grips, DMX consoles, rigging) with over 55 years in "
+                                   "film, not a runway. Its front page names no city at all; /contact "
+                                   "is what settles it. Screened 25 Sep. Wynberg exists in Cape Town "
+                                   "as well, so that street made a Johannesburg company read as Cape "
+                                   "Town — the second time in one sweep, the first being Socialight "
+                                   "above",
 }
 
 # Contacted outside this repo. The no-double-contact check reads outreach/*.jsonl,
@@ -247,4 +279,14 @@ CONTACTED_OUTSIDE = {
         "briefed in the 13 Sep campaign — Brevo holds the message; it appears in no sent-*.jsonl here",
     "Ultra Events":
         "a VÚJ quotation request on 13 Sep, visible in Brevo only, not in any log here",
+    "AV Direct":
+        "briefed in the 13 Sep campaign — Brevo holds one message to sales@avdirect.co.za on "
+        "2026-09-13; it appears in no sent-*.jsonl here. Found 25 Sep by the lighting screen, which "
+        "asked Brevo about info@avdirect.co.za and was told the company's other address had already "
+        "been mailed",
+    "Animate-Co":
+        "briefed on 14 Sep, not 13 — Brevo holds two messages to info@animateco.co.za on 2026-09-14. "
+        "A second campaign that exists only in Brevo, like the 13 Sep one; found 25 Sep by the "
+        "lighting screen. Cape Town, and a stage build and LED house, so it would have been a "
+        "candidate for the runway lighting or the stage build",
 }

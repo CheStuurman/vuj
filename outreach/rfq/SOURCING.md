@@ -52,6 +52,13 @@ briefed in it: **Ampere Event Technology** and **Corporate Event Staging**. Ampe
 was caught first because you said so; Brevo then confirmed it and turned up the
 second.
 
+**There is a second such campaign, and the lighting sweep found it.** On 25 Sep the
+Brevo check turned up **Animate-Co** (`info@animateco.co.za` — *two* messages on
+**14 Sep**, a day after the campaign this project knew about, and a Cape Town
+stage-build and LED house that would otherwise have been a live candidate) and
+**AV Direct** (`sales@avdirect.co.za`, one message on 13 Sep, found by asking Brevo
+about a *different* address of theirs). Both are in `CONTACTED_OUTSIDE`.
+
 So a new lead is not sendable until this script comes back clean for it. The
 13-Sep recipient list cannot be enumerated from the API — it must be asked address
 by address, which is what the script does.
@@ -99,10 +106,12 @@ site, not from a directory.
 
 **The rule has a blind spot, and Ampere proved it.** The no-double-contact check
 reads `outreach/*.jsonl` and nothing else, so a brief sent from anywhere else is
-invisible to it. This project already had one such case — the 13 Sep quotation
-request to Ultra Events exists only in Brevo. Anything briefed away from this repo
-must be written into `CONTACTED_OUTSIDE` in `directory.py` by hand; the build then
-fails if such a company is also marked `ready`.
+invisible to it. Every case in this pack is known only because Brevo was asked
+directly — Ampere Event Technology, Corporate Event Staging and Ultra Events in the
+13 Sep campaign, plus **AV Direct** (13 Sep) and **Animate-Co** (14 Sep), which the
+lighting sweep found. Anything briefed away from this repo must be written into
+`CONTACTED_OUTSIDE` in `directory.py` by hand; the build then fails if such a
+company is also marked `ready`.
 
 ## Candidates without a confirmed address — real, Cape Town, but no address read
 on their own site, so `candidate` and never mailed: **Brand Exposed** (site will
@@ -116,6 +125,56 @@ fabrication, on an 011 Johannesburg number.
 **Not a new prospect:** **C&S Audio** at Ndabeni publishes `info@ccppgroup.com`,
 so it sits with CCPP — who already hold the whole scope. Mailing it would reach an
 already-contacted client.
+
+## Section 05 — lighting: the Cape Town sweep, 25 Sep 2026
+
+Section 05 had one sendable address and section 04 shared it — The Film Warehouse. A
+lighting brief that reaches one grip house, plus CCPP and Gearhouse who already hold
+it, is not a lighting search. The sweep ran through
+`screen-candidates.mjs --for=lighting`, which swaps the evidence words, the candidate
+list and the report and **nothing else**: the city rules, the dialling-code table,
+the Brevo check and the "already contacted" grouping are the same code as the staging
+screen, so the two cannot drift apart about a rule.
+
+Nineteen domains came out of Brave Search. Each site was fetched and the evidence
+read off the page before any verdict was given.
+
+**One survived, and it is now the pack's only lighting-only company:**
+
+| Company | Address | Why it fits | City |
+|---|---|---|---|
+| **Golden Circle** | `info@goldencircle.co.za` | Golden Circle Events, a technical music production company. Its own site lists *Lighting Design* among its services, with AV and stage technicians on the crew, and stocks intelligent moving head spots and washes, scanners, LEDs and lasers alongside generic fixtures — par cans, profiles, smoke machines and hazers. Cited work includes a Rocking the Daisies main stage, a Design Indaba afterparty, fashion shows and product launches | Cape Town, 021 448 2848 |
+
+Twenty-one lighting words on its own pages and Brevo has never mailed it, so it is
+`ready`. The screen's report keeps the raw rows; the rulings below are the hand-made
+ones.
+
+| Company | Address | Why not |
+|---|---|---|
+| AVS Hire | `info@avshire.co.za` | **the strongest lighting evidence of the whole sweep** — intelligent moving fixtures, LED PARs, stage wash, fresnels, profiles, spots and strobes, *and* its own lighting, sound and rigging technicians to operate them, which is the rig, the design and the operator in one company. Out of town: 013 752 7782 is Nelspruit |
+| Southern Lighting Solutions | `rentals@southernlighting.co.za` | out of town **and** the wrong trade. Its `/contact` page gives 41 5th Street, **Wynberg, Johannesburg**, rentals 011 887 9351, plus a Durban branch; and it is a *film* lighting rental house — HMI, tungsten, grips, DMX consoles — with over 55 years in film, not a runway |
+| Socialight | `info@socialight.co.za` | Johannesburg, and the screen read it as Cape Town: the words "Wynberg" and "Blackheath" appear in its delivery price list, which prices Gauteng suburbs |
+| Blackball Rentertainment | `rentals@blackball.co.za` | Cape Town, 5 Bark Street, Steenberg — but it rents pool tables, arcade machines, jumping castles, rodeo bulls and water slides, with sound and lighting as one subcategory of party hire |
+| WB Lighting | `info@wblighting.co.za` | architectural interior lighting, not a runway |
+| ELDC | — | European Light & Design Centre, designer lighting retail with a Cape Town showroom |
+| Sound FX · The DJ Company · Flash Photo · Soundworks · Sunshine Company | — | party hire, mobile discos and photographic hire — the territory the lighting mode's negative rule exists to refuse |
+| Lightex | `info@lightexhire.com` | event lighting in Stellenbosch, and it never cleared the evidence gate: too little lighting wording on its own pages to screen on |
+| jjsound | `pm@jjsound.co.za` | caught by the negative rule, for *architectural* lighting |
+| ppaudio · blondproductions | — | no address read on their own site, and for blondproductions the page could not be read at all — `candidate`, never mailed |
+
+**Two false Cape Towns in one sweep, both on the same suburb name.** "Wynberg"
+exists in Cape Town and in Johannesburg: it is in Socialight's courier price list
+and it is Southern Lighting's Johannesburg street address, and both times the city
+column said Cape Town. That is the screen behaving as documented rather than
+failing — a place name is positive evidence, so it can be right about the word and
+wrong about the company — and it is why every row is ruled on by hand and only a
+confirmed one reaches `directory.py`.
+
+**The sweep also turned up a second Brevo-only campaign** — see the note under rule
+3: **Animate-Co** (two messages, 14 Sep) and **AV Direct** (one, 13 Sep). Animate-Co
+is a Cape Town stage-build and LED house, so it would have been a live candidate for
+this brief, and it holds mail that no log here ever recorded. Both are in
+`CONTACTED_OUTSIDE`, and neither may be mailed.
 
 ## The import path, since the search cannot run here
 

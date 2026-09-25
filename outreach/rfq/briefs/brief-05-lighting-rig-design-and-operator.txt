@@ -25,7 +25,10 @@ WHAT WE NEED FROM YOU
 
 SCOPE
 
-1. A rig suitable for a runway: moving-head wash and profile fixtures, a control desk, DMX distribution and cabling, plus a **lighting design** for the runway and the room, and an operator for rehearsal and show day
+1. A rig suitable for a runway: moving-head wash and profile fixtures, a control desk, DMX distribution and cabling
+2. A lighting design for the runway and the room, and an operator for rehearsal and show day
+3. Stage lighting rigged from above onto the runway
+4. A floor-up wash — gradient lighting on the centre wing, as in the reference render, uplighters at its base, brightest at the bottom and falling off toward the top
 
 DELIVERABLES
 

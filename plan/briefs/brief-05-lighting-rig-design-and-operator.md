@@ -12,7 +12,7 @@
 4. the date the price **holds until**;
 5. delivery dates, turnaround and revisions, where relevant.
 
-**Scope.** A rig suitable for a runway: moving-head wash and profile fixtures, a control desk, DMX distribution and cabling, plus a **lighting design** for the runway and the room, and an operator for rehearsal and show day.
+**Scope.** A rig suitable for a runway: moving-head wash and profile fixtures, a control desk, DMX distribution and cabling; a **lighting design** for the runway and the room, and an operator for rehearsal and show day; stage lighting rigged from above onto the runway; a floor-up wash — gradient lighting on the centre wing, as in the reference render, uplighters at its base, brightest at the bottom and falling off toward the top.
 
 **Deliverables.** The rig installed, focused and operated, with the design supplied in writing before the build.
 

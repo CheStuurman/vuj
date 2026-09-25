@@ -120,6 +120,20 @@ def scope_rows(text):
     return [("%d." % i, part) for i, part in enumerate(out, 1)]
 
 
+def md_html(text):
+    """`**bold**` is written for the markdown reading copies in plan/briefs/ — an
+    email is not markdown. Three briefs carried the two asterisks into the HTML
+    literally (03, 05 and 11; 03 as sent on 25 Sep), so the emphasis is converted
+    for the mail here, at the renderer, rather than removed at the source, where
+    the reading copy needs it."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text, flags=re.S)
+
+
+def md_plain(text):
+    """The same pair of asterisks, removed for the plain-text alternative."""
+    return text.replace("**", "")
+
+
 def renders_block():
     inner = ""
     for cid, alt, cap in RENDERS:
@@ -142,18 +156,18 @@ def build_head(section, name):
 
 
 def build_mid(section, spec, deliverables, exclusions, name):
-    scope = SCOPE_OVERRIDE.get(section) or scope_rows(spec)
+    scope = [(i, md_html(t)) for i, t in (SCOPE_OVERRIDE.get(section) or scope_rows(spec))]
     mid = ("<h1>" + name + "</h1>"
            '<p class="p">{{GREETING}}</p>'
            '<p class="p">' + OPENING + "</p>"
            + table(FACTS)
            + "<h2>What we need from you</h2>" + table(FIVE, header=("Item", "Please state"))
            + "<h2>Scope</h2>" + table(scope, header=("Item", "Requirement"))
-           + "<h2>Deliverables</h2>" + '<p class="p2">' + deliverables + "</p>")
+           + "<h2>Deliverables</h2>" + '<p class="p2">' + md_html(deliverables) + "</p>")
     if section in RENDERS_FOR:
         mid += renders_block()
     mid += ("<h2>Quote separately, or declare as excluded</h2>"
-            '<p class="p2">' + exclusions + "</p>"
+            '<p class="p2">' + md_html(exclusions) + "</p>"
             "<h2>Please note</h2>"
             '<p class="p2">Estimates are welcome where a final figure depends on the venue, which is '
             "still to be confirmed. Prices should hold until the date you state in item 4 above.</p>"
@@ -163,17 +177,17 @@ def build_mid(section, spec, deliverables, exclusions, name):
 
 
 def build_txt(section, spec, deliverables, exclusions, name):
-    scope = SCOPE_OVERRIDE.get(section) or scope_rows(spec)
+    scope = [(i, md_plain(t)) for i, t in (SCOPE_OVERRIDE.get(section) or scope_rows(spec))]
     lines = [name.upper(), "", "{{GREETING}}", "", OPENING, ""]
     lines += ["%s: %s" % r for r in FACTS]
     lines += ["", "WHAT WE NEED FROM YOU", ""] + ["%s — %s" % r for r in FIVE]
     lines += ["", "SCOPE", ""] + ["%s %s" % r for r in scope]
-    lines += ["", "DELIVERABLES", "", deliverables]
+    lines += ["", "DELIVERABLES", "", md_plain(deliverables)]
     if section in RENDERS_FOR:
         lines += ["", "REFERENCE RENDERS", "",
                   "Two images are attached: the stage without seating, and the same stage with the "
                   "audience laid in — soft grey deck, matte finish, three-wing divider wall."]
-    lines += ["", "QUOTE SEPARATELY, OR DECLARE AS EXCLUDED", "", exclusions,
+    lines += ["", "QUOTE SEPARATELY, OR DECLARE AS EXCLUDED", "", md_plain(exclusions),
               "", "PLEASE NOTE", "",
               "Estimates are welcome where a final figure depends on the venue, which is still to be "
               "confirmed. Prices should hold until the date you state in item 4 above.",
@@ -220,6 +234,86 @@ def sent_addresses():
     return out
 
 
+# ── the lighting contact list ──────────────────────────────────────────────
+def md_cell(text):
+    """One markdown cell. A note can carry a pipe — \"Gearhouse | rigging\" — and an
+       unescaped pipe silently breaks the row into extra columns, so every cell is
+       flattened before it is written."""
+    return re.sub(r"\s+", " ", str(text)).replace("|", "/").strip()
+
+
+def lighting_contacts(path):
+    """The lighting-only contact list — every section 05 row in one place.
+
+    Generated from RECIPIENTS rather than written by hand, so the brief, the
+    directory and this list are one set of facts: a name added to the directory
+    cannot go missing from the list, and a status changed in the directory is
+    changed here too."""
+    rows = [r for r in RECIPIENTS if r[0] == "05"]
+    sendable = [r for r in rows if r[4] == "ready"]
+    held = [r for r in rows if r[4] == "contacted"]
+    # How thin the result was. The count is read from the file the screen swept
+    # rather than written in, so it cannot go stale when the list is extended.
+    swept_n = 0
+    try:
+        with open(os.path.join(HERE, "candidates-lighting.txt"), encoding="utf-8") as fh:
+            swept_n = len([ln for ln in fh.read().split("\n") if ln.strip()])
+    except OSError:
+        pass
+    swept = ("The cold search swept %d domains for this section and one company survived it."
+             % swept_n) if swept_n else "The cold search was run for this section."
+    L = [
+        "# The lighting contact list — section 05 only",
+        "",
+        "Every company this repo would write to about **lighting — rig, design and operator**, and no",
+        "other trade. The brief is `briefs/brief-05-lighting-rig-design-and-operator.html`: a rig of",
+        "moving-head wash and profile fixtures with a control desk and DMX distribution, a lighting",
+        "design for the runway and the room, an operator for rehearsal and show day, the runway lit from",
+        "above, and the floor-up wash on the centre wing — with the two reference renders.",
+        "",
+        "Section 03 states the same two lighting requirements inside the whole runway scope, because the",
+        "stage supplier builds what the lighting hangs on. This is the lighting-only cut of them, for the",
+        "companies that quote lighting and nothing else.",
+        "",
+        "Generated from `directory.py` by `build-briefs.py` — do not edit it here, edit the directory.",
+        "This is who to write to. Who was looked at and ruled out, and why, is under \"Section 05 —",
+        "lighting\" in `SOURCING.md`; the screen's raw rows are in `LIGHTING-SCREEN.md`.",
+        "",
+        swept,
+        "",
+        "**%d companies — %d sendable, %d already holding the scope.**" % (
+            len(rows), len(sendable), len(held)),
+        "",
+        "| Company | Contact | Email | Status | City | Note |",
+        "|---|---|---|---|---|---|",
+    ]
+    for _section, company, contact, email, status, note in rows:
+        L.append("| %s | %s | `%s` | %s | %s | %s |" % (
+            md_cell(company), md_cell(contact) or "—", md_cell(email) or "—", md_cell(status),
+            md_cell(CITIES.get(company, "")) or "unconfirmed", md_cell(note)))
+    L += [
+        "",
+        "Statuses are the directory's own: `ready` is sendable, `contacted` has already had a brief and",
+        "is skipped, and `candidate` is a real company with no quotable address yet, never mailed.",
+        "",
+        "## Sending it",
+        "",
+        "```",
+        "node outreach/rfq/reconcile-brevo.mjs --all     # must come back clean before any send",
+        "node outreach/rfq/send-rfq.mjs --section=05     # dry run: what would go, and to whom",
+        "node outreach/rfq/send-rfq.mjs --section=05 --send --confirm-send --confirm-supplier-send",
+        "```",
+        "",
+        "Only `ready` rows are mailed, and every address is checked against Brevo first, because a brief",
+        "sent from anywhere else is invisible to the send logs here. That check is what built this list,",
+        "and it is what caught two Cape Town companies already briefed in campaigns that exist only in",
+        "Brevo — both are recorded in `directory.py` under `CONTACTED_OUTSIDE`, and neither may be mailed.",
+        "",
+    ]
+    open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    return rows, sendable
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rows = sorted([b for b in _briefs.BRIEFS if b[0] not in SKIP],
@@ -257,6 +351,9 @@ def main():
         for bad in BANNED:
             if bad in html or bad in txt:
                 problems.append("%s: carries %r" % (number, bad))
+        if "**" in html or "**" in txt:
+            problems.append("%s: markdown made it into the email — an emphasis pair reached the "
+                            "HTML or the text, so convert it with md_html/md_plain" % number)
         if not html.startswith("<!DOCTYPE html>") or not html.rstrip().endswith("</html>"):
             problems.append("%s: shell not closed" % number)
         if ".wrap{max-width:620px" not in html:
@@ -274,6 +371,8 @@ def main():
             w.writerow([section, company, contact, email, status,
                         CITIES.get(company, ""), note])
 
+    lighting_rows, lighting_ready = lighting_contacts(os.path.join(HERE, "LIGHTING-CONTACTS.md"))
+
     by_status = {}
     for r in RECIPIENTS:
         by_status[r[4]] = by_status.get(r[4], 0) + 1
@@ -287,6 +386,9 @@ def main():
     for number, name, stem, h2, labels, imgs in built:
         print("%-5s %-42s %4d %5d %5d" % (number, name[:42], h2, labels, imgs))
     print("\ndirectory: outreach/rfq/suppliers.csv — %d rows" % len(RECIPIENTS))
+    print("lighting contact list: outreach/rfq/LIGHTING-CONTACTS.md — section 05, %d companies, "
+          "%d sendable (%s)" % (len(lighting_rows), len(lighting_ready),
+                                ", ".join(c for _s, c, _t, _e, _st, _n in lighting_ready)))
     for k in ("ready", "contacted", "unverified", "candidate", "no-address", "none"):
         if k in by_status:
             print("  %-11s %d" % (k, by_status[k]))
