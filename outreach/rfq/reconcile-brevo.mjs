@@ -157,14 +157,22 @@ for (const email of directoryEmails) {
 }
 if (!held) console.log("   none of the " + directoryEmails.length + " directory addresses has any Brevo history");
 
-console.log("\n=== addresses asked about that sit in no directory row ===");
+/* Asked about on top of the directory. team@ampere sits in no row at all, and info@ampere
+   was promoted into row 03 on 23 Sep and is still asked about here: the point of EXTRA is
+   that the 13 Sep campaign keeps surfacing, not that the row is written once and forgotten. */
+console.log("\n=== addresses watched on top of the directory ===");
 for (const email of EXTRA) {
   const h = history.get(email);
+  const inRow = rows.filter((r) => (r.email || "").toLowerCase() === email)
+    .map((r) => r.section + " " + r.company + " (" + r.status + ")");
   if (h && h.sends > 0) {
     console.log("   " + email.padEnd(38) + String(h.sends).padStart(3) + " msg  " + (h.last?.date || "").slice(0, 16) +
       "  " + (h.subjects[0] || "").slice(0, 48));
   } else {
     console.log("   " + email.padEnd(38) + "   no history in Brevo");
   }
+  console.log("   " + " ".repeat(38) + (inRow.length
+    ? "directory row: " + inRow.join(" / ")
+    : "no directory row — this address exists only in this history"));
 }
 console.log("\nRead-only: nothing was sent and nothing written.");
