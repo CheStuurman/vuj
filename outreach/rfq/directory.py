@@ -45,18 +45,22 @@ RECIPIENTS = [
      "production. ALREADY BRIEFED: Brevo holds one message on 13 Sep 2026 to info@ampere.co.za, "
      "the same runway and content quotation request. Its other address, team@ampere.co.za, has no "
      "history. Do not mail"),
-    ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "ready",
+    ("03", "Alpine Scaffolding", "", "info@alpinescaffolding.co.za", "contacted",
      "Beaconvale, Cape Town and Huguenot, Paarl — scaffolding, event scaffolds and seating stands, "
-     "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za"),
-    ("03", "Levo Staging", "", "info@levostaging.co.za", "ready",
-     "Cape Town — staging by name and by trade. Address read on its own site; Brevo holds "
-     "nothing for it, so this is genuine first contact"),
-    ("03", "EPH Group", "", "cameron@ephevents.co.za", "ready",
+     "Layher Allround, SANS 10085; Paarl line paarl@alpinescaffolding.co.za. BRIEFED 25 Sep 2026: "
+     "section 03 sent to info@alpinescaffolding.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("03", "Levo Staging", "", "info@levostaging.co.za", "contacted",
+     "Cape Town — staging by name and by trade. Address read on its own site; Brevo held nothing "
+     "for it, so it was genuine first contact. BRIEFED 25 Sep 2026: section 03 sent to "
+     "info@levostaging.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("03", "EPH Group", "", "cameron@ephevents.co.za", "contacted",
      "Cape Town — its own site carries a /stage-structures page. Address read on its own site, "
-     "Brevo clean"),
-    ("03", "Alhambra Events", "", "info@alhambraevents.co.za", "ready",
-     "Cape Town events and catering with a staging and décor line. Address read on its own site, "
-     "Brevo clean — staging is a service line rather than the core business, so read its quote closely"),
+     "Brevo clean. BRIEFED 25 Sep 2026: section 03 sent to cameron@ephevents.co.za, logged in "
+     "outreach/rfq/sent-rfq.jsonl"),
+    ("03", "Alhambra Events", "", "info@alhambraevents.co.za", "contacted",
+     "Cape Town events and catering with a staging and décor line — staging is a service line "
+     "rather than the core business, so read its quote closely. BRIEFED 25 Sep 2026: section 03 "
+     "sent to info@alhambraevents.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
     ("03", "Concept Inc", "", "hello@conceptinc.co.za", "contacted",
      "Cape Town event production — ALREADY BRIEFED in the 13 Sep campaign. Brevo holds the message; "
      "no log here does. Do not mail"),

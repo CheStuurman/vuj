@@ -7,13 +7,20 @@ Read this first. It says exactly what is built, what is not, and what is left.
 | File | What it is |
 |---|---|
 | `directory.py` | the supplier directory — one row per section per company. Source of `suppliers.csv` |
-| `suppliers.csv` | 59 rows: who gets which section, and why a row is skipped |
+| `suppliers.csv` | 73 rows: who gets which section, and why a row is skipped |
 | `build-briefs.py` | builds the briefs from `plan/_briefs.py` (the same content as `plan/briefs/*.md`) |
 | `briefs/` | **22 briefs**, each `.html` and `.txt`, on the master shell |
+| `reconcile-brevo.mjs` | reads Brevo's own send history — the only way to see mail that left no log here. Run with `--all` before any send |
+| `screen-candidates.mjs` | vets newly found domains for city, staging evidence and a mailable address; writes `CANDIDATES-SCREEN.md` |
+| `import-leads.py` | imports raw leads; rejects any that name a place outside Cape Town |
 | `send-rfq.mjs` | one sender for every section, with the same gates as every earlier wave |
 | `sent-rfq.jsonl` | the outbound log; written only when something is actually sent |
 
-**Nothing has been sent to a supplier.** One test copy went to `chestuurmanmoses@gmail.com` only.
+**One section has gone out.** Section 03 — stage, runway and sets — was mailed on 25 Sep 2026 to
+four Cape Town suppliers: Alpine Scaffolding, Levo Staging, EPH Group and Alhambra Events. Each was
+a genuine first contact (Brevo held nothing for any of them) and each is logged in `sent-rfq.jsonl`
+with Brevo's own message ID. The only earlier line in that log is the one test copy to
+`chestuurmanmoses@gmail.com`. **Ten addresses across seven sections are still unsent.**
 
 ## What changed in the briefs, and why
 
@@ -35,10 +42,12 @@ excluded, payment terms and cancellation, the date the price holds until, and tu
 
 ## Not sent to suppliers — deliberately
 
-1. **Twelve sections have no company at all**: 12 producer, 13 coordinator and dressers, 14
-   security, 15a invitations, 15b guest list, 15c front of house, 15d PR, 15e signage, 16 chairs,
-   17 catering, 18 cleaning, 19 insurance. Sending "everything" tonight would have meant inventing
-   company names and addresses, and mail to a guessed address is worse than no mail.
+1. **Fifteen sections have nobody left to write to**: ten name no company at all (12 producer,
+   13 coordinator and dressers, 15a invitations, 15b guest list, 15c front of house, 15d PR,
+   15e signage, 17 catering, 18 cleaning, 19 insurance) and five hold only already-contacted
+   companies (02 power, 03 stage, 07 hair and make-up, 08 models, 14 security). Sending
+   "everything" would have meant inventing company names and addresses, and mail to a guessed
+   address is worse than no mail.
 2. **Five addresses are named but unreadable**: The Circle, My Friend NED, BOSS and ICE (model
    agencies — their addresses are only inside annexures G1–G4) and Aidan (R126,000 verbal).
 3. CCPP is one amendment behind: it holds matte and CAM 3 but **not** the usage clause, and its copy
@@ -53,10 +62,11 @@ node outreach/rfq/send-rfq.mjs --test --confirm-send          # one copy to you 
 node outreach/rfq/send-rfq.mjs --send --confirm-send --confirm-supplier-send
 ```
 
-A bare `--send` is refused. Only rows whose status is `ready` are mailed — that is **five sections,
-eight addresses**: The Film Warehouse (04, 05), Howie's Transport, Airport Shuttle, Shuttle Cape
-Town, Cape Town Chauffeur (09), Hero Creative (10), AfterDark Post (11). Everything already
-contacted is skipped, from **every** log in `outreach/`, so no supplier can be mailed twice.
+A bare `--send` is refused. Only rows whose status is `ready` are mailed — that is **seven sections,
+ten addresses**: The Film Warehouse (04, 05), Audio Elite (06), Howie's Transport, Airport Shuttle
+(ASCT), Shuttle Cape Town and Cape Town Chauffeur (09), Hero Creative (10), AfterDark Post (11) and
+Macstyle Hire (16). Everything already contacted is skipped, from **every** log in `outreach/`, so no
+supplier can be mailed twice — and `reconcile-brevo.mjs --all` catches the mail that left no log here.
 
 Useful flags: `--section=09`, `--only=howie`, `--include-contacted=ccpp`, `--allow-unverified`.
 
@@ -81,5 +91,5 @@ reply address at all. DNS takes hours to propagate, so apply it first.
 
 ## The one thing to decide
 
-Thirteen sections have no company. Either name them, or tell me to cold-search and propose — the
-briefs are already written, so a named company is the only missing piece.
+Fifteen sections have nobody left to write to. Either name them, or tell me to cold-search and
+propose — the briefs are already written, so a named company is the only missing piece.
