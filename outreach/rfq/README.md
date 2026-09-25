@@ -51,7 +51,7 @@ lighting has two of them, not one, since Golden Circle was found and screened on
    reaching the HTML and the text literally in three briefs — 03, 05 and 11 — and section 03's mail
    of 25 Sep therefore went out with the asterisks visible around the backdrop clause.
    `build-briefs.py` now converts the emphasis for the HTML and strips it for the text, and the build
-   fails if a `**` pair ever reaches either again.
+   exits 1 — as `plan/_briefs.py` already did — if a `**` pair reaches either again.
 
 Every brief carries the same five asks: the price and whether it includes VAT, exactly what is
 excluded, payment terms and cancellation, the date the price holds until, and turnaround.

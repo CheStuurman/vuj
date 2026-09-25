@@ -417,10 +417,12 @@ def main():
         print("PROBLEMS:")
         for p in problems:
             print("  " + p)
-    else:
-        print("checks: shell closed, master CSS present, no banned string (De Arend, the old runway "
-              "dimensions, Atlantis), no unresolved placeholder")
+        return 1
+    print("checks: shell closed, master CSS present, no banned string (De Arend, the old runway "
+          "dimensions, Atlantis), no markdown emphasis left in the HTML or the text, no unresolved "
+          "placeholder")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
