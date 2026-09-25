@@ -37,11 +37,21 @@ SKIP_WORDS = ("privacy", "copyright", "cookie", "terms", "login", "signup", "new
 # Cape Town only, on instruction. A lead outside the Western Cape is rejected
 # rather than flagged, because a Johannesburg supplier cannot build a runway in
 # the Winelands without carrying the cost of coming down.
+#
+# This list is the same list as OUT_TOWN in screen-candidates.mjs, and the two are
+# kept in step by hand: the importer rejects a lead the screen has already called
+# out of town, so a name in one and not the other is a lead that gets through one
+# door and not the other. Suburbs count — Events For Africa writes "7 Civin Drive,
+# Senderwood, Bedfordview" and never says Johannesburg. Rosebank is absent on
+# purpose: there is a Rosebank in Cape Town as well as in Johannesburg.
 OUT_TOWN = re.compile(
     r"\b(Johannesburg|Sandton|Midrand|Randburg|Pretoria|Centurion|Kempton Park|Benoni|"
-    r"Boksburg|Germiston|Roodepoort|Soweto|Fourways|Bryanston|Rosebank|Durban|"
+    r"Boksburg|Germiston|Roodepoort|Soweto|Fourways|Bryanston|Kya Sands|Bedfordview|"
+    r"Senderwood|Edenvale|Isando|Jet Park|Woodmead|Sunninghill|Rivonia|Modderfontein|"
+    r"Linbro Park|Alberton|Krugersdorp|Vanderbijlpark|Springs|Brakpan|City Deep|Aeroton|"
+    r"Selby|Marlboro|Potchefstroom|Durban|"
     r"Bloemfontein|Gqeberha|Port Elizabeth|East London|Polokwane|Nelspruit|Mbombela|"
-    r"Kimberley|Pietermaritzburg|Vanderbijlpark|Potchefstroom)\b", re.I)
+    r"Kimberley|Pietermaritzburg)\b", re.I)
 CAPE_TOWN = re.compile(
     r"\b(Cape Town|Western Cape|Winelands|Paarl|Stellenbosch|Franschhoek|Somerset West|"
     r"Woodstock|Maitland|Bellville|Milnerton|Ndabeni|Salt River|Observatory|Atlantis|"

@@ -31,7 +31,12 @@ const REPORT = join(HERE, "CANDIDATES-SCREEN.md");
 const BCC = "chestuurmanmoses@gmail.com";
 
 /* Cape Town only, and out of town — the same rule the rest of the pack uses. */
-const OUT_TOWN = /\b(Johannesburg|Sandton|Midrand|Randburg|Pretoria|Centurion|Kempton Park|Benoni|Boksburg|Germiston|Roodepoort|Soweto|Fourways|Bryanston|Rosebank|Kya Sands|Durban|Bloemfontein|Gqeberha|Port Elizabeth|East London|Polokwane|Nelspruit|Mbombela|Kimberley|Pietermaritzburg)\b/i;
+/* Cape Town only, and out of town — the same rule the rest of the pack uses.
+   Suburbs count: Events For Africa gives "7 Civin Drive, Senderwood, Bedfordview"
+   and never says Johannesburg, which read as CITY UNCLEAR until Bedfordview was
+   listed here. Rosebank is deliberately absent — there is a Rosebank in Cape Town
+   as well as in Johannesburg, so it settles nothing on its own. */
+const OUT_TOWN = /\b(Johannesburg|Sandton|Midrand|Randburg|Pretoria|Centurion|Kempton Park|Benoni|Boksburg|Germiston|Roodepoort|Soweto|Fourways|Bryanston|Kya Sands|Bedfordview|Senderwood|Edenvale|Isando|Jet Park|Woodmead|Sunninghill|Rivonia|Modderfontein|Linbro Park|Alberton|Krugersdorp|Vanderbijlpark|Springs|Brakpan|City Deep|Aeroton|Selby|Marlboro|Potchefstroom|Durban|Bloemfontein|Gqeberha|Port Elizabeth|East London|Polokwane|Nelspruit|Mbombela|Kimberley|Pietermaritzburg)\b/i;
 const CAPE = /\b(Cape Town|Western Cape|Winelands|Paarl|Stellenbosch|Franschhoek|Somerset West|Woodstock|Maitland|Bellville|Milnerton|Ndabeni|Salt River|Observatory|Atlantis|Paarden Eiland|Epping|Table View|Muizenberg|Hout Bay|Constantia|Claremont|Sea Point|Durbanville|Kuils River|Pinelands|Rondebosch|Newlands|Wynberg|Strand|Somerset West|Montague Gardens|Blackheath|Kraaifontein|Brackenfell|Goodwood|Parow|Ottery|Lansdowne|Retreat|Grassy Park)\b/i;
 /* what a runway build actually needs */
 const STAGING = /\b(stag(e|ing)|deck(ing|s)?|platform|riser|truss|scaffold|runway|catwalk|modular|structure|set build|set construction|rigging)\b/gi;

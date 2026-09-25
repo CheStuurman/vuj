@@ -66,7 +66,7 @@ logs if it went out in the 13 September campaign, which lives only in Brevo.
 | XL Events / Event Planning Company / Cap | xlevents.co.za | `info@xlevents.co.za` | Cape Town — dialling code 021, 010 (Cape Town, Johannesburg) |  |
 | Bayside Events, Full-Service Event Manag | baysideevents.co.za | `pgertse63@gmail.com` | Cape Town |  |
 | eventhirenetwork.co.za | eventhirenetwork.co.za | `info@eventhirenetwork.co.za` | **not Cape Town** |  |
-| Events For Africa / Audio Visual Solutio | eventsforafrica.com | `events4africapty@gmail.com` | unclear |  |
+| Events For Africa / Audio Visual Solutio | eventsforafrica.com | `events4africapty@gmail.com` | **not Cape Town** |  |
 | MMP Entertainment & Projects | mmpentertainmentandprojects.co.za | `—` | **not Cape Town** |  |
 | Synergy Production House &#8211; Synergy | synergysound.co.za | `info@synergysound.co.za` | Cape Town |  |
 | Home | stageelements.co.za | `—` | unclear |  |
