@@ -57,9 +57,6 @@ RECIPIENTS = [
     ("03", "Alhambra Events", "", "info@alhambraevents.co.za", "ready",
      "Cape Town events and catering with a staging and décor line. Address read on its own site, "
      "Brevo clean — staging is a service line rather than the core business, so read its quote closely"),
-    ("03", "Stage and Truss South Africa", "", "info@stageandtruss.co.za", "candidate",
-     "The strongest staging evidence in the whole screen — 24 staging words on its own site — but "
-     "it states no city. Brevo is clean. Confirm it is Cape Town before this becomes `ready`"),
     ("03", "Concept Inc", "", "hello@conceptinc.co.za", "contacted",
      "Cape Town event production — ALREADY BRIEFED in the 13 Sep campaign. Brevo holds the message; "
      "no log here does. Do not mail"),
@@ -209,7 +206,6 @@ CITIES = {
     "Levo Staging": "Cape Town",
     "EPH Group": "Cape Town",
     "Alhambra Events": "Cape Town",
-    "Stage and Truss South Africa": "city not stated on its own site — unconfirmed",
     "Macstyle Hire": "Epping 1, Cape Town",
 }
 
@@ -226,6 +222,11 @@ OUT_OF_TOWN = {
     "Show Equip": "Johannesburg (011 dialling code) — hires a fashion show stage and set at R15,500 excl VAT, but out of town",
     "Event Hire Network": "Gqeberha (041 dialling code) — builds fashion-show catwalks and stages, but out of town",
     "Events For Africa": "Senderwood, Bedfordview, Johannesburg — stages, decking and trusses, out of town",
+    "Stage and Truss South Africa": "230 Fox Street, Jewel City, Johannesburg, 2094 — read on its own "
+                                    "/contact page; Terra Nations Manufacturing, making and supplying "
+                                    "truss, modular decking and staging. The strongest staging evidence "
+                                    "in the whole screen (24 staging words) and its front page names no "
+                                    "city at all, so it read as CITY UNCLEAR until /contact was fetched",
 }
 
 # Contacted outside this repo. The no-double-contact check reads outreach/*.jsonl,

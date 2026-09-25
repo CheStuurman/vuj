@@ -37,6 +37,25 @@ const CAPE = /\b(Cape Town|Western Cape|Winelands|Paarl|Stellenbosch|Franschhoek
 const STAGING = /\b(stag(e|ing)|deck(ing|s)?|platform|riser|truss|scaffold|runway|catwalk|modular|structure|set build|set construction|rigging)\b/gi;
 const NOT_STAGING = /\b(wedding venue|guest house|photographer|dj hire|karaoke)\b/i;
 
+/* A page title that names the page rather than the company. Only the front
+   page's title is trusted as a name; a fallback page titled "Contact us" is
+   worse than the domain it would replace. */
+const GENERIC = /^(contact( us| page)?|about( us)?|get in touch|enquir(y|ies)|home|services?)\b[\s\-–—:|]*/i;
+
+/* A landline dialling code is how this repo already rules on city — Show Equip
+   and MGG are both recorded as Johannesburg "(011 dialling code)". Mobiles (08x)
+   say nothing, so only landlines are read. */
+const DIAL = /\b(0(?:1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]))[\s\-]?\d{3}[\s\-]?\d{4}\b/g;
+const CODE_CITY = {
+  "010": "Johannesburg", "011": "Johannesburg", "012": "Pretoria", "013": "Nelspruit",
+  "014": "Rustenburg", "015": "Polokwane", "016": "Vereeniging", "018": "Potchefstroom",
+  "021": "Cape Town", "022": "Malmesbury", "023": "Worcester", "028": "Hermanus",
+  "031": "Durban", "033": "Pietermaritzburg", "034": "Newcastle", "035": "Richards Bay",
+  "041": "Gqeberha", "042": "Humansdorp", "043": "East London", "044": "George",
+  "045": "Queenstown", "046": "Makhanda", "047": "Mthatha", "049": "Graaff-Reinet",
+  "051": "Bloemfontein", "053": "Kimberley", "054": "Upington", "057": "Welkom",
+};
+
 function brevoKey() {
   const env = readFileSync(join(REPO, ".env.local"), "utf8");
   const key = ((env.match(/^BREVO_API_KEY=(.*)$/m) || [])[1] || "").trim();
@@ -105,23 +124,47 @@ console.log("screening " + domains.length + " domains…\n");
 
 const results = [];
 for (const domain of domains) {
-  const row = { domain, name: "", emails: [], cape: false, out: false, staging: 0, blocked: "", history: [] };
+  const row = { domain, name: "", emails: [], cape: false, out: false, staging: 0, blocked: "", history: [], tels: new Set() };
 
-  for (const url of ["https://" + domain + "/", "https://" + domain + "/contact"]) {
-    const r = await get(url);
+  /* The front page first. If it is readable but names no city — and the front
+     page very often does not — the contact pages are read too, because that is
+     where a company states where it actually is. Stage and Truss South Africa
+     read as CITY UNCLEAR on its front page alone: "South African–based
+     manufacturer", no city named. Its /contact page gives 230 Fox Street, Jewel
+     City, Johannesburg — an out-of-town rejection that was invisible while only
+     the first readable page was read. */
+  let read = false;
+  for (const path of ["/", "/contact", "/contact-us", "/contact-us/", "/get-in-touch", "/about"]) {
+    const r = await get("https://" + domain + path);
     if (r.status === 200 && r.html && r.html.length > 800) {
       const t = strip(r.html);
       const title = (r.html.match(/<title[^>]*>([\s\S]{0,120}?)<\/title>/i) || [])[1] || "";
-      row.name = strip(title).trim().slice(0, 70);
-      row.emails = findEmails(r.html).slice(0, 6);
-      row.cape = CAPE.test(t);
-      row.out = OUT_TOWN.test(t);
-      row.staging = (t.match(STAGING) || []).length;
-      row.blocked = "";
-      break;
+      const cleanTitle = strip(title).trim();
+      if (!row.name && cleanTitle && (path === "/" || !GENERIC.test(cleanTitle))) {
+        row.name = cleanTitle.slice(0, 70);
+      }
+      for (const e of findEmails(r.html)) if (!row.emails.includes(e)) row.emails.push(e);
+      row.emails = row.emails.slice(0, 6);
+      for (const n of t.match(DIAL) || []) row.tels.add(n.replace(/\D/g, ""));
+      row.cape = row.cape || CAPE.test(t);
+      row.out = row.out || OUT_TOWN.test(t);
+      row.staging += (t.match(STAGING) || []).length;
+      read = true;
+      if (row.cape || row.out) break;   /* the city is settled — stop asking */
+      continue;
     }
-    row.blocked = r.status ? "HTTP " + r.status : (r.error || "unreachable");
+    if (!read) row.blocked = r.status ? "HTTP " + r.status : (r.error || "unreachable");
   }
+  if (read) row.blocked = "";
+
+  /* A dialling code rules a row out only when the site names no Cape Town or
+     Western Cape place: a Cape Town company can publish a Johannesburg branch
+     number, and Airport Shuttle (ASCT) does exactly that. The code is reported
+     as evidence either way, never as the whole verdict. */
+  row.codes = [...new Set([...row.tels].map((n) => n.slice(0, 3)))];
+  row.codeCity = [...new Set(row.codes.map((c) => CODE_CITY[c]).filter(Boolean))];
+  const away = row.codeCity.filter((c) => !/Cape Town|Western Cape/.test(c));
+  if (!row.cape && away.length) row.out = true;
 
   /* ask Brevo about the most likely addresses on that page */
   const preferred = row.emails.filter((e) => NICE.some((p) => e.startsWith(p)));
@@ -144,8 +187,10 @@ for (const domain of domains) {
 
   row.flag = flag;
   results.push(row);
+  const hit = row.history.find((h) => h.sends > 0);
   console.log("  " + domain.padEnd(32) + flag.padEnd(24) +
-    (row.emails[0] || "—").padEnd(34) + "staging words: " + row.staging);
+    (row.emails[0] || "—").padEnd(34) + "staging words: " + String(row.staging).padEnd(4) +
+    (hit ? "  hit: " + hit.email + " (" + hit.sends + ")" : ""));
 }
 
 /* ── the report ───────────────────────────────────────────────────────── */
@@ -164,11 +209,24 @@ L.push("**" + viable.length + " viable and never mailed · " + contactedRows.len
 function table(rows) {
   const out = ["| Company | Site | Address | City | Verdict |", "|---|---|---|---|---|"];
   for (const r of rows) {
-    const email = r.emails[0] || "—";
-    out.push("| " + (r.name || r.domain).slice(0, 40) + " | " + r.domain + " | `" + email + "` | " +
-      (r.out && !r.cape ? "**not Cape Town**" : r.cape ? "Cape Town" : "unclear") + " | " +
-      r.history.filter((h) => h.sends > 0).map((h) => h.sends + " msg " + (h.last?.date || "").slice(0, 10)).join("; ") +
-      (r.blocked ? " | could not read: " + r.blocked : "") + " |");
+    /* A page title routinely carries a pipe — "Resonance Studios |Event Lighting
+       & AV Portfolio" — and an unescaped pipe silently breaks the row into extra
+       columns, so every cell is cleaned before it is written. */
+    const cell = (s) => String(s).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
+    const email = cell(r.emails[0] || "—");
+    const city = r.out && !r.cape ? "**not Cape Town**" : r.cape ? "Cape Town" : "unclear";
+    const via = r.codes && r.codes.length
+      ? " — dialling code " + r.codes.join(", ") + (r.codeCity.length ? " (" + r.codeCity.join(", ") + ")" : "")
+      : "";
+    /* The address the hit belongs to is named. A count beside the first address
+       on the page reads as if that address was mailed: for Resonance Studios the
+       first address is the template's own `user@domain.com`. */
+    const hits = r.history.filter((h) => h.sends > 0)
+      .map((h) => cell(h.email) + " — " + h.sends + " msg " + (h.last?.date || "").slice(0, 10))
+      .join("; ");
+    out.push("| " + cell((r.name || r.domain).slice(0, 40)) + " | " + cell(r.domain) + " | `" + email + "` | " +
+      city + via + " | " + hits +
+      (r.blocked ? " | could not read: " + cell(r.blocked) : "") + " |");
   }
   return out.join("\n");
 }
@@ -186,6 +244,11 @@ L.push("## Rejected, unclear or unreadable", "", table(results.filter((r) => !vi
 L.push("---", "");
 L.push("Nothing here is `ready`. A row becomes sendable only once the address is confirmed on the");
 L.push("company's own site **and** Brevo comes back clean for it.");
+L.push("");
+L.push("City is read from the front page and, where that names no place, from the contact, about and");
+L.push("get-in-touch pages — a company's own city is usually on its contact page and nowhere else.");
+L.push("A landline dialling code is given as evidence beside `unclear` rows: it is a clue a human rules");
+L.push("on, not a verdict, because a Cape Town company can publish a branch number elsewhere.");
 
 writeFileSync(REPORT, L.join("\n") + "\n");
 
