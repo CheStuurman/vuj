@@ -8,6 +8,7 @@ first comparison between suppliers go wrong.
 """
 import pathlib
 import re
+import sys
 
 PLAN = pathlib.Path(__file__).resolve().parent
 OUT = PLAN / "briefs"
@@ -209,19 +210,41 @@ BRIEFS = [
 ]
 
 
+# The reading copies carry the same prohibition as the sending copies that
+# outreach/rfq/build-briefs.py builds from this file, and for the same reasons:
+# a venue named in a brief is a venue leaked to every supplier who reads it —
+# the venue is not fixed and De Arend may not be used — and the superseded
+# runway spec (12 m × 3 m at 0.5 m, four stair sets) has already been quoted
+# against once, by CCPP. It must not come back in through an edit here.
+BANNED = ["De Arend", "dearend", "12 m × 3m", "12m × 3m", "12 m × 3 m", "12m × 3 m",
+          "0.5 m height", "0.5m height", "stair sets", "four stair",
+          "Klein Zouterivier", "Atlantis", "{{", "%s", "%d"]
+
+# The one spec that has actually been sent and quoted against: 17 September.
+CANONICAL_RUNWAY = "12 m long × 2.5 m wide × 0.4 m high"
+
+
 def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40]
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    rows = []
+    rows, problems = [], []
     for number, title, targets, spec, deliverables, exclusions in BRIEFS:
         name = "brief-%s-%s.md" % (number, slug(title))
-        (OUT / name).write_text(
-            PREAMBLE.format(number=number, title=title, targets=targets, spec=spec,
-                            deliverables=deliverables, exclusions=exclusions),
-            encoding="utf-8")
+        body = PREAMBLE.format(number=number, title=title, targets=targets, spec=spec,
+                               deliverables=deliverables, exclusions=exclusions)
+        (OUT / name).write_text(body, encoding="utf-8")
+        for bad in BANNED:
+            if bad in body:
+                problems.append("%s: carries %r" % (number, bad))
+        left = sorted(set(re.findall(r"\{[a-z_]+\}", body)))
+        if left:
+            problems.append("%s: unresolved placeholder(s) %s" % (number, ", ".join(left)))
+        if number == "03" and CANONICAL_RUNWAY not in spec:
+            problems.append("03: the runway is not the spec sent and quoted against on 17 Sep — "
+                            "expected %r" % CANONICAL_RUNWAY)
         rows.append((number, title, targets, name))
     rows.sort(key=lambda row: (int(row[0][:2]), row[0]))
 
@@ -236,9 +259,20 @@ def main():
     for number, title, targets, name in rows:
         lines.append("| %s | [%s](%s) | %s | | | | | not sent |" % (number, title, name, targets))
     (OUT / "TRACKER.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     print("wrote %d briefs and TRACKER.md into %s" % (len(rows), OUT))
+    numbered = [r[0] for r in rows]
+    print("sections: %s" % ", ".join(numbered))
+    if problems:
+        print("\nPROBLEMS:")
+        for p in problems:
+            print("  " + p)
+        return 1
+    print("checks: no venue named, the runway is the spec sent and quoted against on 17 Sep, "
+          "no superseded dimension, no unresolved placeholder")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
 
