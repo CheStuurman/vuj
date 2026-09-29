@@ -50,10 +50,25 @@ const LIGHTING = /\b(lighting|lights?|moving heads?|intelligent|profile|fresnel|
    Event Staging and others use for the warehouse they rent from. */
 const NOT_LIGHTING = /\b(chandeliers?|pendant light|ceiling light|wall light|table lamps?|floor lamps?|architectural lighting|interior design|lampshades?)\b/i;
 
-/* One screener, two disciplines. The runway build is screened for staging
-   evidence, the runway lighting for lighting evidence; the city rules, the
-   Brevo history and the report are the same code, because a second copy of
-   this script would only be a second place for those rules to drift. */
+/* what the model transport job actually needs — section 09. This is a fleet job:
+   seventeen models collected from their own homes and returned home, on two days,
+   with one coordinator holding the schedule. So the evidence counted is capacity
+   and schedule — coaches, minibuses, seat counts, a fleet, staff or corporate
+   transport, event and conference shuttles, charter, hourly hire, route planning.
+   The words "shuttle", "transfer" and "chauffeur" are deliberately NOT counted:
+   a two-van airport desk publishes all three, and counting them would report a
+   transfer desk as fleet evidence. */
+const TRANSPORT = /\b(coaches?|minibuses?|micro[- ]?buses?|buses?|people[- ]carrier|\d{1,2}[- ]?seaters?|fleet|staff transport|corporate (transport|shuttle)|(event|conference|wedding|group) (shuttle|transport|travel)|charter|point[- ]to[- ]point|hourly hire|route plan(ning)?)\b/gi;
+/* Renting a vehicle is not quoting a driver — the same class of rejection as the
+   lamp showroom in the lighting screen. Kept narrow, and "tour" is left out of it
+   because every charter site on this list sells tours as well. */
+const NOT_TRANSPORT = /\b(self[- ]drive|car (hire|rental)|rent a car|vehicle (hire|rental)|motorhome|campervan|camper hire)\b/i;
+
+/* One screener, three disciplines. The runway build is screened for staging
+   evidence, the runway lighting for lighting evidence and the model transport job
+   for fleet evidence; the city rules, the Brevo history and the report are the
+   same code, because a second copy of this script would only be a second place
+   for those rules to drift. */
 const MODES = {
   staging: {
     list: "candidates.txt", report: "CANDIDATES-SCREEN.md",
@@ -64,6 +79,11 @@ const MODES = {
     list: "candidates-lighting.txt", report: "LIGHTING-SCREEN.md",
     section: "05", subject: "the runway lighting",
     evidence: LIGHTING, off: NOT_LIGHTING, word: "lighting",
+  },
+  transport: {
+    list: "candidates-transport.txt", report: "TRANSPORT-SCREEN.md",
+    section: "09", subject: "the model transport job",
+    evidence: TRANSPORT, off: NOT_TRANSPORT, word: "transport",
   },
 };
 const FOR = ((process.argv.slice(2).find((a) => a.startsWith("--for=")) || "--for=staging")

@@ -176,6 +176,117 @@ is a Cape Town stage-build and LED house, so it would have been a live candidate
 this brief, and it holds mail that no log here ever recorded. Both are in
 `CONTACTED_OUTSIDE`, and neither may be mailed.
 
+### The second, wider sweep, 25 Sep 2026
+
+A second pass through Brave Search widened the lighting list from 19 domains to 26,
+and every domain — old and new — was re-screened in one run, so a single report
+holds the whole sweep. Three of the seven new domains died on the city or the
+trade, one could not be read, and two were companies this repo already has form
+with:
+
+| New domain | What the screen and the page said |
+|---|---|
+| `eventstaging.co.za` | **Corporate Event Staging** — one message in Brevo, 13 Sep, to `info@eventstaging.co.za`. Already in `CONTACTED_OUTSIDE`, and the screen grouped the same address under *already contacted* |
+| `trilogyaudio.co.za` | Trilogy Audio, already a section 06 row, mailed 17 Sep. Its lighting pages advertise intelligent moving heads, parcans, follow spots and haze, controlled over DMX by its own technicians — the rig and the operator in one company, already holding a brief |
+| `splitbeam.co.za` | **Cape Town theatre equipment and lighting rental — the one new find.** 17 lighting words on its own pages, `info@splitbeam.co.za` published there, Brevo clean. Held at `unverified` rather than `ready`: the trade is long-term theatre rental, not a one-night runway |
+| `bmentertainment.co.za` | Bright Midnight Entertainment — party lighting for hire, and it sells itself as a Cape Town karaoke supplier. Party hire, the territory the negative rule exists to refuse, alongside Sound FX and The DJ Company |
+| `finduson.wixsite.com/discotech` | DiscoTech light rental — Cape Town, 49 lighting words, a party-equipment hire that grew out of house parties. Same rejection as Bright Midnight, and it publishes no company domain at all, only a Wix subdomain and an outlook.com address |
+| `partybros.co.za` | **not Cape Town** — Pretoria, caught by the city rule |
+| `indaskys.co.za` | unreadable: HTTP 403 |
+
+**The four you asked to keep** are now recorded rather than dropped, three of them
+as rows:
+
+- **Audio Elite** — `ready` in section 05 as well as section 06. Strand, Helderberg:
+  sound, lighting and AV hire with trussing, never mailed anywhere. It therefore
+  takes both briefs, which is the shape The Film Warehouse already has in 04 and 05.
+- **WB Lighting** — `unverified`. Cape Town, address on its own site, Brevo clean,
+  but the trade is architectural interior lighting rather than a rig.
+- **Lightex** — `unverified`. Stellenbosch is inside the region the brief names, but
+  3 lighting words on its own pages against 17–56 for the companies that cleared the
+  gate.
+- **Southern Lighting Solutions** — kept in `OUT_OF_TOWN`, where it already was, and
+  deliberately still not a row: `build-briefs.py` fails on **any** row whose company
+  is in `OUT_OF_TOWN`, so a row here would either break the build or delete the
+  ruling that puts 41 5th Street in Wynberg, Johannesburg on an 011 number. It is one
+  instruction away from being briefed anyway, and that instruction is yours to give.
+
+## Section 09 — transport: the Cape Town fleet sweep, 28 Sep 2026
+
+Section 09 is a **fleet job** — seventeen passengers collected from their own homes and returned home,
+on the rehearsal day and the show day, with one coordinator holding the schedule — so the sweep
+could not ask for airport transfers alone. It ran through `screen-candidates.mjs --for=transport`,
+the third mode on the same code: the city rules, the dialling-code table, the Brevo check and the
+"already contacted" grouping are shared with the staging and lighting screens, and only the
+evidence words, the candidate list and the report differ.
+
+Twenty-two domains came out of Brave Search (DuckDuckGo and Bing are captcha-walled from this
+network, Mojeek wants JavaScript and searx.be challenges the request). One pass over all
+twenty-two ran past the command window and was killed before it wrote its report, so the sweep
+went through in **three passes — 8, 7 and 7** — and the three reports are concatenated in
+`TRANSPORT-SCREEN.md`. Every site was fetched and each address asked of Brevo; **no sweep row was
+already contacted**.
+
+**Eight survived** — Cape Town, capacity evidence, an address published on the company's own
+site, an MX record on the mail domain, and Brevo clean. All eight were promoted to `ready` in
+`directory.py` on your instruction of 28 Sep, which is what makes them sendable: the screen itself
+never marks a row ready, because it reads an address off a page and a page is not a confirmation that
+anyone is reading that mailbox. **The brief went out to all ten transport companies on 28 Sep 2026** — the
+eight below plus ASCT and Shuttle Cape Town — and all ten are `contacted` in `directory.py`.
+
+| Company | Address | Fleet as its own site states it | City |
+|---|---|---|---|
+| **Shuttle Services Cape Town** | `shuttleservicesct@gmail.com` | "maintain a fleet of vehicles", private non-shared; corporate transfers, **business event shuttles**, group shuttles and **office-to-office** transport; WhatsApp +27 76 867 2653 | Kenilworth, Cape Town |
+| **Wolf Shuttles** | `bookings@wolfshuttles.co.za` | **1–21 passengers per vehicle**, sedans to minibuses; point-to-point and **point-to-multipoint** transfers, corporate events, conference and business travel, "transport management"; 082 436 5652 | Cape Town, dispatches from the airport |
+| **Iconic Shuttles & Tours** | `bookings@iconicshuttlescapetown.co.za` | Starias (7), Quantums (13), Sprinter (20) and **coaches 30–60**; "Conference & Special Events Transportation" with flexible day hire; +27 76 3844 677 | Cape Town |
+| **Chauffeur Services Cape Town** | `chauffeurservicecapetown@gmail.com` | Sprinter 22, Quantum 13 and 10, Staria 8, V-Class 6; services include **Corporate Transfers**, Group Transfers, Full Day Private Driver Hire; +27 67 889 4449 | Cape Town |
+| **Citi Hopper** | `bookings@citihopper.co.za` | "Charter — rent our standard, luxury and **coach** vehicles"; point-to-point, chauffeur hire, a Woolworths Financial Services testimonial; 021 936 3460 | Office at Cape Town International arrivals |
+| **Cape Town Bus Hire** | `info@capetown-bushire.co.za` | "luxury fleet from **2 to 60 seater**", listed at 3, 7, 13, 21 and 40; corporate and school events, "24/7 Pickup & Return"; 082 922 3322 | 3 Newport Street, Gardens |
+| **Hylton Ross Exclusive Touring** | `info@hyltonross.co.za` | **~170 vehicles** and a "Vehicle & Coach Charters" division; 42 years, 021 506 2575 | Head office 94 Voortrekker Road, Salt River — branches in Johannesburg, Durban |
+| **Tourliner** | `bookings@tourliner.co.za` | 36–60 seater coaches, own workshops, 24-hour operations centre; 021 380 4477 | Cape Town (also Durban and Namibia) |
+
+*Cape Town Bus Hire keeps the word "Hire" in its name but quotes with a driver — it is a charter
+operator, not a self-drive desk.*
+
+**The screen's verdict is not the ruling, and two rows prove it.** Both were reported `VIABLE —
+never mailed` because an address was found on the page, and both addresses are the template's own:
+
+| Company | What the screen read | Why it is not sendable |
+|---|---|---|
+| **Way 2 Go Shuttle Services & Tours** | `info@website.com` | the WordPress template's placeholder. The company is real and Cape Town; the address is not an address |
+| **Salfreds Coach and Minibus Hire** | `info@localhost` | the same class of placeholder. A real operator — Cape Town Tourism lists "a fleet of more than 40 busses ranging from 16 to 70 seaters" — so it needs a phone call, not a mail |
+
+**A third is a broker until it proves otherwise.** `bushirecapetown.co.za` writes the best copy of
+the whole sweep — corporate conference shuttles, cruise-liner shuttles, Winelands transfers for
+"elite corporate clients" — and publishes **no address, no phone number and no fleet**: no street,
+no landline, only a form and an email, on a site signed "Travel Africa Southern Africa" and
+"Powered by United Themes". The nearest thing to a fact on it is the sentence *"their are around 15
+to 20 coach charter companies in Cape Town"*, which is what a directory writes. It is in
+`directory.py` as `unverified` with that caveat attached, not as a supplier.
+
+**Rejected, and why:**
+
+| Company | Why not |
+|---|---|
+| **Shuttle King** (`shuttleking.co.za`) | out of town. Its own title reads "Johannesburg Shuttle Service / Airport Transfers" |
+| **Cape Town Shuttle Services** (`capetownshuttleservices.co.za`) | the strongest *content* match found — "daily scheduled staff transport", "route planners", 7-seaters to 60-seater buses, coach hire — and **the domain has no MX record**, so nothing can be delivered to it. Its pages give a Manhattan Street address and a mobile; phone first |
+| **minibushirecapetown.com** | a UK front: "11 Taftway Bow London E3 3DH", `sales@transporthubuk.co.uk`, a London office number. No MX on the .com, and the site was unreadable to the screen |
+| **Cape Town Shuttle** (`capetownshuttle.co.za`) | still dropped, as first ruled on 18 Sep: this domain shares the SEO operator's address `contact@ytcvn.com` with `capetowntransfers.co.za` |
+| **"Cape Town Group"** (`capetownshuttles.co.za`) | publishes `info@capetowngroup.co.za` — a different company on a different domain — and the screen read only two transport words on the page it could reach. A separate decision, not a second row for the lead already held |
+| **capetowncoachhire.com** | could not be read (`TypeError`), and **no MX** on the domain |
+| **capetown-coach-hire.com** | read, seven transport words, **no address published anywhere on it** |
+| **Supershuttles** (`supershuttles.co.za`) | read, **zero transport words** and no address — a booking page without a company behind it that the screen could see |
+| **EZ Shuttle** (`ezshuttle.co.za`) | city unclear from its own pages, and no address |
+| **Springbok Atlas** (`springbokatlas.co.za`) | HTTP 403 to the screen and no address read; Springbok Luxury Charter is a national brand, and a 7–60 seater national fleet is not evidence of a Cape Town depot |
+| **Elwierda** (`elwierda.co.za`) | "60 Seater Buses, Contract Buses for Hire" with an **021 dialling code**, so plausibly Cape Town — but five transport words and **no address published**, so there is nothing to write to |
+
+**What this sweep did not do.** It did not phone anyone. The Cape Town operators above that publish
+no usable address — Cape Town Shuttle Services, Salfreds, Elwierda, plus Barry's Coach Tours, iKapa
+Tours & Travel, Rumadili Transport Specialists and Snappy Coach Hire named in
+`../transport-brief/candidates.md` — are a phone call each, not an email. It also did not vet the
+eight survivors' passenger liability cover, which is the one thing a transfer firm must carry and
+which none of their pages states.
+
 ## The import path, since the search cannot run here
 
 ```

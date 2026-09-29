@@ -1,12 +1,39 @@
 # Model transport — shuttle and transfer services
 
+**This shortlist now serves section 09 of the RFQ pack.** On 25 Sep the job moved out of this folder:
+section 09 in `plan/_briefs.py` asks for the same seventeen home pickups and seventeen home returns, and
+`outreach/rfq/send-rfq.mjs` sends it with the double gate, the every-log address guard and the Brevo
+reconcile this folder has no access to. `send-transport-brief.mjs` now **refuses to send** — two senders
+holding one set of four addresses is how these four could have been mailed twice with two different
+transport scopes. Its requirement table was folded back into section 09 on 28 Sep — the coordinator, the
+seventeen pickups and seventeen returns and route planning, with the coordinator's ten responsibilities as
+their own block — and 09 was then cut back to that table, those responsibilities and the pickup-address
+note. The brief is titled **"Transport brief"**, calls the seventeen people **passengers**, and asks for
+**three to four vehicles** for the two days. The four example routes below survive in section 09 as the
+geography of where the passengers live, with the sequencing left to the operator.
+
+**A wider Cape Town fleet sweep ran on 28 Sep 2026, and it is the list to use now.** Section 09 is a fleet
+job — seventeen home pickups and seventeen returns, twice, with a coordinator — and this shortlist was
+built before that was decided, which is why two of its four are single-vehicle operators. Twenty-two
+domains were swept with `../rfq/screen-candidates.mjs --for=transport`; the raw screen is
+`../rfq/TRANSPORT-SCREEN.md` and the rulings are in `../rfq/SOURCING.md` under "Section 09 — model
+transport". Eight Cape Town operators survived with a published address and a clean Brevo history —
+Shuttle Services Cape Town, Wolf Shuttles, Iconic Shuttles & Tours, Chauffeur Services Cape Town, Citi
+Hopper, Cape Town Bus Hire, Hylton Ross and Tourliner — and all eight were promoted to `ready` in
+`../rfq/directory.py` on 28 Sep. **The transport brief went out to all ten transport companies the same
+day**, every mail a 201 logged in `../rfq/sent-rfq.jsonl`. That shortlist's two single-vehicle operators,
+Howie's Transport and Cape Town
+Town Chauffeur, are now held `unverified`: their addresses are verified and Brevo is clean, but neither can
+answer a 3–4 vehicle job, so they go only if you want a contingency or part-route quote.
+
 Shortlist for the **Model Transport Brief** (`transport-brief/`). The job is 17 individual home pickups and
 17 drop-offs across **two operating days** (rehearsal and show) — 34 transfers,
 Cape Town metro to the venue in the Winelands. Researched 18 Sep 2026, after the brief was trimmed to
 pickups, dates and location only.
 
-**Nothing has been sent. The sender is armed with the four verified services** — Howie's Transport, Airport
-Shuttle (ASCT), Shuttle Cape Town and Cape Town Chauffeur — and each renders its own copy, greeting and
+**Nothing has been sent — not from this folder, and not from section 09.** The four verified services are
+Howie's Transport, Airport
+Shuttle (ASCT), Shuttle Cape Town and Cape Town Chauffeur — each renders its own copy, greeting and
 subject. The fifth is a phone call, not an email.
 
 **Every address below was taken from the company's own site and every mail domain was checked for MX
@@ -36,3 +63,9 @@ to pickups, dates and location, with the route guidance restored later the same 
 **no manager or driver/vehicle line items to price**, and no instruction on how to plan the routes. So there is
 nothing in it that a single-vehicle operator has to disqualify itself against, and nothing that tells a fleet
 what it already knows. #1 and #4 can bid for what they can cover; #2 and #3 can bid for the whole job.
+
+**The copy in this folder was never brought to that trim.** `transport-brief.txt` / `.html` still carry the
+manager line, the driver and vehicle counts, the contingency recommendation and the ten duties — 27 rows in
+five sections — and its venue fill wrote **`De Arend Estate`** until 25 Sep, when it was changed to
+`venue to be confirmed`. Section 09 is the ask now, so it is left as it stands rather than rebuilt; what it
+says is recorded in `../runway-suppliers.md` under "Separate transport brief".

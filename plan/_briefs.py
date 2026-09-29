@@ -4,22 +4,23 @@
 Run:  python3 plan/_briefs.py
 Out:  plan/briefs/brief-NN-slug.md  and  plan/briefs/TRACKER.md
 Every brief asks the same five things, because the exclusions are what made the
-first comparison between suppliers go wrong.
+first comparison between suppliers go wrong — except section 09, which was cut
+back to its requirement table on 28 Sep (see NO_ASKS). The tracker's Status column
+is read from the senders' own logs, so it cannot go on claiming a row is unmailed
+once its brief has gone out.
 """
 import pathlib
+import json
 import re
 import sys
 
 PLAN = pathlib.Path(__file__).resolve().parent
 OUT = PLAN / "briefs"
 
-PREAMBLE = """# Brief {number} — {title}
-
-**Targets:** {targets}
-
-**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — in the Western Cape Winelands, venue to be confirmed, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
-
-**What we need from you.** A written quotation against the scope below, stating five things:
+# The five asks, shared by every brief. They are a field of the template rather
+# than a literal inside it because section 09 is excused them — see NO_ASKS — and
+# the reading copy and the mail have to be excused together.
+WHAT_WE_NEED = """**What we need from you.** A written quotation against the scope below, stating five things:
 
 1. the price, and **whether it includes VAT**;
 2. exactly what is **excluded**, listed explicitly — not left to us to discover;
@@ -27,16 +28,38 @@ PREAMBLE = """# Brief {number} — {title}
 4. the date the price **holds until**;
 5. delivery dates, turnaround and revisions, where relevant.
 
-**Scope.** {spec}
-
-**Deliverables.** {deliverables}
-
-**Quote separately, or declare as excluded.** {exclusions}
-
-**Quotes by:** within 14 days of receipt · info@vujlabel.com
-
----
 """
+
+PREAMBLE = """# Brief {number} — {title}
+
+**Targets:** {targets}
+
+**The show.** FORMS CLOTHING (PTY) LTD, trading as Vúj, stages a buyer's showcase — a runway presentation of its collection before buyers, press and the trade — in the Western Cape Winelands, venue to be confirmed, in 2027, dates to be confirmed, for approximately 70 guests, seventeen looks on the runway, with a rehearsal day before the show.
+
+{what_we_need}**Scope.** {spec}
+
+{deliverables}{exclusions}{quotes_by}---
+"""
+
+# The blocks section 09 does not carry, and why it is the only one. The section
+# was cut back on 28 Sep to three things: what the job is, who owns it, and the
+# one note that pickup addresses follow. The five asks, the deliverables
+# paragraph and the declare-or-exclude paragraph all went — the requirement table
+# states the job, the coordinator's responsibilities state who owns it, and the
+# rest was the pack's boilerplate restating both. Read by
+# outreach/rfq/build-briefs.py, which drops the same blocks from the mail, so the
+# reading copy and the mail cannot disagree about what 09 asks for.
+NO_ASKS = {"09"}
+
+# The pack's own deadline, and the one section excused it. Section 09 is a
+# transfer job priced off a model list that does not exist yet — pickup
+# addresses follow once it is confirmed — so the fourteen days would be ours and
+# not the supplier's. The brief still asks for the date the price holds until
+# (item 4); it simply stops setting a clock of its own. The set is read by
+# outreach/rfq/build-briefs.py, so the reading copy and the mail cannot disagree
+# about it.
+QUOTES_BY = "**Quotes by:** within 14 days of receipt · info@vujlabel.com\n\n"
+NO_QUOTE_DEADLINE = {"09"}
 
 BRIEFS = [
     ("01", "Venue — location scout and hire",
@@ -102,12 +125,16 @@ BRIEFS = [
      "content.",
      "Confirmed models with measurements, a call sheet, and attendance at rehearsal.",
      "State usage rights, the usage period, territory and platforms, and any fee for content beyond the show."),
-    ("09", "Model transport",
+    ("09", "Transport brief",
      "Bus and shuttle charter firms · cold search",
-     "Transport for seventeen models plus a chaperone between a central Cape Town meeting point and the "
-     "venue, for the rehearsal day and the show day, including a return after the show and standby time.",
-     "A vehicle and driver per day at stated times, waiting on site.",
-     "State standby and overtime rates, and whether the venue's access road suits the vehicle."),
+     "Seventeen pickups, one per passenger, from each passenger's own home to the venue, and seventeen "
+     "returns from the venue back to each passenger's own home, after the day's programme, on both days; "
+     "three to four vehicles; the coordination of the pickups and the returns — one transport manager to "
+     "hold the schedule, the routes and the driver coordination, and to communicate with the passengers; "
+     "and route planning. The passengers' homes are spread across the Cape Town metro — the "
+     "northern suburbs, the southern suburbs and Cape Town, the Cape Flats and the Atlantic Seaboard — "
+     "and the venue is in the Western Cape Winelands.",
+     "", ""),
     ("10", "Photography",
      "CCPP (R130,950) · Butterfly · independent photographers",
      "A photographer and a digital assistant with live tethering, for the rehearsal day — runway test and "
@@ -225,6 +252,61 @@ BANNED = ["De Arend", "dearend", "12 m × 3m", "12m × 3m", "12 m × 3 m", "12m 
 # The one spec that has actually been sent and quoted against: 17 September.
 CANONICAL_RUNWAY = "12 m long × 2.5 m wide × 0.4 m high"
 
+# The Status column of the tracker is read from the senders' own logs rather than
+# typed, because it was typed once and went stale: it read "not sent" on rows
+# whose brief had gone out that morning. Every sender under outreach/ appends one
+# JSON line per accepted mail, and only the pack's own sender stamps a section, so
+# only its lines can settle a row here — the other logs are other documents. A
+# line addressed to our own mailbox is a copy to us (the senders BCC it and
+# --test mails to it), so it is not counted as a supplier delivered. That mailbox
+# is read out of the senders themselves, so a change of mailbox cannot leave the
+# tracker counting the wrong lines.
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def self_addresses():
+    """The mailbox our own copies go to, read from the senders' BCC lines."""
+    found = set()
+    for sender in sorted((PLAN.parent / "outreach").glob("**/send-*.mjs")):
+        found.update(m.lower() for m in re.findall(r'BCC\s*=\s*"([^"]+)"',
+                                                 sender.read_text(encoding="utf-8")))
+    return found
+
+
+def sent_tally():
+    """section -> (the day of the last supplier mail, how many suppliers had one)."""
+    self_copies = self_addresses()
+    tally = {}
+    for log in sorted((PLAN.parent / "outreach").glob("**/sent-*.jsonl")):
+        for line in log.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            section = entry.get("section")
+            address = str(entry.get("email", "")).lower()
+            if not section or not address or address in self_copies:
+                continue
+            day = str(entry.get("ts", ""))[:10]          # 2026-09-28
+            last, count = tally.get(section, ("", 0))
+            tally[section] = (max(last, day), count + 1)  # the latest, however many
+    return tally
+
+
+def status_text(section, tally):
+    if section not in tally:
+        return "not sent"
+    day, count = tally[section]
+    try:
+        year, month, date = day.split("-")
+        day = "%d %s %s" % (int(date), MONTHS[int(month) - 1], year)
+    except (ValueError, IndexError):
+        pass                                          # an unreadable stamp is shown as it is
+    return "sent %s · %d supplier%s" % (day, count, "" if count == 1 else "s")
+
 
 def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40]
@@ -235,8 +317,13 @@ def main():
     rows, problems = [], []
     for number, title, targets, spec, deliverables, exclusions in BRIEFS:
         name = "brief-%s-%s.md" % (number, slug(title))
-        body = PREAMBLE.format(number=number, title=title, targets=targets, spec=spec,
-                               deliverables=deliverables, exclusions=exclusions)
+        body = PREAMBLE.format(
+            number=number, title=title, targets=targets, spec=spec,
+            what_we_need=("" if number in NO_ASKS else WHAT_WE_NEED),
+            deliverables=("**Deliverables.** %s\n\n" % deliverables) if deliverables else "",
+            exclusions=(("**Quote separately, or declare as excluded.** %s\n\n" % exclusions)
+                        if exclusions else ""),
+            quotes_by=("" if number in NO_QUOTE_DEADLINE else QUOTES_BY))
         (OUT / name).write_text(body, encoding="utf-8")
         for bad in BANNED:
             if bad in body:
@@ -249,6 +336,7 @@ def main():
                             "expected %r" % CANONICAL_RUNWAY)
         rows.append((number, title, targets, name))
     rows.sort(key=lambda row: (int(row[0][:2]), row[0]))
+    tally = sent_tally()
 
     lines = ["# Quote tracker — the showcase, brief by brief", "",
              "One row per brief. As quotes arrive, fill the three supplier columns with the price, whether it "
@@ -256,15 +344,27 @@ def main():
              "balance and cancellation window, the date the price holds until, and the delivery turnaround. "
              "A blank means still to quote, and the exclusions column is the one that matters: it is what made "
              "the first comparison wrong.", "",
+             "The **Status** column is read from the senders' own logs under `outreach/`, so it records what "
+             "actually went out and the day it went; a copy of a brief to our own mailbox is a copy to us and "
+             "is not counted as a supplier briefed.", "",
              "| # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Terms · price holds until · turnaround | Status |",
              "|---|---|---|---|---|---|---|---|"]
     for number, title, targets, name in rows:
-        lines.append("| %s | [%s](%s) | %s | | | | | not sent |" % (number, title, name, targets))
+        lines.append("| %s | [%s](%s) | %s | | | | | %s |"
+                     % (number, title, name, targets, status_text(number, tally)))
     (OUT / "TRACKER.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print("wrote %d briefs and TRACKER.md into %s" % (len(rows), OUT))
     numbered = [r[0] for r in rows]
     print("sections: %s" % ", ".join(numbered))
+    sent = [n for n in numbered if n in tally]
+    print("status read from the sent logs: %s"
+          % (", ".join("%s %s" % (n, status_text(n, tally)) for n in sent)
+             if sent else "nothing mailed from the pack yet"))
+    stray = sorted(set(tally) - set(numbered))
+    if stray:
+        print("in the sent logs but in no brief here, so left alone and uncounted: %s"
+              % ", ".join(stray))
     if problems:
         print("\nPROBLEMS:")
         for p in problems:

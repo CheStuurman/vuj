@@ -24,6 +24,40 @@ Two things are corrected here rather than inherited:
     wall. The earlier draft (12 m x 3 m at 0.5 m, four stair sets) is superseded
     and must not reach a supplier: CCPP has already quoted the other spec.
 
+A third section carries its own facts, and blocks no other section has either.
+Section 09 is a transfer job: seventeen passengers collected from their own homes
+and returned home after each day's programme, so it drops the show, runway and
+guest-count rows — a transfer firm will never price a runway, and a paragraph
+about buyers and press has nothing in it a driver quotes against — reads its days
+as "Two days", because the shared block's "Load-in, rehearsal and show day" would
+have had a shuttle operator pricing a load-in it is not asked to work, and calls
+the seventeen people passengers rather than models (`FACTS_LABEL`), which is the
+word the firm it is written to uses. The scope is the requirement table of the
+standalone transport brief in `transport-brief/`, folded back in — the
+coordinator, three to four vehicles, the seventeen pickups and the seventeen
+returns, route planning — with that brief's coordinator responsibilities kept as a
+block of their own (`COORDINATOR` below), because the job is a schedule before it
+is a vehicle. That is the job the four shortlisted firms were profiled against in
+`transport-brief/candidates.md`, and its example routes stay out of the quote
+items: they survive there as the geography of where the passengers live, with the
+sequencing left to the operator. The order of the table is deliberate: the
+pickups and the returns first, then the coordination of them, then the vehicles
+and the route planning — and the duties block below is the detail of the
+coordination item, not the ask. A brief that led with the coordinator would read
+as a request for a person rather than for the pickups.
+
+09 is also the one section with three of the pack's shared blocks excused it,
+each read from `plan/_briefs.py` so that the reading copy and the mail cannot
+disagree about what this section asks for: the five asks (`ASKS_DROP`), the pack's
+own fourteen-day deadline (`QUOTES_BY_DROP`), and the shared half of the note
+(`NOTE_DROP`). Its opening is its own (`OPENING_OVERRIDE`) — the shared ask minus
+"item by item", then the caveat about estimating against a venue still to be
+confirmed — and the **Dates** row reads "To be confirmed" as in every other
+section: the dates are not fixed, so no brief states one. What is left is what 09
+asks — the requirement table, the coordinator's responsibilities, and the one line
+that pickup addresses follow. Everything dropped was the pack restating those two
+tables back to the supplier.
+
 Sections 01 (venue) and 01a (location scout) are deliberately not built — there
 is no venue brief going out and the scout is parked. Add them back by removing
 them from SKIP below.
@@ -66,7 +100,30 @@ RUNWAY = [
     ("7. Style", "Minimalist, clean, fashion-led — reference: Calvin Klein Fall 1995 ready-to-wear runway"),
     ("8. Seating", "Steel chair, 40–60 pax"),
 ]
-SCOPE_OVERRIDE = {"03": RUNWAY}
+
+# Section 09's scope table, in the requirement items the superseded standalone
+# transport brief set out — and in an order that matters, since the section is a
+# request for pickups, not for a person. The two service items come first, the
+# coordination of them is the third and says what it is coordinating, and only
+# then the vehicles and the route planning. The duties table below the scope is
+# the detail of item 3, which is why its heading names the pickups. That brief's
+# example routes are deliberately not a quote item: the sequencing is the
+# operator's to propose, so the geography is stated instead (in item 5 and in the
+# facts above) and the route plan is theirs to price.
+TRANSPORT = [
+    ("1. Pickups", "Seventeen — one per passenger, from each passenger's own home to the venue, on both days"),
+    ("2. Returns",
+     "Seventeen — from the venue back to each passenger's own home, after the day's programme, on both days"),
+    ("3. Coordination of the pickups",
+     "Included — one transport manager to hold the schedule, the routes and the driver coordination, and "
+     "to communicate with the passengers. The responsibilities below are what that covers"),
+    ("4. Vehicles", "3–4"),
+    ("5. Route planning",
+     "Included — the passengers' homes are spread across the Cape Town metro: the northern suburbs, the "
+     "southern suburbs and Cape Town, the Cape Flats and the Atlantic Seaboard, with the venue in the "
+     "Western Cape Winelands"),
+]
+SCOPE_OVERRIDE = {"03": RUNWAY, "09": TRANSPORT}
 
 RENDERS = [
     ("{{render1Cid}}", "Reference render — runway and three-wing divider wall, without seating",
@@ -75,6 +132,28 @@ RENDERS = [
      "With audience seating laid in"),
 ]
 RENDERS_FOR = {"03", "04", "05", "16"}   # where the renders show what is being quoted
+
+# Section 09 carries one block no other section has — what the coordinator the job
+# needs owns. It was the spine of the standalone transport brief ("Transport
+# manager — responsibilities") and is folded back in here, because a firm that
+# quotes vans and drivers with nobody holding the schedule is quoting a different
+# job: seventeen pickups across the metro, over two days, is a schedule before it
+# is a vehicle. The heading names the pickups rather than the person, so the table
+# reads as the detail of scope item 3 — a request for the pickups and the
+# coordinating of them — and not as a request for a coordinator.
+COORDINATOR_FOR = {"09"}
+COORDINATOR = [
+    ("1. Collection", "Collects the seventeen passengers from their individual homes"),
+    ("2. Schedule", "Builds the pickup schedule and the routes for both days"),
+    ("3. Confirmations", "Confirms each passenger's pickup time and location"),
+    ("4. Drivers", "Coordinates the drivers through the day"),
+    ("5. Tracking", "Tracks arrivals and departures"),
+    ("6. Communication", "Communicates with the passengers, the drivers and the organiser"),
+    ("7. On-time arrival", "Ensures every passenger arrives at the venue on time"),
+    ("8. Return journeys", "Coordinates the return journeys at the end of each day"),
+    ("9. Disruptions", "Handles delays, missed pickups and changes on the day"),
+    ("10. Sign-off", "Confirms that all seventeen passengers have been safely returned home"),
+]
 
 FACTS = [
     ("Client", "{{CLIENT}}"),
@@ -89,6 +168,43 @@ FACTS = [
     ("Dates", "To be confirmed"),
 ]
 
+# The one section whose facts are not the shared ones. 09 is a transfer job: no
+# runway to quote and no guest count to feed, the operator works the two days of
+# the show rather than the load-in that precedes it, and the row describing the
+# showcase is dropped as well — the section is priced off its requirement table,
+# and a paragraph about buyers and press has nothing in it a driver quotes
+# against. The Dates row stays the shared "To be confirmed": the dates are not
+# fixed, so no brief states one.
+FACTS_OVERRIDE = {"09": {"Days": "Two days"}}
+FACTS_DROP = {"09": {"Show", "Guests", "Runway"}}
+
+# A transfer firm carries passengers, not models. The label is changed rather
+# than the row replaced, so the row keeps its place in the block and the number
+# stays the seventeen people the brief is about.
+FACTS_LABEL = {"09": {"Models": "Passengers"}}
+
+# The shared note, plus the one line 09 needs on top of it: pickup addresses
+# cannot exist until the model list is confirmed.
+NOTE = ("Estimates are welcome where a final figure depends on the venue, which is still to be "
+        "confirmed. Prices should hold until the date you state in item 4 above.")
+NOTE_EXTRA = {"09": "Pickup addresses will follow once the passenger list is confirmed."}
+
+# 09 takes its own line alone. The shared sentence explains an estimate against
+# item 4 and a hold date, and 09 carries no item 4 any more — the five asks went
+# with the rest — so the sentence goes rather than the item it points at.
+NOTE_DROP = {"09"}
+
+# The pack's own deadline, dropped for the one section that cannot work to one.
+# Read from plan/_briefs.py rather than restated here, so the reading copy and
+# the mail are one ruling: a section excused the deadline at the source is
+# excused it in the email, and neither can be changed without the other.
+QUOTES_BY_DROP = _briefs.NO_QUOTE_DEADLINE
+
+# The five asks, dropped for the same section and read from the same place. 09
+# asks for the job and who owns it, and nothing else: the requirement table is
+# the ask. What 09 keeps that no other section has is the coordinator block below.
+ASKS_DROP = _briefs.NO_ASKS
+
 FIVE = [
     ("1. The price", "Whether it includes VAT"),
     ("2. Exclusions", "Exactly what is excluded, listed explicitly — not left to us to discover"),
@@ -99,8 +215,17 @@ FIVE = [
 
 OPENING = ("{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below, item by "
            "item. A rough estimate is acceptable where a final figure depends on the venue, and the "
-           "venue itself is still to be confirmed. Nothing in this brief identifies a company: it is "
-           "the same document however many suppliers receive it.")
+           "venue itself is still to be confirmed.")
+
+# Section 09's opening is the shared one without "item by item", which belonged to
+# a scope that also carried the five asks — and 09 carries none of them. Read in
+# the HTML path and the text path alike, so the two cannot drift about what this
+# section says before the requirement table.
+OPENING_OVERRIDE = {
+    "09": ("{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below. "
+           "A rough estimate is acceptable where a final figure depends on the venue, and the "
+           "venue itself is still to be confirmed."),
+}
 
 
 # ── building blocks ────────────────────────────────────────────────────────
@@ -108,6 +233,33 @@ def table(rows, header=None):
     th = ("<thead><tr><th>%s</th><th>%s</th></tr></thead>" % header) if header else ""
     body = "".join('<tr><td class="lbl">%s</td><td class="val">%s</td></tr>' % r for r in rows)
     return '<table class="tbl">%s<tbody>%s</tbody></table>' % (th, body)
+
+
+def facts_for(section):
+    """The fact rows for one section: the shared block, with that section's own
+    substitutions on top, that section's own label where the trade wants another
+    word, and the rows it has no use for left out."""
+    over = FACTS_OVERRIDE.get(section) or {}
+    drop = FACTS_DROP.get(section) or set()
+    label = FACTS_LABEL.get(section) or {}
+    return [(label.get(k, k), over.get(k, v)) for k, v in FACTS if k not in drop]
+
+
+def note_for(section):
+    """The shared note, plus a section's own line where it needs one. One string
+    for both the HTML and the text, so the two cannot drift apart. A section that
+    keeps only its own line gets only that line; nothing at all drops the block."""
+    extra = NOTE_EXTRA.get(section)
+    if section in NOTE_DROP:
+        return extra or ""
+    return NOTE + (" " + extra if extra else "")
+
+
+def opening_for(section):
+    """The opening paragraph, or the section's own where it has one — 09's says
+    the one thing its scope cannot say for itself. One string for both the HTML
+    and the text."""
+    return OPENING_OVERRIDE.get(section) or OPENING
 
 
 def scope_rows(text):
@@ -145,7 +297,11 @@ def renders_block():
 
 
 def title_for(section, name):
-    return "VÚJ — %s Brief" % name.split(" — ")[0].strip()
+    """The <title>, which is not the h1. Most sections are "<topic> Brief"; 09 is
+    named "Transport brief" already, and appending the word would read "Transport
+    brief Brief"."""
+    head = name.split(" — ")[0].strip()
+    return "VÚJ — " + (head if re.search(r"\bbrief\b", head, re.I) else head + " Brief")
 
 
 def build_head(section, name):
@@ -159,40 +315,55 @@ def build_mid(section, spec, deliverables, exclusions, name):
     scope = [(i, md_html(t)) for i, t in (SCOPE_OVERRIDE.get(section) or scope_rows(spec))]
     mid = ("<h1>" + name + "</h1>"
            '<p class="p">{{GREETING}}</p>'
-           '<p class="p">' + OPENING + "</p>"
-           + table(FACTS)
-           + "<h2>What we need from you</h2>" + table(FIVE, header=("Item", "Please state"))
-           + "<h2>Scope</h2>" + table(scope, header=("Item", "Requirement"))
-           + "<h2>Deliverables</h2>" + '<p class="p2">' + md_html(deliverables) + "</p>")
+           '<p class="p">' + opening_for(section) + "</p>"
+           + table(facts_for(section)))
+    if section not in ASKS_DROP:
+        mid += "<h2>What we need from you</h2>" + table(FIVE, header=("Item", "Please state"))
+    mid += "<h2>Scope</h2>" + table(scope, header=("Item", "Requirement"))
+    if section in COORDINATOR_FOR:
+        mid += ("<h2>Coordination of the pickups — responsibilities</h2>"
+                + table([(i, md_html(t)) for i, t in COORDINATOR],
+                        header=("Responsibility", "What it covers")))
+    if deliverables:
+        mid += "<h2>Deliverables</h2>" + '<p class="p2">' + md_html(deliverables) + "</p>"
     if section in RENDERS_FOR:
         mid += renders_block()
-    mid += ("<h2>Quote separately, or declare as excluded</h2>"
-            '<p class="p2">' + md_html(exclusions) + "</p>"
-            "<h2>Please note</h2>"
-            '<p class="p2">Estimates are welcome where a final figure depends on the venue, which is '
-            "still to be confirmed. Prices should hold until the date you state in item 4 above.</p>"
-            "<h2>Quotes by</h2>"
-            '<p class="p2">Within 14 days of receipt · info@vujlabel.com</p>')
+    if exclusions:
+        mid += ("<h2>Quote separately, or declare as excluded</h2>"
+                '<p class="p2">' + md_html(exclusions) + "</p>")
+    note = note_for(section)
+    if note:
+        mid += "<h2>Please note</h2>" + '<p class="p2">' + note + "</p>"
+    if section not in QUOTES_BY_DROP:
+        mid += ("<h2>Quotes by</h2>"
+                '<p class="p2">Within 14 days of receipt · info@vujlabel.com</p>')
     return mid
 
 
 def build_txt(section, spec, deliverables, exclusions, name):
     scope = [(i, md_plain(t)) for i, t in (SCOPE_OVERRIDE.get(section) or scope_rows(spec))]
-    lines = [name.upper(), "", "{{GREETING}}", "", OPENING, ""]
-    lines += ["%s: %s" % r for r in FACTS]
-    lines += ["", "WHAT WE NEED FROM YOU", ""] + ["%s — %s" % r for r in FIVE]
+    lines = [name.upper(), "", "{{GREETING}}", "", opening_for(section), ""]
+    lines += ["%s: %s" % r for r in facts_for(section)]
+    if section not in ASKS_DROP:
+        lines += ["", "WHAT WE NEED FROM YOU", ""] + ["%s — %s" % r for r in FIVE]
     lines += ["", "SCOPE", ""] + ["%s %s" % r for r in scope]
-    lines += ["", "DELIVERABLES", "", md_plain(deliverables)]
+    if section in COORDINATOR_FOR:
+        lines += ["", "COORDINATION OF THE PICKUPS — RESPONSIBILITIES", ""]
+        lines += ["%s — %s" % (i, md_plain(t)) for i, t in COORDINATOR]
+    if deliverables:
+        lines += ["", "DELIVERABLES", "", md_plain(deliverables)]
     if section in RENDERS_FOR:
         lines += ["", "REFERENCE RENDERS", "",
                   "Two images are attached: the stage without seating, and the same stage with the "
                   "audience laid in — soft grey deck, matte finish, three-wing divider wall."]
-    lines += ["", "QUOTE SEPARATELY, OR DECLARE AS EXCLUDED", "", md_plain(exclusions),
-              "", "PLEASE NOTE", "",
-              "Estimates are welcome where a final figure depends on the venue, which is still to be "
-              "confirmed. Prices should hold until the date you state in item 4 above.",
-              "", "QUOTES BY", "Within 14 days of receipt · info@vujlabel.com",
-              "", "VÚJ", "Exclusively made in Cape Town."]
+    if exclusions:
+        lines += ["", "QUOTE SEPARATELY, OR DECLARE AS EXCLUDED", "", md_plain(exclusions)]
+    note = note_for(section)
+    if note:
+        lines += ["", "PLEASE NOTE", "", note]
+    if section not in QUOTES_BY_DROP:
+        lines += ["", "QUOTES BY", "Within 14 days of receipt · info@vujlabel.com"]
+    lines += ["", "VÚJ", "Exclusively made in Cape Town."]
     return "\n".join(lines) + "\n"
 
 
@@ -260,7 +431,8 @@ def lighting_contacts(path):
             swept_n = len([ln for ln in fh.read().split("\n") if ln.strip()])
     except OSError:
         pass
-    swept = ("The cold search swept %d domains for this section and one company survived it."
+    swept = (("The cold search swept %d domains for this section, in two passes — the second, wider "
+              "one on 25 Sep — and what they produced is below; every ruling is in `SOURCING.md`.")
              % swept_n) if swept_n else "The cold search was run for this section."
     L = [
         "# The lighting contact list — section 05 only",
@@ -294,7 +466,9 @@ def lighting_contacts(path):
     L += [
         "",
         "Statuses are the directory's own: `ready` is sendable, `contacted` has already had a brief and",
-        "is skipped, and `candidate` is a real company with no quotable address yet, never mailed.",
+        "is skipped, `unverified` is a real company whose address is not confirmed for sending yet — also",
+        "skipped, unless the sender is explicitly told otherwise — and `candidate` is a real company with",
+        "no quotable address at all, never mailed.",
         "",
         "## Sending it",
         "",

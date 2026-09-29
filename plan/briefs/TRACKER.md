@@ -2,18 +2,20 @@
 
 One row per brief. As quotes arrive, fill the three supplier columns with the price, whether it **includes VAT**, and **what that supplier excludes** — then the terms column with the deposit, balance and cancellation window, the date the price holds until, and the delivery turnaround. A blank means still to quote, and the exclusions column is the one that matters: it is what made the first comparison wrong.
 
+The **Status** column is read from the senders' own logs under `outreach/`, so it records what actually went out and the day it went; a copy of a brief to our own mailbox is a copy to us and is not counted as a supplier briefed.
+
 | # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Terms · price holds until · turnaround | Status |
 |---|---|---|---|---|---|---|---|
 | 01 | [Venue — location scout and hire](brief-01-venue-location-scout-and-hire.md) | Western Cape Winelands venues · location agencies · cold search | | | | | not sent |
 | 01a | [Location scout — finding and comparing venues](brief-01a-location-scout-finding-and-comparing-ven.md) | Location agencies · event venue finders · cold search | | | | | not sent |
 | 02 | [Power and distribution](brief-02-power-and-distribution.md) | CCPP · generator and power rental firms | | | | | not sent |
-| 03 | [Stage, runway and sets](brief-03-stage-runway-and-sets.md) | CCPP · stage and deck hire firms | | | | | not sent |
+| 03 | [Stage, runway and sets](brief-03-stage-runway-and-sets.md) | CCPP · stage and deck hire firms | | | | | sent 25 Sep 2026 · 4 suppliers |
 | 04 | [Truss and rigging](brief-04-truss-and-rigging.md) | CCPP · rigging contractors | | | | | not sent |
-| 05 | [Lighting — rig, design and operator](brief-05-lighting-rig-design-and-operator.md) | CCPP · independent lighting rental and design | | | | | not sent |
+| 05 | [Lighting — rig, design and operator](brief-05-lighting-rig-design-and-operator.md) | CCPP · independent lighting rental and design | | | | | sent 25 Sep 2026 · 3 suppliers |
 | 06 | [Audio and DJ](brief-06-audio-and-dj.md) | CCPP · sound rental firms · DJs | | | | | not sent |
 | 07 | [Hair and make-up](brief-07-hair-and-make-up.md) | CCPP (quoted at R112,450) · independent teams | | | | | not sent |
 | 08 | [Models](brief-08-models.md) | The Circle Model Management (R4,500 a model) · NED · BOSS · ICE | | | | | not sent |
-| 09 | [Model transport](brief-09-model-transport.md) | Bus and shuttle charter firms · cold search | | | | | not sent |
+| 09 | [Transport brief](brief-09-transport-brief.md) | Bus and shuttle charter firms · cold search | | | | | sent 28 Sep 2026 · 10 suppliers |
 | 10 | [Photography](brief-10-photography.md) | CCPP (R130,950) · Butterfly · independent photographers | | | | | not sent |
 | 11 | [Video and post-production](brief-11-video-and-post-production.md) | Aidan (R126,000 verbal) · CCPP · Butterfly | | | | | not sent |
 | 12 | [Producer and show management](brief-12-producer-and-show-management.md) | Freelance event producers · cold search | | | | | not sent |

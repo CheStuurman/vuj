@@ -1,0 +1,41 @@
+TRANSPORT BRIEF
+
+{{GREETING}}
+
+{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below. A rough estimate is acceptable where a final figure depends on the venue, and the venue itself is still to be confirmed.
+
+Client: {{CLIENT}}
+Trading brand: {{TRADING}}
+Location: {{LOCATION}}
+Venue: {{VENUE}}
+Passengers: 17
+Days: Two days
+Dates: To be confirmed
+
+SCOPE
+
+1. Pickups Seventeen — one per passenger, from each passenger's own home to the venue, on both days
+2. Returns Seventeen — from the venue back to each passenger's own home, after the day's programme, on both days
+3. Coordination of the pickups Included — one transport manager to hold the schedule, the routes and the driver coordination, and to communicate with the passengers. The responsibilities below are what that covers
+4. Vehicles 3–4
+5. Route planning Included — the passengers' homes are spread across the Cape Town metro: the northern suburbs, the southern suburbs and Cape Town, the Cape Flats and the Atlantic Seaboard, with the venue in the Western Cape Winelands
+
+COORDINATION OF THE PICKUPS — RESPONSIBILITIES
+
+1. Collection — Collects the seventeen passengers from their individual homes
+2. Schedule — Builds the pickup schedule and the routes for both days
+3. Confirmations — Confirms each passenger's pickup time and location
+4. Drivers — Coordinates the drivers through the day
+5. Tracking — Tracks arrivals and departures
+6. Communication — Communicates with the passengers, the drivers and the organiser
+7. On-time arrival — Ensures every passenger arrives at the venue on time
+8. Return journeys — Coordinates the return journeys at the end of each day
+9. Disruptions — Handles delays, missed pickups and changes on the day
+10. Sign-off — Confirms that all seventeen passengers have been safely returned home
+
+PLEASE NOTE
+
+Pickup addresses will follow once the passenger list is confirmed.
+
+VÚJ
+Exclusively made in Cape Town.

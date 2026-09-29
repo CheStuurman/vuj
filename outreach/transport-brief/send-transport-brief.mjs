@@ -1,5 +1,23 @@
 #!/usr/bin/env node
 /**
+ * SUPERSEDED, 25 Sep 2026 — this sender refuses to leave the machine. See the
+ * SUPERSEDED guard under mode parsing, and section 09 of the RFQ pack.
+ *
+ * The seventeen-home-pickup job now travels as **section 09 of the RFQ pack**:
+ * `plan/_briefs.py` holds the scope, `outreach/rfq/build-briefs.py` builds it and
+ * `outreach/rfq/send-rfq.mjs` sends it, with the double gate, the every-log
+ * address guard and the Brevo reconcile this folder has no access to. Both
+ * senders would write to the SAME four companies — which is how these four could
+ * have been mailed twice with two different transport scopes.
+ *
+ * Two faults are fixed below as well, so that re-arming this file (delete the
+ * SUPERSEDED constant and its guard) cannot repeat them: the venue fill no longer
+ * writes "De Arend Estate" — the one string no brief may carry — and the
+ * sent-address guard now reads every log in outreach/, as the pack's does.
+ *
+ * The shortlist this wave produced still stands, and it is why section 09 reads
+ * the way it does: transport-brief/candidates.md.
+ *
  * VÚJ — Model Transport Brief: the 17-model transport operation on its own.
  *
  * This brief is deliberately SEPARATE from the runway scope: a transport
@@ -28,7 +46,7 @@
  * Carries the VÚJ logo inline by CID, and nothing else: there are no reference
  * renders in a transport brief.
  */
-import { readFileSync, writeFileSync, mkdirSync, appendFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, appendFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,6 +62,7 @@ const DELAY_MS = 3000;
 const TAGS = ["rfq", "model-transport", "transport-brief"];
 const LOG_PATH = join(HERE, "sent-transport-brief.jsonl");
 const PREVIEW_DIR = join(HERE, "..", "preview");
+const SEARCH_FROM = join(REPO, "outreach");         // every log in the project, not just ours
 
 /* Four verified Cape Town services — every address came from the company's own site
    and every mail domain carries MX records (checked 18 Sep), so none can bounce on
@@ -64,6 +83,23 @@ const CONFIRMED = args.includes("--confirm-send");
 const SUPPLIER_CONFIRMED = args.includes("--confirm-supplier-send");
 const onlyArg = args.find((a) => a.startsWith("--only="));
 const ONLY = onlyArg ? onlyArg.split("=")[1].toLowerCase() : null;
+
+/* Superseded: the same job for the same four companies now travels as section 09
+   of the pack. This sits ABOVE the double gate so that any attempt to send — with
+   or without the flags — is told why, instead of being taught a set of flags that
+   ends in a duplicate mail. A dry run still renders previews. */
+const SUPERSEDED = "section 09 of the RFQ pack (outreach/rfq/send-rfq.mjs --section=09)";
+if (MODE !== "dry" && SUPERSEDED) {
+  console.error(
+    "REFUSED: this transport wave is superseded by " + SUPERSEDED + ".\n" +
+      "         Section 09 carries the same seventeen home pickups and home returns to the same\n" +
+      "         four companies, with the every-log address guard and the Brevo reconcile this\n" +
+      "         sender does not have. Send it there:\n" +
+      "           node outreach/rfq/send-rfq.mjs --section=09\n" +
+      "         To re-arm this sender instead, delete the SUPERSEDED constant and this guard."
+  );
+  process.exit(1);
+}
 
 if (MODE !== "dry" && !CONFIRMED) {
   console.error("REFUSED: sending requires --confirm-send.\n         A dry run needs no flags.");
@@ -119,11 +155,11 @@ function build(name) {
       .replaceAll("{{TRADING}}", "VÚJ")
       .replaceAll("{{CLIENT}}", "FORMS CLOTHING (PTY) LTD")
       .replaceAll("{{LOCATION}}", "Cape Town / Western Cape Winelands")
-      /* Venue renders as the estate name, not the hall spec: a driver navigates to
-         "De Arend Estate", and "Main Hall — 393.80 m²" is a floor area, not an address.
-         Changed on your instruction, 18 Sep. NB: the other four senders still carry the
-         old string and have already mailed it — see runway-suppliers.md. */
-      .replaceAll("{{VENUE}}", "De Arend Estate")
+      /* The venue now reads as every other brief reads it: "Cape Town / Western Cape
+         Winelands — venue to be confirmed". This fill used to write "De Arend Estate" —
+         the one string no brief may carry, refused by build-briefs.py's BANNED list. It
+         was never mailed: this folder holds no log, so no supplier ever saw it. */
+      .replaceAll("{{VENUE}}", "Cape Town / Western Cape Winelands — venue to be confirmed")
       /* There is deliberately NO {{DURATION}} fill here any more. The transport brief
          carries pickups, dates and location only — the old "Show duration / 3 days —
          setup, rehearsal, show day" row was cut on 18 Sep. Leaving the fill in meant a
@@ -135,21 +171,39 @@ function build(name) {
   return { subject: SUBJECT.replaceAll("{{COMPANY}}", name), html, text };
 }
 
+function allLogs(dir) {
+  /* The same walk as outreach/rfq/send-rfq.mjs: every log in the tree. */
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...allLogs(p));
+    else if (entry.name.endsWith(".jsonl")) out.push(p);
+  }
+  return out;
+}
+
 function sentEmails() {
-  if (!existsSync(LOG_PATH)) return new Set();
-  return new Set(
-    readFileSync(LOG_PATH, "utf8")
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => {
-        try {
-          return JSON.parse(line).email;
-        } catch {
-          return null;
-        }
-      })
-      .filter(Boolean)
-  );
+  /* Every accepted address in EVERY log in outreach/, not just this folder's. This
+     read only sent-transport-brief.jsonl, so the moment section 09 of the pack had
+     mailed Howie's, ASCT, Shuttle Cape Town and Cape Town Chauffeur, a run of this
+     sender would have mailed all four again. build-briefs.py and the pack's sender
+     both read the whole tree; this now matches them, 2xx only. */
+  const seen = new Set();
+  for (const file of allLogs(SEARCH_FROM)) {
+    for (const line of readFileSync(file, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      let rec;
+      try {
+        rec = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      const status = rec.status;
+      const email = (rec.email || "").toLowerCase();
+      if (email && typeof status === "number" && status >= 200 && status < 300) seen.add(email);
+    }
+  }
+  return seen;
 }
 
 async function send(name, email, extra) {

@@ -2,7 +2,7 @@ TRUSS AND RIGGING
 
 {{GREETING}}
 
-{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below, item by item. A rough estimate is acceptable where a final figure depends on the venue, and the venue itself is still to be confirmed. Nothing in this brief identifies a company: it is the same document however many suppliers receive it.
+{{TRADING}} ({{CLIENT}}) would like a quotation against the requirement below, item by item. A rough estimate is acceptable where a final figure depends on the venue, and the venue itself is still to be confirmed.
 
 Client: {{CLIENT}}
 Trading brand: {{TRADING}}

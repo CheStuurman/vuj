@@ -79,21 +79,43 @@ RECIPIENTS = [
     ("04", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
     ("04", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "rigging"),
     ("04", "In2Structures", "Linda", "linda@in2structures.co.za", "contacted", "structures and rigging"),
-    ("04", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "ready",
-     "lighting and grip; also regan@ / kenny@ / kim@ — Maitland"),
+    ("04", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "contacted",
+     "lighting and grip; also regan@ / kenny@ / kim@ — Maitland. Already holds the section 05 "
+     "lighting brief, sent 25 Sep, so this truss brief is a deliberate second mail to the same "
+     "address: the sender skips it unless named with --include-contacted"),
 
     # ── 05 Lighting ───────────────────────────────────────────────────────
     ("05", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
     ("05", "Gearhouse Cape Town", "", "ctn@gearhouse.co.za", "contacted", "lighting"),
-    ("05", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "ready", "lighting and grip"),
-    ("05", "Golden Circle", "", "info@goldencircle.co.za", "ready",
+    ("05", "The Film Warehouse", "Colin", "colin@thefilmwarehouse.co.za", "contacted",
+     "lighting and grip. Sent the lighting brief 25 Sep"),
+    ("05", "Golden Circle", "", "info@goldencircle.co.za", "contacted",
      "Cape Town — Golden Circle Events, a technical music production company. Its own site lists "
      "**Lighting Design** among its services, with AV and stage technicians on the crew, and stocks "
      "intelligent moving head spots and washes, scanners, LED and lasers as well as generic fixtures — "
      "LED par cans and profiles, smoke machines and hazers. 021 448 2848 (Cape Town dialling code). "
      "Cited work includes a Rocking the Daisies main stage, a Design Indaba afterparty, fashion shows "
      "and product launches. Screened 25 Sep through the lighting gate of screen-candidates.mjs: 21 "
-     "lighting words on its own pages, and Brevo has never mailed it — see LIGHTING-SCREEN.md"),
+     "lighting words on its own pages, and Brevo has never mailed it — see LIGHTING-SCREEN.md. Sent "
+     "the lighting brief 25 Sep"),
+    ("05", "Audio Elite", "", "info@audioelite.co.za", "contacted",
+     "Strand, Helderberg, Cape Town — the same company as the section 06 audio row. Kept in section "
+     "05 on instruction: it hires lighting and Brevo has never mailed it, so it takes both briefs, "
+     "like The Film Warehouse in 04 and 05. Sent the lighting brief 25 Sep — the audio brief is now "
+     "a deliberate second mail to the same address and needs --include-contacted"),
+    ("05", "Splitbeam", "", "info@splitbeam.co.za", "unverified",
+     "Cape Town — theatre equipment and lighting rental, found by the second, wider lighting sweep "
+     "(26 domains, 25 Sep). 17 lighting words on its own pages, the address is published there and "
+     "Brevo has never mailed it. Held: the trade is long-term theatre rental rather than a one-night "
+     "runway — see LIGHTING-SCREEN.md"),
+    ("05", "WB Lighting", "", "info@wblighting.co.za", "unverified",
+     "Cape Town — kept on instruction, held: the trade is architectural interior lighting, not a rig "
+     "for a runway. Its address is published on its own site and Brevo has never mailed it, so it "
+     "could be promoted if a price for fixtures alone is wanted"),
+    ("05", "Lightex", "", "info@lightexhire.com", "unverified",
+     "Stellenbosch, Cape Winelands — kept on instruction. Inside the region the brief names, but it "
+     "never cleared the evidence gate: 3 lighting words on its own pages against 17–56 for the "
+     "companies that did. Held, not dropped"),
 
     # ── 06 Audio and DJ ───────────────────────────────────────────────────
     ("06", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "whole scope"),
@@ -101,9 +123,10 @@ RECIPIENTS = [
     ("06", "Velk Hiring", "Larry", "larry@velkhiring.co.za", "contacted", "hiring"),
     ("06", "Ultra Events", "", "info@ultraevents.co.za", "contacted",
      "also had a VÚJ quotation request on 13 Sep, logged in Brevo only"),
-    ("06", "Audio Elite", "", "info@audioelite.co.za", "ready",
+    ("06", "Audio Elite", "", "info@audioelite.co.za", "contacted",
      "Strand, Helderberg, Cape Town — sound, lighting and AV hire with trussing, covering the "
-     "Winelands; info@audioelite.co.za and 084 506 7336 published on its own site"),
+     "Winelands; info@audioelite.co.za and 084 506 7336 published on its own site. Already holds "
+     "the section 05 lighting brief, sent 25 Sep, so this audio brief needs --include-contacted"),
 
     # ── 07 Hair and make-up ───────────────────────────────────────────────
     ("07", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted",
@@ -116,14 +139,48 @@ RECIPIENTS = [
     ("08", "BOSS", "", "", "no-address", "quoted in annexure G2"),
     ("08", "ICE", "", "", "no-address", "quoted in annexure G3"),
 
-    # ── 09 Model transport ────────────────────────────────────────────────
-    ("09", "Howie's Transport", "Howie", "howie@howiestransport.co.za", "ready",
-     "brief built and verified, never sent"),
-    ("09", "Airport Shuttle (ASCT)", "", "info@asct.co.za", "ready", "POPI line popi@asct.co.za"),
-    ("09", "Shuttle Cape Town", "", "info@shuttlecapetown.co.za", "ready", ""),
-    ("09", "Cape Town Chauffeur", "", "info@capetownchauffeur.co.za", "ready", ""),
+    # ── 09 Transport brief ────────────────────────────────────────────────
+    # Sent 28 Sep 2026: the transport brief went to the ten below, every one an
+    # HTTP 201 logged in sent-rfq.jsonl. This is a 3–4 vehicle job — 34 transfers
+    # a day — so the two single-vehicle operators shortlisted on 18 Sep are held
+    # rather than sent, as are the two rows whose addresses could not be confirmed.
+    ("09", "Airport Shuttle (ASCT)", "", "info@asct.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; own fleet, corporate accounts. POPI line popi@asct.co.za"),
+    ("09", "Shuttle Cape Town", "", "info@shuttlecapetown.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; sedans to 1–100 pax coaches, chauffeur and hourly hire"),
+    ("09", "Shuttle Services Cape Town", "", "shuttleservicesct@gmail.com", "contacted",
+     "transport brief sent 28 Sep 2026; Kenilworth — corporate, business-event and group shuttles, "
+     "office-to-office — 076 867 2653"),
+    ("09", "Wolf Shuttles", "", "bookings@wolfshuttles.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; 1–21 pax per vehicle, point-to-multipoint transfers — "
+     "082 436 5652"),
+    ("09", "Iconic Shuttles & Tours", "", "bookings@iconicshuttlescapetown.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; coaches 30–60, Sprinter 20, Quantum 13 — 076 384 4677"),
+    ("09", "Chauffeur Services Cape Town", "", "chauffeurservicecapetown@gmail.com", "contacted",
+     "transport brief sent 28 Sep 2026; Sprinter 22, Quantum 13, full-day driver hire — 067 889 4449"),
+    ("09", "Citi Hopper", "", "bookings@citihopper.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; charter including coach, office at Cape Town International "
+     "arrivals — 021 936 3460"),
+    ("09", "Cape Town Bus Hire", "", "info@capetown-bushire.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; 3 Newport Street, Gardens — fleet 2–60 seater, 24/7 pickups — "
+     "082 922 3322"),
+    ("09", "Hylton Ross Exclusive Touring", "", "info@hyltonross.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; head office 94 Voortrekker Road, Salt River — about 170 "
+     "vehicles and a charter division — 021 506 2575"),
+    ("09", "Tourliner", "", "bookings@tourliner.co.za", "contacted",
+     "transport brief sent 28 Sep 2026; 36–60 seater coaches only — a shuttle loop rather than "
+     "seventeen home pickups"),
+    ("09", "Howie's Transport", "Howie", "howie@howiestransport.co.za", "unverified",
+     "held 28 Sep, not sent — one van cannot run a 3–4 vehicle job. Address verified and Brevo clean, "
+     "so it can be promoted for a contingency or second-vehicle quote"),
+    ("09", "Cape Town Chauffeur", "", "info@capetownchauffeur.co.za", "unverified",
+     "held 28 Sep — sedans and vans of eight, two or three passengers a trip, against a 3–4 "
+     "vehicle job. Address verified and Brevo clean, so it can be promoted for a part-route quote"),
     ("09", "Cape Town Shuttles", "", "info@capetownshuttles.com", "unverified",
      "JS-only site, address not published — lead only"),
+    ("09", "Bus Hire Cape Town", "", "info@bushirecapetown.co.za", "unverified",
+     "conference, cruise and delegate shuttle wording but no address, phone or fleet published "
+     "— likely a quoting broker; confirm it operates at all before `ready`"),
 
     # ── 10 Photography ────────────────────────────────────────────────────
     ("10", "CCPP", "Production", "hendi.s@ccppgroup.com", "contacted", "quoted R130,950"),
@@ -205,6 +262,15 @@ CITIES = {
     "Airport Shuttle (ASCT)": "Cape Town (branches in Johannesburg and Durban)",
     "Shuttle Cape Town": "Cape Town",
     "Cape Town Chauffeur": "Matroosfontein, Cape Town",
+    "Shuttle Services Cape Town": "Kenilworth, Cape Town",
+    "Wolf Shuttles": "Cape Town — dispatches from Cape Town International",
+    "Iconic Shuttles & Tours": "Cape Town",
+    "Chauffeur Services Cape Town": "Cape Town",
+    "Citi Hopper": "Cape Town International Airport terminal building",
+    "Cape Town Bus Hire": "Gardens, Cape Town",
+    "Hylton Ross Exclusive Touring": "Salt River, Cape Town — branches in Johannesburg and Durban",
+    "Tourliner": "Cape Town — also Durban and Namibia",
+    "Bus Hire Cape Town": "Cape Town (no address published)",
     "The Film Warehouse": "Maitland, Cape Town",
     "Hero Creative": "Woodstock, Cape Town — also a Johannesburg office",
     "Gearhouse Cape Town": "Cape Town",
@@ -220,6 +286,9 @@ CITIES = {
     "Alhambra Events": "Cape Town",
     "Macstyle Hire": "Epping 1, Cape Town",
     "Golden Circle": "Cape Town",
+    "Splitbeam": "Cape Town",
+    "WB Lighting": "Cape Town",
+    "Lightex": "Stellenbosch, Cape Winelands",
 }
 
 # Never add these: checked, real, and the wrong city. Kept so nobody re-searches
