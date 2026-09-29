@@ -215,6 +215,23 @@ node outreach/rfq/send-rfq.mjs --test --confirm-send          # one copy to you 
 node outreach/rfq/send-rfq.mjs --send --confirm-send --confirm-supplier-send
 ```
 
+The gates are **checked, not assumed**. `node outreach/verify-send-gates.mjs` (or `npm run
+check:senders`) starts every sender under `outreach/` in the modes that must refuse — a bare `--send`,
+a bare `--test`, and the half-confirmed `--send --confirm-send` wherever a second flag exists — and
+requires a non-zero exit with the refusal on stderr. It reads each file to check the refusal sits
+**above** both its `fetch("https://api.brevo.com/v3/smtp/email")` and its append to `sent-*.jsonl`, so
+no arrangement of flags can fall past a check that moved. It hashes the previews and every send log
+before and after, so "the refusals wrote nothing" is measured. It deliberately never starts a dry
+run: a dry run rewrites the previews, and the previews are the record of what was mailed. It needs no
+API key and sends nothing.
+
+It also reads the app routes that can reach Brevo, and that is where it pays: it found `GET
+/api/test-brevo` mailing a real address with nothing asked — a crawler, a link preview or a bookmark
+was enough — which is now a POST that must carry `{"confirm": "send-test-email"}` and refuses in
+production. The two payment routes are accepted because their confirmation is the verified payment
+(`verifySignature`/`verifyAmount`, `verifyTransaction`), not a flag. A new sender belongs in its list:
+a file named `send-*.mjs` under `outreach/` that cannot show the same refusals fails the check.
+
 A bare `--send` is refused. Only rows whose status is `ready` are mailed — that is back to **three
 sections, three addresses**, since §14 went out on 29 Sep and §09 on 28 Sep: Hero Creative (10),
 AfterDark Post (11) and Macstyle Hire (16). Everything already

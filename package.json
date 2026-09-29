@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:senders": "node outreach/verify-send-gates.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",
