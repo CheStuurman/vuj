@@ -158,7 +158,7 @@ rather than here, so a reply can still be traced if one arrives. An out-of-town 
 | `node outreach/send-wave5.mjs` | **Dry run, the default.** Writes previews, sends nothing |
 | `node outreach/send-wave5.mjs --send` | **Refused** without `--confirm-send` |
 | `node outreach/send-wave5.mjs --test --confirm-send` | One email, to your address only |
-| `node outreach/send-wave5.mjs --send --confirm-send` | Real send, 3 s apart, logged to `sent-wave5.jsonl` |
+| `node outreach/send-wave5.mjs --send --confirm-send` | The live send, 3 s apart, logged to `sent-wave5.jsonl` — the flag only makes it possible; your word is the permission |
 
 ## Scheduled send — 17 Sep 09:00 SAST
 
@@ -381,10 +381,10 @@ even if the guard failed: `REFUSED: Guard Test — unresolved placeholder(s) in 
 
 | Recipient | Sender | Its own log | Status |
 |---|---|---|---|
-| **Howie's Transport** · `howie@howiestransport.co.za` | `transport-brief/send-transport-brief.mjs` | `transport-brief/sent-transport-brief.jsonl` | **nothing sent — awaiting your instruction** |
-| **Airport Shuttle (ASCT)** · `info@asct.co.za` | same sender, one log | — | **nothing sent** |
-| **Shuttle Cape Town** · `info@shuttlecapetown.co.za` | same sender, one log | — | **nothing sent** |
-| **Cape Town Chauffeur** · `info@capetownchauffeur.co.za` | same sender, one log | — | **nothing sent** |
+| **Howie's Transport** · `howie@howiestransport.co.za` | **`rfq/send-rfq.mjs --section=09`** (was `transport-brief/send-transport-brief.mjs`) | `rfq/sent-rfq.jsonl` | **ready in section 09 — nothing sent** |
+| **Airport Shuttle (ASCT)** · `info@asct.co.za` | same sender | one log, all four | **ready in section 09 — nothing sent** |
+| **Shuttle Cape Town** · `info@shuttlecapetown.co.za` | same sender | one log, all four | **ready in section 09 — nothing sent** |
+| **Cape Town Chauffeur** · `info@capetownchauffeur.co.za` | same sender | one log, all four | **ready in section 09 — nothing sent** |
 
 Full profiles, fleet sizes, service areas, the fit argument for each and the rejected candidates are in
 **`transport-brief/candidates.md`**. Every address was taken from the company's own site and every mail
@@ -392,6 +392,10 @@ domain was confirmed to carry MX records, so none can bounce on the domain. All 
 greeting, subject and copy; the dry run is the only thing that has ever been run.
 
 The sender carries the same double gate as every other brief, plus a **placeholder guard that fires before any Brevo call**: if any entry in `COMPANIES` is left stubbed, `--send` prints `REFUSED: COMPANIES still holds 1 placeholder recipient(s)` and exits 1. The list is real now (Howie's Transport), so the guard only guards future additions — the two confirm flags are what stand between the brief and a supplier's inbox. It was first written at the foot of the file, where the send loop reached Brevo ahead of it and a placeholder address produced a 400 instead of a clean refusal — the guard now sits directly under the mode parsing, and that stray log line was deleted. Dry run verified: 5 sections, 29 labelled rows, 1 inline image (logo), no unresolved placeholders. Dropping in real names and addresses lifts the guard by itself.
+
+**Superseded, 25 Sep 2026 — the transport job moved into the pack.** On review, the ask was rebuilt where every other ask lives: **section 09 of the RFQ pack**. `plan/_briefs.py` now holds *seventeen home pickups and seventeen home returns* over the rehearsal day and the show day, the model homes spread across the metro and the venue in the Winelands; `outreach/rfq/send-rfq.mjs --section=09` sends it to these same four companies, with the double gate, the every-log address guard and the Brevo reconcile this standalone wave never had. Two senders judged by one log was the one way these four could have been written to twice with two different transport scopes, so `send-transport-brief.mjs` now **refuses every send** — `REFUSED: this transport wave is superseded by section 09 of the RFQ pack`, exit 1, tested with both confirm flags — and its dry run alone still renders. Three further corrections went with it: the venue fill no longer writes **`De Arend Estate`**, the one string no brief may carry; the sent-address guard reads **every** log in `outreach/` rather than only its own, so a re-armed sender cannot repeat the four firms; and the four previews that had been rendered with the estate name were deleted.
+
+**What did not go with it: the example routes.** Section 09 carries the geography they described — northern suburbs, southern suburbs and Cape Town, the Cape Flats, the Atlantic Seaboard — because where the models live is what the job costs, and leaves the sequencing to the operator, which is the 18 Sep ruling. The manager line, the driver and vehicle counts, the contingency recommendation and the ten duties stay out: they were cut on 18 Sep and section 09 does not restore them. One question was added in their place, in the declare-or-exclude line, because it is a price question and not a scope demand — *whether a coordinator is included or charged separately* — so a fleet can quote one and a single-van operator need not disqualify itself. The brief also lost the rows a transfer firm cannot price: **Guests ≈70** and **Runway 12 m × 2.5 m × 0.4 m** are out of section 09, and its days read **Rehearsal day and show day** rather than the shared "Load-in, rehearsal and show day", which had a shuttle operator pricing a load-in it is not asked to work.
 
 The document is assembled from the master's own head, CSS and sign-off — **not** from its body — and the first build sliced the tail from the signature row, which left `<td class="content">` unclosed and made the HTML fail to parse (the master, the venue copy, the media copy and the stage brief all parse clean; this one did not). The tail now starts at the `</td></tr>` that closes the content cell, and all five documents parse without a stray or unclosed tag.
 

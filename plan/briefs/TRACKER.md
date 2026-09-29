@@ -4,6 +4,8 @@ One row per brief. As quotes arrive, fill the three supplier columns with the pr
 
 The **Status** column is read from the senders' own logs under `outreach/`, so it records what actually went out and the day it went; a copy of a brief to our own mailbox is a copy to us and is not counted as a supplier briefed.
 
+A send in this column is a **fact of record, not an authorisation**. `outreach/CONFIRMATIONS.md` is the only place that says which sends carry the word to go — section 14 went out on 29 Sep 2026 without it, and is recorded there as unconfirmed.
+
 | # | Brief | Targets | Supplier 1 — price · VAT · exclusions | Supplier 2 | Supplier 3 | Terms · price holds until · turnaround | Status |
 |---|---|---|---|---|---|---|---|
 | 01 | [Venue — location scout and hire](brief-01-venue-location-scout-and-hire.md) | Western Cape Winelands venues · location agencies · cold search | | | | | not sent |

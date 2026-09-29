@@ -35,7 +35,7 @@ to propose a photographer and a director/D.O.P. from their roster.
 | `node outreach/send-wave4.mjs` | **Dry run, the default.** Writes previews, sends nothing |
 | `node outreach/send-wave4.mjs --send` | **Refused** without `--confirm-send` |
 | `node outreach/send-wave4.mjs --test --confirm-send` | One email, to your address only |
-| `node outreach/send-wave4.mjs --send --confirm-send` | Real send, logged to `sent-wave4.jsonl` |
+| `node outreach/send-wave4.mjs --send --confirm-send` | The live send, logged to `sent-wave4.jsonl` — the flag only makes it possible; your word is the permission |
 
 ### Open options — not in the draft brief
 

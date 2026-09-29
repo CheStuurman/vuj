@@ -16,23 +16,28 @@
  *      or the log by falling past a check that moved.
  *   2. It starts each sender in a mode that MUST refuse — a bare `--send`, and a
  *      bare `--test` — and requires a non-zero exit with the refusal on stderr.
- *   3. Where a sender documents a second flag for a real supplier send, it also
- *      runs the half-confirmed case (`--send --confirm-send`) and requires that to
- *      be refused too. A sender with only one gate is never run half-confirmed,
- *      because for those the single flag IS the send.
+ *   3. Where a sender documents a second flag for a supplier send, it also runs the
+ *      half-confirmed case (`--send --confirm-send`) and requires that to be refused
+ *      too. A sender with only one gate is never run half-confirmed, because for
+ *      those the single flag reaches the send. Either way the flags are a seatbelt,
+ *      not a licence — see point 6.
  *   4. It hashes every file in outreach/preview/ and every sent-*.jsonl under
  *      outreach/ before and after, so "the refusals wrote nothing" is measured
  *      rather than promised.
  *   5. It reads the app routes that can reach Brevo, and requires each of them to
  *      be gated too — by an explicit confirmation in the request, or by a payment
  *      that has already been verified.
+ *   6. It reads outreach/CONFIRMATIONS.md, the only place that says who gave the
+ *      word for what, and prints every send day that does not carry it. A log
+ *      proves a mail left; it proves nothing about permission, and this script
+ *      never reads one as if it did.
  *
  * WHAT IT DELIBERATELY DOES NOT DO
- *   It does not run a dry run. A dry run rewrites the previews, and the previews
- *   in outreach/preview/ are the record of what was actually mailed — rfq-03-*
- *   and rfq-14-* are byte-identical to the mails those sections sent, and a
- *   rebuild would destroy that record. The dry default is checked by reading the
- *   source, never by running it.
+ *   It does not run a dry run. A dry run rewrites the previews, and the previews in
+ *   outreach/preview/ are the record of what those sections would carry — rfq-03-*
+ *   and rfq-14-* are byte-identical to the mails those sections sent, and a rebuild
+ *   would destroy that record. The dry default is checked by reading the source,
+ *   never by running it.
  *   It sends nothing, and needs no API key: the only modes it ever starts are the
  *   ones that exit before the first line of network code.
  *
@@ -51,6 +56,8 @@ const APP = join(REPO, "app");
 
 const ok = (s) => "  ok   " + s;
 const bad = (s) => "  FAIL " + s;
+const warn = (s) => "  !!   " + s;
+const plain = (s) => "  ·    " + s;
 
 /* ── what counts as a sender ─────────────────────────────────────────────── */
 /* A missing folder must read as "nothing found" so the counter checks below can
@@ -226,8 +233,8 @@ for (const file of SENDERS) {
         problems.push("`" + flags.join(" ") + "` was NOT refused (exit " + r.status + "): " + r.said);
     }
     notes.push("refusal above the fetch");
-    if (info.secondGate) notes.push("a real send needs a second flag");
-    else notes.push("one gate only — documented as the real send");
+    if (info.secondGate) notes.push("a live send needs a second flag in the code");
+    else notes.push("one flag reaches the send — the flags are not the permission");
   } else {
     notes.push("never started, because the static checks above failed");
   }
@@ -278,11 +285,135 @@ for (const file of routes) {
   }
 }
 
+/* ── the licence: a log records a send, it never authorises one ───────────── */
+/* CONFIRMATIONS.md is the only place that says who gave the word for what. From
+   RULE_START on, every send day must have a line there saying so. Before it, days
+   are reported exactly as they stand — no record is invented for them. */
+const RULE_START = "2026-09-29";
+const LEDGER_FILE = join(OUTREACH, "CONFIRMATIONS.md");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const dayLabel = (ts) => {
+  const d = new Date(ts);
+  return (
+    String(d.getUTCDate()).padStart(2, "0") +
+    " " + MONTHS[d.getUTCMonth()] +
+    " " + d.getUTCFullYear()
+  );
+};
+
+function ledgerRows() {
+  const found = new Map();
+  let src;
+  try {
+    src = readFileSync(LEDGER_FILE, "utf8");
+  } catch {
+    return found;
+  }
+  for (const line of src.split("\n")) {
+    if (!line.startsWith("|")) continue;
+    const cells = line.split("|").map((c) => c.trim());
+    if (cells.length < 5) continue;
+    if (!/^\d{2} [A-Z][a-z]{2} \d{4}$/.test(cells[1])) continue;
+    found.set(cells[1], {
+      what: cells[2],
+      word: cells[cells.length - 2].replace(/\*/g, ""),
+    });
+  }
+  return found;
+}
+
+function sendDays() {
+  const logs = [];
+  (function walk(dir) {
+    for (const name of list(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) {
+        if (name !== "preview" && name !== "node_modules") walk(full);
+      } else if (/^sent-.*\.jsonl$/.test(name)) {
+        const days = new Map();
+        for (const line of readFileSync(full, "utf8").split("\n")) {
+          if (!line.trim()) continue;
+          let row;
+          try {
+            row = JSON.parse(line);
+          } catch {
+            continue;
+          }
+          const label = dayLabel(row.ts);
+          const day = days.get(label) || {
+            label,
+            iso: new Date(row.ts).toISOString().slice(0, 10),
+            rows: 0,
+            sections: new Set(),
+          };
+          day.rows++;
+          if (row.section) day.sections.add(row.section);
+          days.set(label, day);
+        }
+        logs.push({ name: relative(REPO, full), days: [...days.values()] });
+      }
+    }
+  })(OUTREACH);
+  logs.sort((a, b) => a.name.localeCompare(b.name));
+  return logs;
+}
+
+const LEDGER = ledgerRows();
+const LOGS = sendDays();
+let licensed = 0;
+let unlicensed = 0;
+
+console.log("\nWhat the logs record — and what a log cannot prove you authorised\n");
+console.log("  ok = your word is on record · !! = recorded, not authorised · ·  = before the rule\n");
+
+if (!LEDGER.size) {
+  failures++;
+  console.log(bad("outreach/CONFIRMATIONS.md carries no ledger rows — nothing says who authorised a send"));
+}
+
+for (const log of LOGS) {
+  console.log("  " + log.name);
+  for (const day of log.days) {
+    const where =
+      "   " + day.label + " · " + day.rows + " row" + (day.rows === 1 ? "" : "s") +
+      (day.sections.size ? " · §" + [...day.sections].join(", §") : "");
+    const entry = LEDGER.get(day.label);
+    if (entry && /^yes\b/i.test(entry.word)) {
+      licensed++;
+      console.log(ok(where + " — your word is on record"));
+    } else if (entry && /^no\b/i.test(entry.word)) {
+      unlicensed++;
+      console.log(warn(where + " — NOT AUTHORISED: " + entry.word));
+    } else if (entry) {
+      unlicensed++;
+      console.log(warn(where + " — not confirmed: " + entry.word));
+    } else if (day.iso >= RULE_START) {
+      failures++;
+      console.log(bad(where + " — a send day on or after the rule with no line in the ledger"));
+    } else {
+      console.log(plain(where + " — before the rule, no ledger line"));
+    }
+  }
+}
+
+console.log("");
+console.log(
+  plain(
+    "A log records what left. It is not permission: " + licensed + " send day(s) carry your word, " +
+      unlicensed + " do not."
+  )
+);
+
 console.log("");
 if (failures) {
   console.log(failures + " gate(s) do not hold — nothing here sends, but fix this before the next wave.");
   process.exit(1);
 }
-console.log("Every gate holds: no sender and no route can send an email without an explicit confirmation.");
+console.log("Every gate holds — no sender and no route can send without an explicit confirmation in the code.");
+console.log("");
+console.log("The words are a different question, and the ledger above answers it. This check grants");
+console.log("nothing: a live send happens on your word alone, recorded in outreach/CONFIRMATIONS.md.");
 process.exit(0);
+
 

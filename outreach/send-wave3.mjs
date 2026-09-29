@@ -7,7 +7,9 @@
  *     node outreach/send-wave3.mjs
  *   Sending ALWAYS requires the explicit --confirm-send flag:
  *     node outreach/send-wave3.mjs --test --confirm-send   (one mail, to you only)
- *     node outreach/send-wave3.mjs --send --confirm-send   (real send, 1.5s apart)
+ *     node outreach/send-wave3.mjs --send --confirm-send   (the live send, 1.5s apart — the flag
+ *                                                           only makes it possible; your word is
+ *                                                           the permission. See CONFIRMATIONS.md)
  *   Add --group=core|parked or --only=<name> to work a subset,
  *   e.g. --group=core   or   --only=euroconnection
  *

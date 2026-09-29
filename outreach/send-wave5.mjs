@@ -8,7 +8,9 @@
  *     node outreach/send-wave5.mjs
  *   Sending ALWAYS requires the explicit --confirm-send flag:
  *     node outreach/send-wave5.mjs --test --confirm-send   (one mail, to you only)
- *     node outreach/send-wave5.mjs --send --confirm-send   (real send)
+ *     node outreach/send-wave5.mjs --send --confirm-send   (the live send — the flag only makes it
+ *                                                           possible; your word is the permission.
+ *                                                           See CONFIRMATIONS.md)
  *
  * A bare --send is refused on purpose, so a stray flag can never leak an email.
  */

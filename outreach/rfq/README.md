@@ -222,8 +222,9 @@ requires a non-zero exit with the refusal on stderr. It reads each file to check
 **above** both its `fetch("https://api.brevo.com/v3/smtp/email")` and its append to `sent-*.jsonl`, so
 no arrangement of flags can fall past a check that moved. It hashes the previews and every send log
 before and after, so "the refusals wrote nothing" is measured. It deliberately never starts a dry
-run: a dry run rewrites the previews, and the previews are the record of what was mailed. It needs no
-API key and sends nothing.
+run: a dry run rewrites the previews, and the previews are the record of what those sections **would**
+carry — §03's and §14's are byte-identical to the mails those sections sent, and rebuilding them would
+destroy that record. It needs no API key and sends nothing.
 
 It also reads the app routes that can reach Brevo, and that is where it pays: it found `GET
 /api/test-brevo` mailing a real address with nothing asked — a crawler, a link preview or a bookmark
@@ -232,8 +233,18 @@ production. The two payment routes are accepted because their confirmation is th
 (`verifySignature`/`verifyAmount`, `verifyTransaction`), not a flag. A new sender belongs in its list:
 a file named `send-*.mjs` under `outreach/` that cannot show the same refusals fails the check.
 
+## What authorises a send
+
+One thing: your word, in the moment, for that wave. The `--confirm-send` flags are a seatbelt — they
+make the **code** refuse by accident — not a licence, and no log, preview, document or commit
+authorises anything. `outreach/CONFIRMATIONS.md` holds the rule and the ledger of which sends carry
+your word, and `npm run check:senders` reads it and prints every send day that does not. On 29 Sep 2026
+§14 went out at 05:36 without your word, and was committed at 05:41 before you were asked: the ledger
+says so, the eleven are not re-mailed, and section 14 is revisited on your instruction.
+
 A bare `--send` is refused. Only rows whose status is `ready` are mailed — that is back to **three
-sections, three addresses**, since §14 went out on 29 Sep and §09 on 28 Sep: Hero Creative (10),
+sections, three addresses**, since §14 went out on 29 Sep and §09 on 28 Sep (both unconfirmed so far:
+see `../CONFIRMATIONS.md` for what carries your word and what does not): Hero Creative (10),
 AfterDark Post (11) and Macstyle Hire (16). Everything already
 contacted is skipped, from **every** log in `outreach/`, so no supplier can be mailed twice — and
 `reconcile-brevo.mjs --all` catches the mail that left no log here. Section 05 has held no sendable

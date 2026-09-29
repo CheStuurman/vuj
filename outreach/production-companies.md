@@ -35,7 +35,7 @@ copy both update on the next run.
 | `node outreach/send-wave3.mjs` | **Dry run, the default.** Writes previews to `outreach/preview/`, sends nothing |
 | `node outreach/send-wave3.mjs --send` | **Refused** — exits non-zero without `--confirm-send` |
 | `node outreach/send-wave3.mjs --test --confirm-send` | One email, to your own address only |
-| `node outreach/send-wave3.mjs --send --confirm-send` | Real send, 3 s apart, logged to `sent-wave3.jsonl` |
+| `node outreach/send-wave3.mjs --send --confirm-send` | The live send, 3 s apart, logged to `sent-wave3.jsonl` — the flag only makes it possible; your word is the permission |
 | `node outreach/send-wave3.mjs --send --confirm-send --group=core` | Core 5 companies only (7 emails) |
 | `node outreach/send-wave3.mjs --send --confirm-send --group=parked` | Parked 7 companies only (9 emails) |
 | `node outreach/send-wave3.mjs --send --confirm-send --only=euroconnection` | Single company only |
