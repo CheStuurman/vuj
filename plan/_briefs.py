@@ -203,12 +203,9 @@ BRIEFS = [
      "State the number of dressers against the number of looks, hours, and whether travel is included."),
     ("14", "Security",
      "Event security companies · the venue's own supplier",
-     "Access control at the entrance and backstage, two guards minimum during load-in and load-out, "
-     "guest-list checks with the front of house, and overnight security for equipment if the venue has no "
-     "secure lock-up.",
-     "Guards on site for the stated hours, with a supervisor and a contact number.",
-     "State hours, overtime, whether the venue provides security, and whether the equipment can be left "
-     "overnight."),
+     "Officers on the entrance and backstage for the hours of use.",
+     "Officers on site for the stated hours, with a contact number.",
+     "State hours, overtime, and whether the venue provides security."),
     ("16", "Chairs and furniture",
      "Event furniture hire firms · cold search",
      "Seating for about 70 guests, front-row seating, cocktail furniture for the reception, tables for the "

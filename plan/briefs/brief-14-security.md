@@ -12,11 +12,11 @@
 4. the date the price **holds until**;
 5. delivery dates, turnaround and revisions, where relevant.
 
-**Scope.** Access control at the entrance and backstage, two guards minimum during load-in and load-out, guest-list checks with the front of house, and overnight security for equipment if the venue has no secure lock-up.
+**Scope.** Officers on the entrance and backstage for the hours of use.
 
-**Deliverables.** Guards on site for the stated hours, with a supervisor and a contact number.
+**Deliverables.** Officers on site for the stated hours, with a contact number.
 
-**Quote separately, or declare as excluded.** State hours, overtime, whether the venue provides security, and whether the equipment can be left overnight.
+**Quote separately, or declare as excluded.** State hours, overtime, and whether the venue provides security.
 
 **Quotes by:** within 14 days of receipt · info@vujlabel.com
 

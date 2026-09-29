@@ -217,6 +217,22 @@ RECIPIENTS = [
      "already inside CCPP's runway team (one coordinator, one dresser) — decide before briefing separately"),
 
     # ── 14 Security ───────────────────────────────────────────────────────
+    # The brief is basic event security: officers on the entrance and backstage for
+    # the hours of use. The earlier wording (access control plus two guards through
+    # load-in, guest-list checks with the front of house and overnight cover for
+    # equipment) was cut back on 29 Sep 2026, after the wave had already gone out, so
+    # the eleven below hold the earlier text and none of them is recalled.
+    # The event-security list going forward is the event-first four: Evsol, Byers
+    # Security Solutions, CP Security and Orion Event Solutions — companies whose own
+    # front page sells event security as the business.
+    # The other seven are not carried as the event-security list, though each holds the
+    # brief: Nzacksi (guarding first, events third, plus armed response and a control
+    # room), Pro Events (executive VIP protection, K9 and vehicle hire beside its
+    # events desk), PI Services (a private investigation firm with an event page),
+    # Security Consortium (crowds, venues and VIPs, with a tactical division),
+    # Mtunzini (guarding for homes, estates, retail, hotels and events), PACRS (Boland
+    # armed response and K9) and Phangela (corporate guarding and SWAT, no event
+    # product of its own). Reasons in full in SOURCING.md.
     ("14", "Nzacksi Security", "", "info@nzacksisecurity.co.za", "contacted",
      "46 Church Road, Wynberg, Cape Town — guarding, access control, event security and a control "
      "room; BEE Level 1, PSIRA-accredited. Its own event page names perimeter and backstage security, "

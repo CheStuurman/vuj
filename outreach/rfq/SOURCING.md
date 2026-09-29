@@ -289,9 +289,11 @@ which none of their pages states.
 
 ## Section 14 — security: the Cape Town sweep, 29 Sep 2026
 
-Section 14 is the **access-control job** — guards at the entrance and backstage, two minimum through
-load-in and load-out, guest-list checks with the front of house, overnight cover for equipment — so the
-sweep could not ask for residential armed response. It ran through `screen-candidates.mjs --for=security`,
+Section 14 is the **basic event-security job** — officers on the entrance and backstage for the hours of
+use — so the sweep could not ask for residential armed response. It was cut back to that on the same day,
+after the eleven had been briefed: the first wording asked for access control at the entrance and
+backstage, two guards minimum through load-in and load-out, guest-list checks with the front of house and
+overnight cover for equipment. See "Cut back to basic event security" below. It ran through `screen-candidates.mjs --for=security`,
 the fourth mode on the same code: the city rules, the dialling-code table, the Brevo check and the
 "already contacted" grouping are shared with the staging, lighting and transport screens, and only the
 evidence words, the candidate list and the report differ. The evidence counted is the event-and-people
@@ -361,9 +363,70 @@ the eleven above and for nothing else.
 
 **What this sweep did not do.** It did not phone anyone, so the four held companies — Vetus Schola,
 United Protection, Red Security and 786 Security — are a phone call each, not an email. It did not check
-the PSiRA grade of the officers any of the eleven would send, which is the one thing an access-control
+the PSiRA grade of the officers any of the eleven would send, which is the one thing an event-security
 brief should carry and which no page states. And it did not test any address: the first mail each company
 receives from Vúj is the brief itself.
+
+**Cut back to basic event security, 29 Sep 2026 — and the list re-cut with it**
+
+The section was reviewed the day it went out. It now asks for **officers on the entrance and backstage for
+the hours of use**, a contact number, the hours and the overtime rate, and whether the venue provides
+security — no supervisor, no guest-list wording, no overnight cover for equipment. The eleven hold the
+earlier wording, and a sent mail cannot be recalled: their copy asks for access control at the entrance and
+backstage, two guards minimum through load-in and load-out, guest-list checks with the front of house and
+overnight security if the venue has no secure lock-up. What the eleven received is preserved in
+`outreach/preview/rfq-14-*.html`; the cut governs the next brief, not theirs.
+
+The list was re-cut on the test the section now asks: does the company's **own front page sell event
+security as the business**, or does it sell event work as one line beside armed response, VIP protection,
+K9, investigations and general guarding? **Four pass, and they are the section's list:**
+
+| Company | Why it passes |
+|---|---|
+| **Evsol** | an event services company: event safety, event security, staffing, medics and permits — the event is the job |
+| **Byers Security Solutions** | "specialises **Event**, Retail, Commercial & Industrial Security", with its own events desk, its own event quote form, and Cape Town 10s and WP Cricket among its events |
+| **CP Security** | "**Cape Town's Leading Events Security Company**" — access control at galas, concerts and weddings, events of up to 60 000 patrons |
+| **Orion Event Solutions** | "a security service provider for **events**, ranging from large scale festivals to small intimate weddings" — events are the whole business |
+
+**The other seven keep the brief and are not carried on that list:**
+
+| Company | Why not |
+|---|---|
+| **Nzacksi Security** | names itself "Security Guarding, Access Control, Event Security, Armed Response, CCTV, Control Room Monitoring" — a guarding firm, events third, with armed response and a control room beside them |
+| **Pro Events Security** | its core-services list runs Higher Education, Special Events, Film Set Security, Executive VIP Protection, Exclusive Vehicle Hire and Chauffeur, K9 — and its own summary reads "mobile armed escorts, executive protection" |
+| **PI Services** | a private investigation firm — Brave's own title for it is "Private Investigator — Private Detective" — with one event page among investigations |
+| **Security Consortium SA** | "Protecting Crowds, Venues, and **VIPs**", with an elite tactical division beside it |
+| **Mtunzini Group** | guarding for homes, estates, businesses, retail, hotels, campuses and warehouses; events are one of eight environments, and its investigations line is infidelity checks |
+| **PACRS** | a Boland armed-response firm with a K9 unit; "Event security" and "Crowd management" are two lines in a guarding catalogue |
+| **Phangela Group** | "South Africa's Leading Corporate Security Service" — guarding, SWAT, riot control, VIP protection and armed escort. Events appear only in a client testimonial; it publishes no event product of its own |
+
+**The plain query, run the same day.** If the first sweep's net was too wide, the test of that is the
+plainest query there is. Three were run — `event security company Cape Town`, `event security guards Cape
+Town quote`, `event security Cape Town access control officers` — and four domains were added to
+`candidates-security.txt` (`sjcgroup.co.za`, `grinnellsecurity.co.za`, `edensecurity.co.za`,
+`platinumvipprotection.co.za`), so the whole 29-domain list was re-screened in one background pass.
+`SECURITY-SCREEN.md` now reads **8 viable · 10 already contacted · 11 rejected or unreadable** — and the
+first thing it shows is that the plain query's top organic results are the event-first firms the first pass
+had already found: Evsol, Byers, CP Security, Nzacksi, PI Services, Orion Event, Security Consortium, Pro
+Events, 786 Security and Red Security. The rest of its page is directories (Procompare, Yellosa,
+PartiesAndCelebrations, Bark, Indeed) and armed-response or VIP generalists. **The wide net had not missed
+the market; it had found it and then added guarding houses around it.**
+
+| Added by the plain query | What its own site says | Ruling |
+|---|---|---|
+| **SJC Security** (`sjcgroup.co.za`) | 2 Poort St, Brackenfell — guarding "static, mobile, access control, asset protection, **special events**" beside electronic security, investigations and executive protection | not event-first: a Brackenfell guarding firm with events inside its guarding line. Eight evidence words, so the screen's own `LITTLE SECURITY EVIDENCE` reading was right |
+| **Grinnell Group** (`grinnellsecurity.co.za`) | 150 Longmarket Street, Cape Town — "Security Guards, Contract Cleaners, Housekeeping Services, Hotel Solutions, Landscaping, CCTV and Electronic Installations, and Professional Concierge" | a facility-management group; no event line on any page |
+| **Eden Group** (`edensecurity.co.za`) | one sentence, "25+ Years of Expertise … various sectors of Business and Government", and no address | city unclear, nothing to write to |
+| **Platinum VIP Protection** (`platinumvipprotection.co.za`) | a Cape Town city-centre VIP-protection listing, no event line | the wrong end of the market, and the site would not read (TypeError) |
+
+One row the re-sweep reports as viable is not a new company: `byerssecurity.co.za` comes back because the
+first address on that site is `safety@`, a second mailbox at a firm already briefed at `events@`, the
+events desk its own event page publishes. It is not added.
+
+**What stands.** Four event-first companies carry the section's list — Evsol, Byers Security Solutions, CP
+Security and Orion Event Solutions. The seven others hold the brief, were not recalled, and can be brought
+back with a word. Nothing in this pass was sent or promoted: the rows the screen called ready were
+guarding houses, an installer or out-of-town firms already ruled out above.
 
 ## The import path, since the search cannot run here
 
@@ -416,7 +479,7 @@ guessing domains:
 |---|---|---|
 | 12 Producer | freelance event producer / show caller | "event producer" OR "show producer" freelance Cape Town |
 | 13 Coordinator and dressers | backstage coordinator, dressers | "backstage coordinator" OR "dresser" fashion show Cape Town |
-| 14 Security | event security, guarding | **swept 29 Sep 2026** — see "Section 14" above. event security company Cape Town; show and festival security; crowd control and stewarding; film-set security; PSIRA guarding |
+| 14 Security | event security, guarding | **swept 29 Sep 2026** — see "Section 14" above. First pass: event security company Cape Town; show and festival security; crowd control and stewarding; film-set security; PSIRA guarding. Second pass, after the section was cut back to basic event security: event security company Cape Town; event security guards Cape Town quote; event security Cape Town access control officers |
 | 15a Invitations | invitation designers, printers | invitation designer Cape Town; letterpress Cape Town |
 | 15b Guest list | check-in and RSVP platforms | event registration South Africa; guest list app events |
 | 15c Front of house | event staffing agencies | event staff agency Cape Town; ushers Cape Town |

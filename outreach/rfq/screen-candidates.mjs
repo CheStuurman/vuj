@@ -64,10 +64,12 @@ const TRANSPORT = /\b(coaches?|minibuses?|micro[- ]?buses?|buses?|people[- ]carr
    because every charter site on this list sells tours as well. */
 const NOT_TRANSPORT = /\b(self[- ]drive|car (hire|rental)|rent a car|vehicle (hire|rental)|motorhome|campervan|camper hire)\b/i;
 
-/* what the event security job actually needs — section 14. The brief is access
+/* what the event security job actually needs — section 14. The brief is basic
+   event security: officers on the entrance and backstage for the hours of use.
+   (It was cut back to that on 29 Sep 2026 from the earlier wording — access
    control at the entrance and backstage, two guards minimum through load-in and
-   load-out, guest-list checks with the front of house, and overnight cover for
-   equipment. So the evidence counted is the event and people-and-patrols words
+   load-out, guest-list checks with the front of house and overnight cover for
+   equipment.) So the evidence counted is the event and people-and-patrols words
    such a supplier publishes: events, guarding, officers, access control, crowd
    control or management, stewarding, marshals, backstage, VIP, close protection,
    patrols, a control room, PSiRA. The word "security" alone is deliberately NOT
