@@ -242,6 +242,10 @@ your word, and `npm run check:senders` reads it and prints every send day that d
 §14 went out at 05:36 without your word, and was committed at 05:41 before you were asked: the ledger
 says so, the eleven are not re-mailed, and section 14 is revisited on your instruction.
 
+The unsent §14 names are in `SECURITY-UNSENT.md`: three companies that advertise basic event security
+and have never been mailed — 786 Security, Red Security and United Protection Solutions — each blocked on
+an address the sweep could not read. Nothing there is promoted; they go out on your word or not at all.
+
 A bare `--send` is refused. Only rows whose status is `ready` are mailed — that is back to **three
 sections, three addresses**, since §14 went out on 29 Sep and §09 on 28 Sep (both unconfirmed so far:
 see `../CONFIRMATIONS.md` for what carries your word and what does not): Hero Creative (10),

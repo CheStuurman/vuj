@@ -28,8 +28,9 @@
  *      be gated too — by an explicit confirmation in the request, or by a payment
  *      that has already been verified.
  *   6. It reads outreach/CONFIRMATIONS.md, the only place that says who gave the
- *      word for what, and prints every send day that does not carry it. A log
- *      proves a mail left; it proves nothing about permission, and this script
+ *      word for what, and prints every send day beside it — distinguishing a word
+ *      given before the mail left from a send you have since ruled stays sent. A
+ *      log proves a mail left; it proves nothing about permission, and this script
  *      never reads one as if it did.
  *
  * WHAT IT DELIBERATELY DOES NOT DO
@@ -361,11 +362,12 @@ function sendDays() {
 
 const LEDGER = ledgerRows();
 const LOGS = sendDays();
-let licensed = 0;
-let unlicensed = 0;
+let licensed = 0;   /* a word given before the mail left */
+let leftAsSent = 0; /* left, and you have since ruled that it stays sent */
+let unclaimed = 0;  /* no word for it, before or after */
 
 console.log("\nWhat the logs record — and what a log cannot prove you authorised\n");
-console.log("  ok = your word is on record · !! = recorded, not authorised · ·  = before the rule\n");
+console.log("  ok = on record · !! = no word before it left · ·  = nothing in the ledger\n");
 
 if (!LEDGER.size) {
   failures++;
@@ -381,13 +383,16 @@ for (const log of LOGS) {
     const entry = LEDGER.get(day.label);
     if (entry && /^yes\b/i.test(entry.word)) {
       licensed++;
-      console.log(ok(where + " — your word is on record"));
+      console.log(ok(where + " — a word before it left: " + entry.word));
+    } else if (entry && /^sent\b/i.test(entry.word)) {
+      leftAsSent++;
+      console.log(ok(where + " — " + entry.word));
     } else if (entry && /^no\b/i.test(entry.word)) {
-      unlicensed++;
-      console.log(warn(where + " — NOT AUTHORISED: " + entry.word));
+      unclaimed++;
+      console.log(warn(where + " — no word before it left: " + entry.word));
     } else if (entry) {
-      unlicensed++;
-      console.log(warn(where + " — not confirmed: " + entry.word));
+      unclaimed++;
+      console.log(warn(where + " — no word on record: " + entry.word));
     } else if (day.iso >= RULE_START) {
       failures++;
       console.log(bad(where + " — a send day on or after the rule with no line in the ledger"));
@@ -400,8 +405,9 @@ for (const log of LOGS) {
 console.log("");
 console.log(
   plain(
-    "A log records what left. It is not permission: " + licensed + " send day(s) carry your word, " +
-      unlicensed + " do not."
+    "A log records what left. It is not permission. The send days above: " + licensed +
+      " with a word given beforehand · " + leftAsSent + " sent and left as sent by your ruling · " +
+      unclaimed + " with no word at all."
   )
 );
 

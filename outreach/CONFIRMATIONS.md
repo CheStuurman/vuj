@@ -8,11 +8,18 @@ this file for the licence.
 
 ## The rule, from 29 Sep 2026
 
-Every send day from 29 Sep 2026 must have a line in the ledger below saying whether you gave the word.
-A day on or after that date with **no line** fails `npm run check:senders`. A line that says `no` does
-not fail the check — it is the truth on the record — but nothing here counts it as authorised, and the
-check prints it as unconfirmed on every run. Days before 29 Sep 2026 are listed as they stand: where no
-record was kept, this file says so rather than inventing one.
+Every send day must have a line in the ledger below saying where its word came from. Three values:
+
+- **`yes`** — you said to send it, and the line names the day you said it. Only this authorises a send.
+- **`sent`** — it left, and you have since ruled that it stays sent. A record of your ruling, not of a
+  word given before the mail went out.
+- **`no`** — it left and you did not confirm it. Nothing here counts it as authorised, and the check
+  prints it as unconfirmed on every run.
+
+A send day from 29 Sep 2026 on with **no line at all** fails `npm run check:senders`. Days before that
+date are listed as they stand. On 29 Sep 2026 you ruled on the past — *"leave them as sent"* — so every
+day before 29 Sep reads `sent`, and only §14 reads `no`.
+
 
 ## The ledger
 
@@ -21,13 +28,13 @@ Rows are counted by the check, not typed here, so the ledger cannot drift from t
 
 | Day | What left | Your word |
 |---|---|---|
-| 15 Sep 2026 | wave 3 — production RFQ | none kept — before this ledger |
-| 16 Sep 2026 | wave 3 tail · wave 4 hero/creative · wave 5 runway · first wave-5 corrections | none kept — before this ledger |
-| 17 Sep 2026 | butterfly media scope · stage brief · venue de Arend scope | none kept — before this ledger |
-| 18 Sep 2026 | the last wave-5 corrections | none kept — before this ledger |
-| 23 Sep 2026 | RFQ §03 — a copy to your own mailbox only, no supplier mailed | none kept — before this ledger |
-| 25 Sep 2026 | RFQ §03 stage (4 companies) and §05 lighting (3) | none kept — before this ledger |
-| 28 Sep 2026 | RFQ §09 transport (10 companies) | none kept — I have no record either way |
+| 15 Sep 2026 | wave 3 — production RFQ | sent — left as sent by your ruling, 29 Sep |
+| 16 Sep 2026 | wave 3 tail · wave 4 hero/creative · wave 5 runway · first wave-5 corrections | sent — left as sent by your ruling, 29 Sep |
+| 17 Sep 2026 | butterfly media scope · stage brief · venue de Arend scope | sent — left as sent by your ruling, 29 Sep |
+| 18 Sep 2026 | the last wave-5 corrections | sent — left as sent by your ruling, 29 Sep |
+| 23 Sep 2026 | RFQ §03 — a copy to your own mailbox only, no supplier mailed | sent — left as sent by your ruling, 29 Sep |
+| 25 Sep 2026 | RFQ §03 stage (4 companies) and §05 lighting (3) | sent — left as sent by your ruling, 29 Sep |
+| 28 Sep 2026 | RFQ §09 transport (10 companies) | sent — left as sent by your ruling, 29 Sep |
 | 29 Sep 2026 | RFQ §14 security (11 companies), plus §10 and §14 copies to your own mailbox | **no — you did not confirm it** |
 
 ## 29 Sep 2026 — the send that was not confirmed
@@ -48,8 +55,9 @@ the **claim**, not the log:
 - Wherever the repo names this send — the tracker, this README, §14's own docs — it names it as
   unconfirmed. None of that wording may be tidied into "sent" as if it were cleared.
 
-## What I still owe you
+## Your ruling, 29 Sep 2026
 
-The sends before 29 Sep 2026 carry "none kept" because this ledger did not exist when they went out. I
-have no record of your word for them either way, and I will not write one from memory. Tell me which of
-them lacked it — §09 transport alone, or every send before today — and I will record exactly that.
+Asked which earlier sends to record as unconfirmed, you said: **"leave them as sent."** So every day
+before 29 Sep is recorded that way. That is a ruling on what already left: it does not put a word in the
+record that was not given before the mail went out, and it authorises nothing new. §14 stays flagged,
+because that send is the one this file exists for — one word from you changes it.
