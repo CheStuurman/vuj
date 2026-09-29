@@ -64,11 +64,31 @@ const TRANSPORT = /\b(coaches?|minibuses?|micro[- ]?buses?|buses?|people[- ]carr
    because every charter site on this list sells tours as well. */
 const NOT_TRANSPORT = /\b(self[- ]drive|car (hire|rental)|rent a car|vehicle (hire|rental)|motorhome|campervan|camper hire)\b/i;
 
-/* One screener, three disciplines. The runway build is screened for staging
-   evidence, the runway lighting for lighting evidence and the model transport job
-   for fleet evidence; the city rules, the Brevo history and the report are the
-   same code, because a second copy of this script would only be a second place
-   for those rules to drift. */
+/* what the event security job actually needs — section 14. The brief is access
+   control at the entrance and backstage, two guards minimum through load-in and
+   load-out, guest-list checks with the front of house, and overnight cover for
+   equipment. So the evidence counted is the event and people-and-patrols words
+   such a supplier publishes: events, guarding, officers, access control, crowd
+   control or management, stewarding, marshals, backstage, VIP, close protection,
+   patrols, a control room, PSiRA. The word "security" alone is deliberately NOT
+   counted — every residential armed-response firm publishes it, and counting it
+   would report an alarm company as event evidence. */
+const SECURITY = /\b(events?|guarding|guards?|security officers?|access control|crowd (control|management|safety)|stewards?|stewarding|marshals?|backstage|VIP|close protection|bodyguards?|escorts?|patrols?|control room|PSiRA|perimeter|K9)\b/gi;
+/* An alarm-and-CCTV installer is not a guarding firm — the same class of
+   rejection as the lamp showroom in the lighting screen and the self-drive desk
+   in the transport one. Kept narrow, and it names the install-and-retail wording
+   only: most guarding firms below also wire a driveway, and "CCTV monitoring and
+   installations" on a guarding front page must not rule the guarding out. PACRS
+   is why "vehicle tracking" is not in this list — it is a service line a Boland
+   guarding firm sells beside "Event security", not an installer's identity, and
+   the first sweep flagged a real event supplier on it. */
+const NOT_SECURITY = /\b(alarm (&|and) cctv (installer|installations?)|cctv (&|and) alarm (installer|installations?)|alarm installations?|electric fencing installation|security equipment (sales|shop|supplier)|installation of (alarms?|cctv))\b/i;
+
+/* One screener, four disciplines. The runway build is screened for staging
+   evidence, the runway lighting for lighting evidence, the model transport job
+   for fleet evidence and the event security job for guarding evidence; the city
+   rules, the Brevo history and the report are the same code, because a second
+   copy of this script would only be a second place for those rules to drift. */
 const MODES = {
   staging: {
     list: "candidates.txt", report: "CANDIDATES-SCREEN.md",
@@ -84,6 +104,11 @@ const MODES = {
     list: "candidates-transport.txt", report: "TRANSPORT-SCREEN.md",
     section: "09", subject: "the model transport job",
     evidence: TRANSPORT, off: NOT_TRANSPORT, word: "transport",
+  },
+  security: {
+    list: "candidates-security.txt", report: "SECURITY-SCREEN.md",
+    section: "14", subject: "the event security job",
+    evidence: SECURITY, off: NOT_SECURITY, word: "security",
   },
 };
 const FOR = ((process.argv.slice(2).find((a) => a.startsWith("--for=")) || "--for=staging")

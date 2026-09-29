@@ -287,6 +287,84 @@ Tours & Travel, Rumadili Transport Specialists and Snappy Coach Hire named in
 eight survivors' passenger liability cover, which is the one thing a transfer firm must carry and
 which none of their pages states.
 
+## Section 14 — security: the Cape Town sweep, 29 Sep 2026
+
+Section 14 is the **access-control job** — guards at the entrance and backstage, two minimum through
+load-in and load-out, guest-list checks with the front of house, overnight cover for equipment — so the
+sweep could not ask for residential armed response. It ran through `screen-candidates.mjs --for=security`,
+the fourth mode on the same code: the city rules, the dialling-code table, the Brevo check and the
+"already contacted" grouping are shared with the staging, lighting and transport screens, and only the
+evidence words, the candidate list and the report differ. The evidence counted is the event-and-people
+words such a supplier publishes — events, guarding, officers, access control, crowd control or
+management, stewarding, marshals, backstage, VIP, close protection, patrols, a control room, PSiRA. The
+word "security" alone is deliberately **not** counted, because every alarm company publishes it.
+
+Twenty-five domains came out of Brave Search. Unlike the §09 sweep, this one wrote its report in a
+single pass: it was started in the background, which is what keeps a long sweep alive past the command
+window that killed the 22-domain transport pass. Every site was fetched, its contact pages read for a
+city and an address, and each address asked of Brevo — **no sweep row was already contacted**.
+
+The screen reported **17 viable · 0 already contacted · 8 rejected or unreadable**, and the human pass
+overruled it in both directions: one real event supplier its off-rule had flagged (PACRS, below), and six
+rows whose "viable" verdict rests on guarding evidence alone and not on any event work.
+
+**Eleven companies carry the brief.** Every one has a street address read off its own site, an MX record
+on its mail domain, and a Brevo history that is empty — and all eleven are `ready` in `directory.py`,
+which is what makes them sendable.
+
+| Company | Address | What its own site says | Where it is |
+|---|---|---|---|
+| **Nzacksi Security** | `info@nzacksisecurity.co.za` | "Security Guarding, Access Control, **Event Security**, Armed Response, CCTV, Control Room Monitoring"; its event page names perimeter and backstage security, VIP areas, logistics guarding and crowd management; BEE Level 1, PSIRA accredited | 46 Church Road, Wynberg, Cape Town — 021 797 6105 / 073 756 7769 |
+| **Evsol** | `admin@evsol.co.za` | "event safety, event security, medical services, staffing, permits, guest relations and traffic management"; "PSIRA-accredited event security, access control and crowd management"; selectors and **supervisors** for front of house | Cape Town — 0861 911 211 |
+| **Byers Security Solutions** | `events@byerssecurity.co.za` | "Event Security Guards … events security and access control management for any size event", its own events desk and a "Request an Event Security Quote"; PSIRA nr 1731140; WP Cricket and Cape Town 10s among its events | Cape Town — 021 592 7980 / 0860 18 16 18 |
+| **CP Security (CP Safety & Security)** | `info@cpsecurity.co.za` | "**Cape Town's Leading Events Security Company**", "events of up to 60 000 patrons", access control at galas, large-scale concerts and weddings; 25 years, preferred supplier status | Welgemoed, 7600 Cape Town — 021 913 7282 / 083 777 5403 |
+| **Pro Events Security** | `enquiries@proevents-sa.co.za` | "on-site guards, event security, mobile armed escorts, executive protection"; concerts, sports events, festivals and film sets, with crowd control named | 6 Karoo St, Bellville — 021 425 2170 |
+| **PI Services** | `info@piservices.co.za` | "Event Security & Protection Services … contingency plans for medical emergencies, crowd surges, weather disruptions"; PSIRA 2649830 | 13B Roslyn Street, Springbokpark, 7560 — 081 324 4335 |
+| **Security Consortium SA** | `info@securityconsortium.co.za` | "Event Security in Cape Town: Protecting Crowds, Venues, and VIPs" — CTICC conferences, Cape Town Stadium concerts, Atlantic Seaboard functions; PSIRA-registered, 24/7 dispatch | 48 Range Rd, Blackheath, Cape Town, 7580 — 087 703 5840 |
+| **Orion Event Solutions** | `info@orionevent.co.za` | "a security service provider for **events**, ranging from large scale festivals to small intimate weddings"; on-site teams certified by PSIRA and WHSE | 19 Voortrekker Street, Salt River, 7925 — 083 508 4677 |
+| **Mtunzini Group** | `info@mtunzinigroup.com` | "**Event Security — crowd management**" in its services list beside campus access control; PSiRA 3082701, family-run since 2010; its areas include the **Cape Winelands** | Woodstock, Cape Town — 021 300 4084 |
+| **Phangela Group** | `sales@phangelagroup.co.za` | "adjusting **staffing levels for special events** or responding to emergencies"; South African-owned, BEE-compliant since 2000; corporate guarding, SWAT solutions, training | Cape Town — 021 949 9802 |
+| **PACRS** | `info@pacrs.co.za` | "**Event security**" and "**Crowd Management**" beside armed response and a K9 unit; "founded 26 February 1986 … in response to the demand in the Boland region" | Oosterland Street, Dal Josaphat, Paarl — 0861 000 720 |
+
+**One overrule, and the rule that caused it.** The first pass flagged PACRS `NOT EVENT SECURITY`. The only
+thing that fired was the line *"Vehicle tracking and Recovery"* — a service a Boland guarding firm sells
+beside *"Event security"* and *"Crowd Management"*, not an installer's identity. `NOT_SECURITY` in the
+screen now names install-and-retail wording only (*"Alarm & CCTV Installer"*, *"installation of alarms"*,
+*"security equipment supplier"*) and no longer fires on a guarding company's service list, and the sweep
+was re-run so the report and the ruling agree. **The screen never marks a row `ready`** — an address on a
+page is not a promise that anyone reads that mailbox — so the promotion is a human call, made here for
+the eleven above and for nothing else.
+
+**Held: real, named, and not quotable yet**
+
+| Company | Why it is not in the wave |
+|---|---|
+| **Vetus Schola** (`teamvs.co.za`) | re-swept on 29 Sep: still control-room lines only (`control@` / `paarlcontrol@teamvs.co.za`). MX present; no quoting address |
+| **United Protection Solutions** (`unitedprotection.co.za`) | PSiRA 3266778, "Based in Cape Town", and a services list whose second line is "Event Security — experienced event security officers". Publishes **no address on any page** — a form and a phone, and the phone carries a 015 dialling code. Nothing to write to |
+| **Red Security** (`redsecurity.co.za`) | MX present, and Brave indexes "event and property security to VIP protection and K9", but the site is unreachable from here (TypeError to the screen, empty to curl) and names no city. Unconfirmed |
+| **786 Security** (`786security.com`) | Brave indexes "event security management in Cape Town … controls access points, manages crowd behavior", and Hostinger MX is present, but the site answered **HTTP 500** to the screen and to a second reader. City and address unconfirmed |
+
+**Ruled out, and why**
+
+| Company | Why not |
+|---|---|
+| **KM VIP Protection** (`kmvipprotection.co.za`) | **out of town.** Its own title reads "Security & Close Protection **Johannesburg** \| KM VIP" and its description sells "event security across all 9 provinces". 196 evidence words, all SEO |
+| **Int Protection Services** (`int-protectionservices.com`) | **out of town.** Brave's listing gives a **Midrand HQ** and the contact page repeats it; the Western Cape line is logistics, not events |
+| **ABC Security** (`abcsecurity.co.za`) | an **alarm and CCTV installer**: sales@, service@ and technical@ desks in Stellenbosch, and SAIDSA lists it as "Alarm & CCTV Installer, Alarm & CCTV Monitoring". No guarding of people, no event work |
+| **SAS Security** (`sassecurity.co.za`) | 74 evidence words and no event among them — access control and patrolling for commercial, retail and residential premises. A guarding firm, but it claims no show work |
+| **Lyon Security** (`lyonsecurity.co.za`) | PSIRA 2744547, 24 Gunners Circle, Epping Industria 1 — and a client list of gated communities, schools, retail, transport and hospitality. Nothing in its own services is an event |
+| **Wolf Group** (`wolfgroup.co.za`) | Stellenbosch guarding and cleaning; six evidence words, every one about estates and farms. No event work claimed |
+| **Princeton Security** (`princeton.co.za`) | 21 Montrose Avenue, Claremont, with an armed-response control room; the only "event" strings on its front page belong to a WordPress calendar plugin |
+| **Be Security Smart** (`besecuritysmart.co.za`) | guarding, CCTV, alarms and investigations for homes and businesses. Flagged `NOT EVENT SECURITY` and not overruled |
+| **Secure Rite** (`securerite.co.za`) | Somerset West; "installation of CCTV & alarms" with armed response. An installer |
+| **Vigilant CCTV** (`vigilantcctv.co.za`) | Durbanville; CCTV and alarm installation with a guard desk for homes and estates. An installer |
+
+**What this sweep did not do.** It did not phone anyone, so the four held companies — Vetus Schola,
+United Protection, Red Security and 786 Security — are a phone call each, not an email. It did not check
+the PSiRA grade of the officers any of the eleven would send, which is the one thing an access-control
+brief should carry and which no page states. And it did not test any address: the first mail each company
+receives from Vúj is the brief itself.
+
 ## The import path, since the search cannot run here
 
 ```
@@ -338,7 +416,7 @@ guessing domains:
 |---|---|---|
 | 12 Producer | freelance event producer / show caller | "event producer" OR "show producer" freelance Cape Town |
 | 13 Coordinator and dressers | backstage coordinator, dressers | "backstage coordinator" OR "dresser" fashion show Cape Town |
-| 14 Security | event security, guarding | event security company Cape Town; Vetus Schola is already a candidate |
+| 14 Security | event security, guarding | **swept 29 Sep 2026** — see "Section 14" above. event security company Cape Town; show and festival security; crowd control and stewarding; film-set security; PSIRA guarding |
 | 15a Invitations | invitation designers, printers | invitation designer Cape Town; letterpress Cape Town |
 | 15b Guest list | check-in and RSVP platforms | event registration South Africa; guest list app events |
 | 15c Front of house | event staffing agencies | event staff agency Cape Town; ushers Cape Town |

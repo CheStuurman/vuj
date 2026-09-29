@@ -20,7 +20,7 @@ The **Status** column is read from the senders' own logs under `outreach/`, so i
 | 11 | [Video and post-production](brief-11-video-and-post-production.md) | Aidan (R126,000 verbal) · CCPP · Butterfly | | | | | not sent |
 | 12 | [Producer and show management](brief-12-producer-and-show-management.md) | Freelance event producers · cold search | | | | | not sent |
 | 13 | [Model coordinator and dressers](brief-13-model-coordinator-and-dressers.md) | Freelance coordinators and dressers · cold search | | | | | not sent |
-| 14 | [Security](brief-14-security.md) | Event security companies · the venue's own supplier | | | | | not sent |
+| 14 | [Security](brief-14-security.md) | Event security companies · the venue's own supplier | | | | | sent 29 Sep 2026 · 11 suppliers |
 | 15a | [Invitations and RSVP management](brief-15a-invitations-and-rsvp-management.md) | Invitation designers and printers · cold search | | | | | not sent |
 | 15b | [Guest list and accreditation](brief-15b-guest-list-and-accreditation.md) | Guest-list and check-in platforms · cold search | | | | | not sent |
 | 15c | [Front of house and ushers](brief-15c-front-of-house-and-ushers.md) | Event staffing agencies · cold search | | | | | not sent |

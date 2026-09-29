@@ -1,0 +1,35 @@
+# Section 14 — event security: guarding, access control and stewarding in Cape Town.
+# Swept 29 Sep 2026 from Brave Search (DuckDuckGo and Bing are captcha-walled from
+# here). The job is access control at the entrance and backstage, two guards
+# minimum through load-in and load-out, guest-list checks with the front of house
+# and overnight cover for equipment — so the sweep asked for event security,
+# crowd control, stewarding, show and festival security, film-set security and
+# PSiRA-registered guarding, not residential armed response and not alarm and
+# CCTV installers. Vetus Schola (teamvs.co.za) is already the section's named
+# candidate on a control-room line; it is in this list so the sweep re-reads it.
+# Screened by: node outreach/rfq/screen-candidates.mjs --for=security
+nzacksisecurity.co.za
+evsol.co.za
+byerssecurity.co.za
+cpsecurity.co.za
+proevents-sa.co.za
+piservices.co.za
+786security.com
+securityconsortium.co.za
+orionevent.co.za
+teamvs.co.za
+redsecurity.co.za
+mtunzinigroup.com
+kmvipprotection.co.za
+besecuritysmart.co.za
+wolfgroup.co.za
+securerite.co.za
+pacrs.co.za
+abcsecurity.co.za
+unitedprotection.co.za
+sassecurity.co.za
+vigilantcctv.co.za
+princeton.co.za
+phangelagroup.co.za
+int-protectionservices.com
+lyonsecurity.co.za

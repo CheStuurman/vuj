@@ -217,11 +217,71 @@ RECIPIENTS = [
      "already inside CCPP's runway team (one coordinator, one dresser) — decide before briefing separately"),
 
     # ── 14 Security ───────────────────────────────────────────────────────
+    ("14", "Nzacksi Security", "", "info@nzacksisecurity.co.za", "contacted",
+     "46 Church Road, Wynberg, Cape Town — guarding, access control, event security and a control "
+     "room; BEE Level 1, PSIRA-accredited. Its own event page names perimeter and backstage security, "
+     "VIP areas, logistics guarding and crowd management — the brief's scope, in its own words. "
+     "29 Sep sweep: address read on its own site, MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to info@nzacksisecurity.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Evsol", "", "admin@evsol.co.za", "contacted",
+     "Cape Town — event safety, event security, medical services, staffing, permits, guest relations "
+     "and traffic management; PSIRA-accredited access control and crowd management, with supervisors "
+     "for front of house. 29 Sep sweep: address read on its own site, MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to admin@evsol.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Byers Security Solutions", "", "events@byerssecurity.co.za", "contacted",
+     "Cape Town — event security guards and access-control management for any size event, with a "
+     "published events desk and a \"Request an Event Security Quote\"; PSIRA nr 1731140; WP Cricket "
+     "and Cape Town 10s among its events. events@ is the address on its own event page. BRIEFED 29 Sep 2026: section 14 sent to events@byerssecurity.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "CP Security", "", "info@cpsecurity.co.za", "contacted",
+     "CP Safety & Security, Welgemoed, 7600 Cape Town — \"Cape Town's Leading Events Security "
+     "Company\", events of up to 60 000 patrons, access control at galas, concerts and weddings; "
+     "25 years, preferred supplier status. 021 913 7282. 29 Sep sweep: address read on its own site, "
+     "MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to info@cpsecurity.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Pro Events Security", "", "enquiries@proevents-sa.co.za", "contacted",
+     "6 Karoo St, Bellville — on-site guards, event security, mobile armed escorts and executive "
+     "protection, with crowd control named for concerts, sports events and festivals; film-set "
+     "security too. 021 425 2170. 29 Sep sweep: address read on its own site, MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to enquiries@proevents-sa.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "PI Services", "", "info@piservices.co.za", "contacted",
+     "13B Roslyn Street, Springbokpark, 7560, Cape Town — a PSIRA-registered (2649830) private "
+     "investigation firm whose services list opens with \"Event Security & Protection Services\" and "
+     "names crowd surges, medical emergencies and evacuation plans. 081 324 4335. BRIEFED 29 Sep 2026: section 14 sent to info@piservices.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Security Consortium SA", "", "info@securityconsortium.co.za", "contacted",
+     "48 Range Rd, Blackheath, Cape Town, 7580 — \"Event Security in Cape Town: Protecting Crowds, "
+     "Venues, and VIPs\", with CTICC conferences and Cape Town Stadium concerts named; PSIRA-registered "
+     "with 24/7 dispatch. 087 703 5840. 29 Sep sweep: MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to info@securityconsortium.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Orion Event Solutions", "", "info@orionevent.co.za", "contacted",
+     "19 Voortrekker Street, Salt River, 7925 — \"a security service provider for events, ranging "
+     "from large scale festivals to small intimate weddings\", on-site teams certified by PSIRA and "
+     "WHSE, Somerset West office too. 083 508 4677. An events-first firm, not a guarding house with "
+     "an events page. BRIEFED 29 Sep 2026: section 14 sent to info@orionevent.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Mtunzini Group", "", "info@mtunzinigroup.com", "contacted",
+     "Woodstock, Cape Town — family-run PSiRA-registered guarding (3082701, established 2010) whose "
+     "services list carries \"Event Security — crowd management\" beside campus access control; areas "
+     "include the Cape Winelands. 021 300 4084. 29 Sep sweep: MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to info@mtunzinigroup.com, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "Phangela Group", "", "sales@phangelagroup.co.za", "contacted",
+     "Cape Town — South African-owned, BEE-compliant since 2000; corporate guarding, SWAT solutions, "
+     "consulting and training, and testimonials that name \"adjusting staffing levels for special "
+     "events\". 021 949 9802. 29 Sep sweep: address read on its own site, MX present, Brevo clean. BRIEFED 29 Sep 2026: section 14 sent to sales@phangelagroup.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
+    ("14", "PACRS", "", "info@pacrs.co.za", "contacted",
+     "Oosterland Street, Dal Josaphat, Paarl — founded 1986 for the Boland; its services list carries "
+     "\"Event security\" and \"Crowd Management\" beside armed response and a K9 unit. 0861 000 720. "
+     "The 29 Sep screen first flagged this row NOT EVENT SECURITY on the words \"Vehicle tracking and "
+     "Recovery\"; the off rule was narrowed rather than the company dropped — see SOURCING.md. BRIEFED 29 Sep 2026: section 14 sent to info@pacrs.co.za, logged in outreach/rfq/sent-rfq.jsonl"),
     ("14", "Vetus Schola", "", "", "candidate",
      "Western Cape guarding and close protection — Paarl and SW control rooms, (021) 852 9009. "
-     "Published addresses are control-room lines (control@ / paarlcontrol@teamvs.co.za), not a "
-     "quoting contact: ask for one before this row becomes sendable"),
-    ("14", "", "", "", "none", "no other company named — cold search"),
+     "Re-swept 29 Sep: teamvs.co.za still publishes control-room lines only (control@ / "
+     "paarlcontrol@teamvs.co.za), never a quoting address. Ask for one before this row becomes "
+     "sendable"),
+    ("14", "United Protection Solutions", "", "", "candidate",
+     "PSiRA 3266778, \"Based in Cape Town\", and a services list whose second line is \"Event Security "
+     "— experienced event security officers for...\", 35+ years. Publishes no address on any page it "
+     "answers with: a form and a 015-dialling-code phone number. Nothing to write to yet"),
+    ("14", "Red Security", "", "", "candidate",
+     "redsecurity.co.za carries MX and Brave indexes \"event and property security to VIP protection "
+     "and K9 units\", but the site is unreachable from here — TypeError to the screen, an empty body "
+     "to curl — and no city is readable in what does answer. Unconfirmed, so not sendable"),
+    ("14", "786 Security", "", "", "candidate",
+     "786security.com — Brave indexes \"event security management in Cape Town ... controls access "
+     "points, manages crowd behavior\", and Hostinger MX is present, but the site answered HTTP 500 "
+     "to the screen and to a second reader. City and address unconfirmed"),
 
     # ── 15a–15e guest experience ──────────────────────────────────────────
     ("15a", "", "", "", "none", "invitation designers and printers — cold search"),
