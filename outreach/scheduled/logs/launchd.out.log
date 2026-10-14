@@ -1,5 +1,0 @@
-2026-09-17 09:00:00 SAST | wrapper started (pid 79630, parent 1)
-2026-09-17 09:00:00 SAST | sending the Runway Scope to hendi.s@ccppgroup.com
-2026-09-17 09:00:00 SAST | command: node outreach/send-wave5-correction.mjs --only=ccpp --send --confirm-send --confirm-supplier-send
-2026-09-17 09:00:04 SAST | node exited rc=0
-2026-09-17 09:00:04 SAST | logged 2xx for hendi.s@ccppgroup.com — disabling com.vuj.wave5-correction-9am so it cannot fire again
