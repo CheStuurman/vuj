@@ -1,5 +1,7 @@
 import crypto from "crypto";
 
+import { appUrlFor } from "../app-url";
+
 const merchantId = process.env.PAYFAST_MERCHANT_ID!;
 const merchantKey = process.env.PAYFAST_MERCHANT_KEY!;
 const passphrase = process.env.PAYFAST_PASSPHRASE!;
@@ -27,14 +29,18 @@ export function generatePaymentData(
     merchant_id: merchantId,
     merchant_key: merchantKey,
 
-    return_url:
-       "https://www.vujlabel.com/payment/success",
+    /*
+     * Where PayFast sends the customer back to, where it sends them if they
+     * cancel, and where it posts the ITN. All three follow NEXT_PUBLIC_APP_URL
+     * — see lib/app-url.ts — so a preview deployment or a local run cannot
+     * hand PayFast the live domain and get its own customer redirected to
+     * production after paying.
+     */
+    return_url: appUrlFor("/payment/success"),
 
-    cancel_url:
-       "https://www.vujlabel.com/payment/cancel",
+    cancel_url: appUrlFor("/payment/cancel"),
 
-    notify_url:
-  "https://www.vujlabel.com/api/payfast/notify",
+    notify_url: appUrlFor("/api/payfast/notify"),
 
     // Buyer details
     name_first: payment.customerFirstName,

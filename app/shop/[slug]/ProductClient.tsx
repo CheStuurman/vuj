@@ -1,50 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import { Product } from "../../../lib/services/products";
+import { formatZAR } from "../../../lib/format";
+import SizeGuideTable from "../../../components/SizeGuideTable";
+import { productImageFor } from "../../../lib/product-images";
+import { setLastProductSlug } from "../../../lib/last-product";
 import { useCart } from "../../../context/CartContext";
 import { useTransition } from "@/context/TransitionContext";
 
 import ProductSection from "../../../components/product/ProductSection";
+import ProductInfoPanel from "../../../components/product/ProductInfoPanel";
+import SiteHeader from "../../../components/SiteHeader";
+import {
+  getProductColour,
+  PRODUCT_SIZES,
+} from "../../../lib/product-colours";
 
 interface Props {
-  products: Product[];
-  currentSlug: string;
+  product: Product;
 }
 
-export default function ProductClient({
-  products,
-  currentSlug,
-}: Props) {
-  const { cart, addToCart, openBag } = useCart();
+/*
+ * Available sizes for a product. Kept in sync with the size
+ * buttons rendered by ProductInfoPanel.
+ */
+const SIZES = PRODUCT_SIZES;
+
+/*
+ * One garment per page: /shop/<slug> renders a single gallery and a
+ * single set of details. Moving between pieces happens by going back
+ * to the shop and opening another product, never by scrolling this
+ * page onto a neighbouring one.
+ */
+export default function ProductClient({ product }: Props) {
+  const { addToCart } = useCart();
   const { navigate, hideOverlay } = useTransition();
 
-  const [activeSlug, setActiveSlug] = useState(currentSlug);
   const [selectedSize, setSelectedSize] = useState("");
-  const [productInfoVisible, setProductInfoVisible] =
-    useState(true);
 
-  const previousActiveSlugRef = useRef(currentSlug);
-  const isLandingRef = useRef(false);
+  /*
+   * Whether the mobile size-selection sheet is open.
+   */
+  const [sizeModalOpen, setSizeModalOpen] = useState(false);
 
-  const [displayedProduct, setDisplayedProduct] =
-    useState<Product | undefined>(
-      products.find(
-        (product) => product.slug === currentSlug
-      ) ?? products[0]
-    );
+  /*
+   * The Size Guide drawer. Same shape and the same slide as the size
+   * panel, so opening it from the row beside "Size" behaves like opening
+   * the sizes from Add to Shopping Bag — rather than sending the customer
+   * away to /sizing mid-decision.
+   */
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  /*
+   * Which control opened the sheet: the "Select size" row or the
+   * Add to bag bar. Only the "Select size" entry shows the
+   * "Sizing details" link.
+   */
+  const [sizeModalSource, setSizeModalSource] = useState<
+    "select" | "add"
+  >("select");
 
-  const activeProduct =
-    products.find(
-      (product) => product.slug === activeSlug
-    ) ?? products[0];
+  /*
+   * True once the "Details" accordion has been opened on mobile, which
+   * reveals the fixed add-to-bag bar.
+   *
+   * Starts true because the accordion itself now starts open — the flag
+   * only changes when the customer collapses it.
+   */
+  const [detailsOpened, setDetailsOpened] = useState(true);
+  const [productInView, setProductInView] = useState(true);
+
+  /*
+   * Whether the sticky add-to-bag bar is expanded. When false it
+   * drops down to just its chevron handle.
+   */
+  const [bagBarOpen, setBagBarOpen] = useState(true);
 
 
   /* ================================================== */
@@ -57,409 +89,122 @@ export default function ProductClient({
 
 
   /* ================================================== */
-  /* URL / ACTIVE PRODUCT                               */
+  /* REMEMBER LAST PRODUCT                              */
   /* ================================================== */
 
+  /*
+   * The shop showcase opens on the piece the visitor last looked at,
+   * so note which one this is.
+   */
   useEffect(() => {
-    const product = products.find(
-      (item) => item.slug === currentSlug
-    );
+    setLastProductSlug(product.slug);
+  }, [product.slug]);
 
-    if (!product) return;
 
-    setActiveSlug(currentSlug);
-    setDisplayedProduct(product);
 
-    /*
-     * Lock the scroll detector while we perform the
-     * initial landing.
-     */
-    isLandingRef.current = true;
+  /* ================================================== */
+  /* DETECT THE SIZE BLOCK IN VIEW                      */
+  /* ================================================== */
 
-    const timeout = window.setTimeout(() => {
-      const section =
-        document.getElementById(currentSlug);
+  /*
+   * The add-to-bag bar pops as soon as the size section appears in
+   * the viewport, and collapses once it scrolls out. Falls back to
+   * "shown" when the block is hidden (desktop layout).
+   */
+  useEffect(() => {
+    const update = () => {
+      const sizeBlock = document.getElementById(
+        `${product.slug}-size`
+      );
 
-      if (!section) {
-        isLandingRef.current = false;
+      if (
+        !sizeBlock ||
+        sizeBlock.getBoundingClientRect().height <= 0
+      ) {
+        setProductInView(true);
         return;
       }
 
-      const isMobile =
-        window.innerWidth < 768;
+      const rect = sizeBlock.getBoundingClientRect();
 
-      let targetTop: number;
-
-      if (isMobile) {
-        /*
-         * MOBILE PRODUCT LANDING
-         *
-         * Land the product image just below the
-         * fixed logo / navigation bar.
-         */
-        const mobileHeaderGap = 12;
-
-        targetTop =
-          section.getBoundingClientRect().top +
-          window.scrollY -
-          mobileHeaderGap;
-      } else {
-        /*
-         * DESKTOP PRODUCT LANDING
-         */
-        const logoBlock =
-          section.querySelector(
-            "[data-logo-banner]"
-          ) as HTMLElement | null;
-
-        if (!logoBlock) {
-          isLandingRef.current = false;
-          return;
-        }
-
-        const logoTop =
-          logoBlock.getBoundingClientRect().top +
-          window.scrollY;
-
-        const logoSpacing = 40;
-
-        targetTop =
-          logoTop - logoSpacing;
-      }
-
-      window.scrollTo({
-        top: Math.max(0, targetTop),
-        behavior: "auto",
-      });
-
-      window.setTimeout(() => {
-        isLandingRef.current = false;
-      }, 500);
-    }, 100);
-
-    return () => {
-      window.clearTimeout(timeout);
-      isLandingRef.current = false;
-    };
-  }, [currentSlug, products]);
-
-
-  /* ================================================== */
-  /* DETECT PRODUCT IN VIEW                             */
-  /* ================================================== */
-
-  useEffect(() => {
-    if (!products.length) return;
-
-    const updateActiveProduct = () => {
-      /*
-       * Never let the normal scroll detector override
-       * the product that was just selected from Home
-       * while its initial landing is happening.
-       */
-      if (isLandingRef.current) return;
-
-      const isMobile =
-        window.innerWidth < 768;
-
-      const activationPoint =
-        isMobile ? 120 : 100;
-
-      let nextSlug: string | null = null;
-
-      for (const product of products) {
-        const section =
-          document.getElementById(product.slug);
-
-        if (!section) continue;
-
-        let rect: DOMRect;
-
-        if (isMobile) {
-          /*
-           * MOBILE:
-           * use the real product section.
-           */
-          rect = section.getBoundingClientRect();
-        } else {
-          /*
-           * DESKTOP:
-           * use the logo banner as the activation point.
-           */
-          const logoBlock =
-            section.querySelector(
-              "[data-logo-banner]"
-            ) as HTMLElement | null;
-
-          if (!logoBlock) continue;
-
-          rect =
-            logoBlock.getBoundingClientRect();
-        }
-
-        if (rect.top <= activationPoint) {
-          nextSlug = product.slug;
-        }
-      }
-
-      if (!nextSlug) return;
-
-      setActiveSlug((previousSlug) => {
-        if (previousSlug === nextSlug) {
-          return previousSlug;
-        }
-
-        return nextSlug;
-      });
-
-      const nextPath =
-        `/shop/${nextSlug}`;
-
-      if (
-        window.location.pathname !== nextPath
-      ) {
-        window.history.replaceState(
-          null,
-          "",
-          nextPath
-        );
-      }
-    };
-
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (ticking) return;
-
-      ticking = true;
-
-      requestAnimationFrame(() => {
-        updateActiveProduct();
-        ticking = false;
-      });
-    };
-
-    window.addEventListener(
-      "scroll",
-      handleScroll,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "resize",
-      updateActiveProduct
-    );
-
-    const initialCheck =
-      window.setTimeout(() => {
-        updateActiveProduct();
-      }, 750);
-
-    return () => {
-      window.clearTimeout(initialCheck);
-
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-
-      window.removeEventListener(
-        "resize",
-        updateActiveProduct
+      setProductInView(
+        rect.top < window.innerHeight && rect.bottom > 0
       );
     };
-  }, [products]);
 
+    queueMicrotask(update);
 
-  /* ================================================== */
-  /* PRODUCT INFORMATION FADE                           */
-  /* ================================================== */
+    window.addEventListener("scroll", update, {
+      passive: true,
+    });
 
-  useEffect(() => {
-    if (!activeProduct) return;
-
-    if (
-      displayedProduct?.slug ===
-      activeProduct.slug
-    ) {
-      setProductInfoVisible(true);
-      return;
-    }
-
-    const timeout = window.setTimeout(() => {
-      setDisplayedProduct(activeProduct);
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setProductInfoVisible(true);
-        });
-      });
-    }, 700);
+    window.addEventListener("resize", update);
 
     return () => {
-      window.clearTimeout(timeout);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
-  }, [
-    activeProduct,
-    displayedProduct?.slug,
-    products,
-  ]);
+  }, [product.slug]);
 
 
   /* ================================================== */
-  /* PRODUCT INFORMATION TRANSITION                    */
+  /* Select size / Add to bag                           */
   /* ================================================== */
 
-  useEffect(() => {
-    if (!activeProduct) return;
+  // Selecting a size is an interaction that enables the bar.
+  function selectSize(size: string) {
+    setSelectedSize(size);
+    setDetailsOpened(true);
+    setBagBarOpen(true);
+    setProductInView(true);
+  }
 
-    if (
-      displayedProduct?.slug ===
-      activeProduct.slug
-    ) {
-      previousActiveSlugRef.current =
-        activeSlug;
-
-      return;
-    }
-
-    const oldProductSlug =
-      displayedProduct?.slug;
-
-    const oldIndex = products.findIndex(
-      (product) =>
-        product.slug === oldProductSlug
-    );
-
-    const newIndex = products.findIndex(
-      (product) =>
-        product.slug === activeProduct.slug
-    );
-
-    const scrollingUp =
-      oldIndex !== -1 &&
-      newIndex !== -1 &&
-      newIndex < oldIndex;
-
-    setProductInfoVisible(false);
-
-    if (!scrollingUp) {
-      /*
-       * Scrolling down.
-       */
-      const timeout = setTimeout(() => {
-        setDisplayedProduct(activeProduct);
-
-        requestAnimationFrame(() => {
-          setProductInfoVisible(true);
-        });
-      }, 700);
-
-      previousActiveSlugRef.current =
-        activeSlug;
-
-      return () => clearTimeout(timeout);
-    }
-
-    /*
-     * SCROLLING UP:
-     *
-     * Product information waits for the actual
-     * logo-banner recoil to finish.
-     */
-    let completed = false;
-
-    const showNewProduct = () => {
-      if (completed) return;
-
-      completed = true;
-
-      window.removeEventListener(
-        "vuj-logo-recoil-complete",
-        handleLogoRecoilComplete
-      );
-
-      setDisplayedProduct(activeProduct);
-
-      requestAnimationFrame(() => {
-        setProductInfoVisible(true);
-      });
-    };
-
-    const handleLogoRecoilComplete = (
-      event: Event
-    ) => {
-      const customEvent =
-        event as CustomEvent<{
-          slug?: string;
-        }>;
-
-      if (
-        !oldProductSlug ||
-        customEvent.detail?.slug !==
-          oldProductSlug
-      ) {
-        return;
-      }
-
-      showNewProduct();
-    };
-
-    window.addEventListener(
-      "vuj-logo-recoil-complete",
-      handleLogoRecoilComplete
-    );
-
-    previousActiveSlugRef.current =
-      activeSlug;
-
-    return () => {
-      window.removeEventListener(
-        "vuj-logo-recoil-complete",
-        handleLogoRecoilComplete
-      );
-    };
-  }, [
-    activeProduct,
-    activeSlug,
-    displayedProduct?.slug,
-    products,
-  ]);
-
-
-  /* ================================================== */
-  /* RESET SIZE                                         */
-  /* ================================================== */
-
-  useEffect(() => {
-    setSelectedSize("");
-  }, [activeSlug]);
-
-
-  /* ================================================== */
-  /* ADD TO BAG                                         */
-  /* ================================================== */
-
-  const handleAddToBag = () => {
-    if (!activeProduct) return;
-
+  function handleAddToBag() {
     if (!selectedSize) {
-      alert("Please select a size.");
+      /*
+       * No size yet — slide the size panel in from the right rather than
+       * an alert. The customer asked to buy; give them the control they
+       * are missing, in place.
+       */
+      setSizeModalSource("add");
+      setSizeModalOpen(true);
       return;
     }
 
     addToCart({
-      id: activeProduct.id,
-      slug: activeProduct.slug,
-      name: activeProduct.name,
-      price: activeProduct.price,
-      image: activeProduct.image_url,
+      id: product.id,
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      image: productImageFor(product),
       size: selectedSize,
       quantity: 1,
     });
+  }
 
-    openBag();
-  };
+
+  /* ================================================== */
+  /* MOBILE SIZE SHEET — LOCK PAGE SCROLL               */
+  /* ================================================== */
+
+  useEffect(() => {
+    if (!sizeModalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [sizeModalOpen]);
+
+  function handleDetailsToggle(isOpen: boolean) {
+    if (!isOpen) return;
+
+    setDetailsOpened(true);
+    setBagBarOpen(true);
+    setProductInView(true);
+  }
 
 
   /* ================================================== */
@@ -470,6 +215,7 @@ export default function ProductClient({
     <main
       className="
         pb-[120px]
+
         md:pb-0
       "
     >
@@ -478,554 +224,334 @@ export default function ProductClient({
       {/* HEADER                                             */}
       {/* ================================================== */}
 
-      <header
-        className="
-          fixed
-          left-0
-          top-0
-          z-50
-          w-full
-          box-border
-          px-5
-          pt-5
+      {/*
+       * sticky, not fixed: the bar stays in the document, so when the page
+       * hits its scroll limit the whole window moves together instead of the
+       * content sliding under a bar that stays put.
+       */}
+      <SiteHeader
+        variant="sticky"
+        onHomeClick={()=>navigate("/")}
+        onShopClick={()=>navigate("/shop")}
+      />
 
-          md:px-10
-          md:py-8
-          
-        "
-      >
+
+      {/* ================================================== */}
+      {/* PRODUCT IMAGES + DETAILS                           */}
+      {/* ================================================== */}
+
+      <div className="md:flex md:items-start">
+        <ProductSection product={product} isActive fluid />
+
+        {/* Desktop details — its own column beside the gallery. The page
+            itself no longer scrolls on desktop: the photographs scroll in
+            their column and this one scrolls only if the copy outgrows the
+            screen, so the product stays put while you move through the
+            shots. */}
+        {/* Desktop details — pinned beside the gallery while the page
+            scrolls. The document is the scroller now, so a wheel or
+            trackpad anywhere on the screen moves the photographs behind
+            this column rather than being swallowed by a nested pane. */}
         <div
           className="
-            relative
-            flex
-            w-full
-            items-center
+            hidden
+            md:sticky
+            md:top-[var(--chrome-h)]
+            md:block
+            md:w-1/2
+            md:self-start
+            md:px-14
+            md:pt-6
+            md:pb-10
           "
         >
-
-          {/* ================================================== */}
-          {/* LOGO                                               */}
-          {/* ================================================== */}
-
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            aria-label="Home"
-            className="
-              relative
-              z-10
-              w-[52px]
-              shrink-0
-
-              md:invisible
-            "
-          >
-            <Image
-              src="/logo.png"
-              alt="VÚJ"
-              width={110}
-              height={40}
-              priority
-              className="
-                h-auto
-                w-full
-              "
-            />
-          </button>
-
-
-          {/* ================================================== */}
-          {/* MOBILE NAVIGATION                                  */}
-          {/* ================================================== */}
-
-          <nav
-            className="
-              absolute
-              left-1/2
-              top-1/2
-              flex
-              -translate-x-1/2
-              -translate-y-1/2
-              items-center
-              gap-[28px]
-              whitespace-nowrap
-
-              text-[8px]
-              uppercase
-              tracking-[0.18em]
-
-              md:hidden
-            "
-          >
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-              className="whitespace-nowrap"
-            >
-              HOME
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                navigate("/?view=shop&shopTransition=1")
-              }
-              className="whitespace-nowrap"
-            >
-              SHOP
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate("/contact")}
-              className="whitespace-nowrap"
-            >
-              CONTACT
-            </button>
-          </nav>
-
-
-          {/* ================================================== */}
-          {/* MOBILE BAG                                         */}
-          {/* ================================================== */}
-
-          <button
-            type="button"
-            onClick={openBag}
-            className="
-              ml-auto
-              whitespace-nowrap
-              text-[8px]
-              uppercase
-              tracking-[0.18em]
-
-              md:hidden
-            "
-          >
-            BAG&nbsp;(
-            {String(totalItems).padStart(2, "0")}
-            )
-          </button>
-
-
-          {/* ================================================== */}
-          {/* DESKTOP NAVIGATION                                 */}
-          {/* ================================================== */}
-
-          <nav
-            className="
-              ml-auto
-              hidden
-              items-center
-              gap-16
-              whitespace-nowrap
-
-              text-sm
-              uppercase
-              tracking-[0.25em]
-
-              md:flex
-              md:-translate-y-0
-            "
-          >
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-              className="whitespace-nowrap"
-            >
-              HOME
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                navigate("/?view=shop&shopTransition=1")
-              }
-              className="whitespace-nowrap"
-            >
-              SHOP
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate("/contact")}
-              className="whitespace-nowrap"
-            >
-              CONTACT
-            </button>
-
-            <button
-              type="button"
-              onClick={openBag}
-              className="whitespace-nowrap"
-            >
-              BAG&nbsp;(
-              {String(totalItems).padStart(2, "0")}
-              )
-            </button>
-          </nav>
-
+          <ProductInfoPanel
+            product={product}
+            selectedSize={selectedSize}
+            onSelectSize={selectSize}
+            onAddToBag={handleAddToBag}
+            onDetailsToggle={handleDetailsToggle}
+            onOpenSizeGuide={() => setSizeGuideOpen(true)}
+          />
         </div>
-      </header>
 
-
-      {/* ================================================== */}
-      {/* PRODUCT IMAGES                                     */}
-      {/* ================================================== */}
-
-      {products.map((product) => (
-        <ProductSection
-          key={product.id}
-          product={product}
-          isActive={
-            activeSlug === product.slug
-          }
-        />
-      ))}
-
-
-      {/* ================================================== */}
-      {/* PRODUCT INFORMATION                                */}
-      {/* ================================================== */}
-
-      {displayedProduct && (
+        {/* Mobile product information (below the images) */}
         <div
-          className="
-            fixed
-            left-0
-            right-0
-            bottom-0
-            z-40
-            px-5
-            pt-10
-            pb-5
-
-            bg-gradient-to-t
-            from-white
-            via-white/95
-            to-transparent
-
-            md:top-[300px]
-            md:bottom-auto
-            md:bg-none
-            md:left-[calc(50%+1rem)]
-            md:right-10
-            md:px-0
-            md:pt-4
-            md:pb-20
-            md:-translate-y-0
-          "
+          id={`${product.slug}-info`}
+          className="border-b border-neutral-200 px-5 pt-2 pb-24 md:hidden"
         >
+          <ProductInfoPanel
+            product={product}
+            selectedSize={selectedSize}
+            onSelectSize={selectSize}
+            onAddToBag={handleAddToBag}
+            onDetailsToggle={handleDetailsToggle}
+            onOpenSizeGuide={() => setSizeGuideOpen(true)}
+          />
+        </div>
+      </div>
 
-          <div
-            className={`
-              transition-opacity
-              duration-700
-              ease-in-out
 
-              ${
-                productInfoVisible
-                  ? "opacity-100"
-                  : "opacity-0"
-              }
-            `}
+      {/* STICKY MOBILE ADD-TO-BAG BAR — slides up once "Description" is opened.
+          md:hidden: the panel now carries its own Add to bag button, so on a
+          desktop window this bar would be a second one for the same action. */}
+      <div
+        className={`fixed bottom-0 left-0 right-0 z-50 md:hidden transition-transform duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] pb-[env(safe-area-inset-bottom)] ${
+          detailsOpened && productInView
+            ? "translate-y-0"
+            : "translate-y-full"
+        }`}
+      >
+          {/* CHEVRON — drops the bar down / pulls it back up */}
+          <button
+            type="button"
+            onClick={() => setBagBarOpen((v) => !v)}
+            aria-label={bagBarOpen ? "Minimize bar" : "Expand bar"}
+            className="flex h-9 w-full items-center justify-center border-t border-neutral-200 bg-white"
           >
-
-            {/* ================================================== */}
-            {/* PRODUCT NAME / PRICE / DESCRIPTION                 */}
-            {/* ================================================== */}
-
-            <div
-              className="
-                mt-8
-                md:mt-0
-              "
+            <svg
+              viewBox="0 0 24 24"
+              className={`h-4 w-4 text-black transition-transform duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+                bagBarOpen ? "" : "rotate-180"
+              }`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
 
-              {/* PRODUCT NAME */}
+          {/* BAR BODY — collapses / expands fluidly with the chevron */}
+          <div
+            className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+              bagBarOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="flex items-center justify-between gap-4 bg-white px-5 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[13px]">
+                    {product.name}
+                    {selectedSize ? ` / ${selectedSize}` : ""}
+                  </p>
 
-              <h1
-                className="
-                  mb-3
-                  w-full
-                  text-[20px]
-                  font-normal
-                  leading-[0.95]
-                  tracking-[-0.035em]
-
-                  md:mb-5
-                  md:text-[56px]
-                  md:leading-[0.9]
-                  md:tracking-[-0.045em]
-                  md:translate-y-0
-                "
-              >
-                {displayedProduct.name}
-              </h1>
-
-
-              {/* PRICE */}
-
-              <p
-                className="
-                  mt-3
-                  text-[14px]
-                  leading-none
-
-                  md:mt-5
-                  md:text-lg
-                "
-              >
-                R{" "}
-                {displayedProduct.price.toLocaleString()}
-              </p>
-
-
-              {/* DESCRIPTION */}
-
-              <p
-                className="
-                  mt-3
-                  w-full
-                  max-w-[700px]
-                  text-[11px]
-                  font-normal
-                  leading-[1.45]
-                  tracking-[-0.01em]
-                  text-gray-600
-
-                  md:mt-5
-                  md:text-sm
-                  md:leading-6
-                "
-              >
-                {displayedProduct.description}
-              </p>
-
-
-              {/* ================================================== */}
-              {/* DESKTOP SIZE + ADD TO BAG                         */}
-              {/* ================================================== */}
-
-              <div
-                className="
-                  mt-5
-                  hidden
-                  md:block
-                "
-              >
-
-                {/* SIZE LABEL */}
-
-                <h3
-                  className="
-                    mb-1
-                    text-[9px]
-                    uppercase
-                    tracking-[0.2em]
-                  "
-                >
-                  SIZE
-                </h3>
-
-
-                {/* SIZE BUTTONS */}
-
-                <div
-                  className="
-                    flex
-                    w-full
-                    items-center
-                    gap-4
-                  "
-                >
-
-                  <div
-                    className="
-                      flex
-                      shrink-0
-                      gap-4
-                    "
-                  >
-
-                    {["6", "8", "10", "12"].map(
-                      (size) => (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() =>
-                            setSelectedSize(size)
-                          }
-                          className={`
-                            flex
-                            h-14
-                            w-14
-                            shrink-0
-                            items-center
-                            justify-center
-                            border
-                            border-black
-                            text-sm
-                            leading-none
-
-                            ${
-                              selectedSize === size
-                                ? "bg-black text-white"
-                                : "bg-white text-black"
-                            }
-                          `}
-                        >
-                          {size}
-                        </button>
-                      )
-                    )}
-
-                  </div>
-
+                  <p className="text-[13px] font-medium">
+                    {formatZAR(product.price)}
+                  </p>
                 </div>
 
-
-                {/* ADD TO BAG */}
-
+                {/* Add to bag — opens the size sheet if no size, otherwise adds */}
                 <button
                   type="button"
-                  onClick={handleAddToBag}
-                  className="
-                    mt-3
-                    flex
-                    h-auto
-                    w-full
-                    items-center
-                    justify-center
-                    bg-black
-                    px-4
-                    py-5
-                    text-sm
-                    uppercase
-                    tracking-[0.22em]
-                    text-white
-                  "
+                  onClick={() => {
+                    if (selectedSize) {
+                      handleAddToBag();
+                    } else {
+                      setSizeModalSource("add");
+                      setSizeModalOpen(true);
+                    }
+                  }}
+                  className="shrink-0 bg-black px-6 py-3.5 text-[13px] text-white transition hover:bg-neutral-800"
                 >
-                  ADD TO BAG
+                  Add to Shopping Bag
                 </button>
-
               </div>
-
-
-              {/* ================================================== */}
-              {/* MOBILE SIZE + ADD TO BAG                          */}
-              {/* ================================================== */}
-
-              <div
-                className="
-                  mt-5
-                  w-full
-                  md:hidden
-                "
-              >
-
-                {/* SIZE LABEL */}
-
-                <h3
-                  className="
-                    mb-1
-                    text-[9px]
-                    uppercase
-                    tracking-[0.2em]
-                  "
-                >
-                  SIZE
-                </h3>
-
-
-                <div
-                  className="
-                    flex
-                    w-full
-                    items-center
-                    gap-2
-                  "
-                >
-
-                  {/* SIZE BUTTONS */}
-
-                  <div
-                    className="
-                      flex
-                      shrink-0
-                      gap-2
-                    "
-                  >
-
-                    {["6", "8", "10", "12"].map(
-                      (size) => (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() =>
-                            setSelectedSize(size)
-                          }
-                          className={`
-                            flex
-                            h-[42px]
-                            w-[42px]
-                            shrink-0
-                            items-center
-                            justify-center
-                            border
-                            border-black
-                            text-[12px]
-                            leading-none
-
-                            ${
-                              selectedSize === size
-                                ? "bg-black text-white"
-                                : "bg-white text-black"
-                            }
-                          `}
-                        >
-                          {size}
-                        </button>
-                      )
-                    )}
-
-                  </div>
-
-
-                  {/* MOBILE ADD TO BAG */}
-
-                  <button
-                    type="button"
-                    onClick={handleAddToBag}
-                    className="
-                      flex
-                      h-[42px]
-                      min-w-0
-                      flex-1
-                      items-center
-                      justify-center
-                      bg-black
-                      px-3
-                      text-[9px]
-                      uppercase
-                      tracking-[0.18em]
-                      text-white
-                    "
-                  >
-                    ADD TO BAG
-                  </button>
-
-                </div>
-
-              </div>
-
             </div>
+          </div>
+        </div>
 
+
+
+
+      {/* ================================================== */}
+      {/* SIZE GUIDE — the same drawer, opening from the right. */}
+      <div
+        className={`pointer-events-none fixed inset-0 z-50 flex justify-end ${
+          sizeGuideOpen ? "" : "invisible"
+        }`}
+      >
+        <div
+          onClick={() => setSizeGuideOpen(false)}
+          className={`absolute inset-0 bg-black/40 transition-opacity duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+            sizeGuideOpen
+              ? "pointer-events-auto opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
+          aria-hidden="true"
+        />
+
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Size guide"
+          className={`pointer-events-auto relative flex h-full w-[86vw] max-w-[420px] flex-col bg-white transition-transform duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+            sizeGuideOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="flex items-center justify-between px-5 pt-4">
+            <h2 className="text-[13px]">Size Guide</h2>
+
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setSizeGuideOpen(false)}
+              className="flex h-8 w-8 items-center justify-center text-black transition-opacity hover:opacity-60"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </div>
 
+          <div className="flex-1 overflow-y-auto px-5 pb-8 pt-4">
+            <SizeGuideTable />
+          </div>
         </div>
-      )}
+      </div>
+
+      {/* SIZE SELECTION — slides in from the right          */}
+      {/* ================================================== */}
+
+      <div
+        className={`pointer-events-none fixed inset-0 z-50 flex justify-end ${
+          sizeModalOpen ? "" : "invisible"
+        }`}
+      >
+          {/* BACKDROP */}
+          <div
+            onClick={() => setSizeModalOpen(false)}
+            className={`absolute inset-0 bg-black/40 transition-opacity duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+              sizeModalOpen
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+            aria-hidden="true"
+          />
+
+          {/* PANEL — full height, docked to the right edge, sliding in */}
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Select a size"
+            className={`pointer-events-auto relative flex h-full w-[86vw] max-w-[420px] flex-col bg-white transition-transform duration-500 ease-[cubic-bezier(0.32, 0.72, 0, 1)] ${
+              sizeModalOpen ? "translate-x-0" : "translate-x-full"
+            }`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            {/* CLOSE — the panel has no minimize state now, so this just
+                dismisses it */}
+            <div className="flex items-center justify-end px-5 pt-4">
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={() => setSizeModalOpen(false)}
+                className="flex h-8 w-8 items-center justify-center text-black transition-opacity hover:opacity-60"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            {/* CONTENT */}
+            <div className="flex-1 overflow-y-auto px-5 pb-8">
+
+            <p className="text-center text-[13px] text-neutral-500">
+              {product.name}
+            </p>
+
+            <p className="mt-1 text-center text-[13px] text-neutral-500">
+              Colour {getProductColour(product.slug).name}
+            </p>
+
+            <h3 className="mt-1 text-center text-[13px] font-normal">
+              Select a size
+            </h3>
+
+            {/* SIZE GRID */}
+            <div className="mt-5 grid grid-cols-6 gap-2">
+              {SIZES.map((size) => {
+                const isSelected = selectedSize === size;
+
+                return (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => selectSize(size)}
+                    className={`
+                      flex
+                      h-11
+                      items-center
+                      justify-center
+                      rounded-md
+                      border
+                      text-[13px]
+                      leading-none
+                      transition
+
+                      ${
+                        isSelected
+                          ? "border-black bg-black text-white"
+                          : "border-black bg-white text-black"
+                      }
+                    `}
+                  >
+                    {size}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Sizing DETAILS — only when opened from the "Select size" row */}
+            {sizeModalSource === "select" && (
+              <button
+                type="button"
+                onClick={() => navigate("/sizing")}
+                className="mx-auto mt-4 block text-[13px] text-black underline underline-offset-4 transition hover:text-neutral-600"
+              >
+                Sizing details
+              </button>
+            )}
+
+            {/* CONFIRM */}
+            <button
+              type="button"
+              onClick={() => {
+                if (!selectedSize) return;
+                setSizeModalOpen(false);
+                handleAddToBag();
+              }}
+              disabled={!selectedSize}
+              className="mt-6 w-full bg-black px-4 py-3.5 text-[13px] text-white transition hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50"
+            >
+              {selectedSize ? "Add to Shopping Bag" : "Select size"}
+            </button>
+            </div>
+          </div>
+        </div>
 
     </main>
   );
 }
+

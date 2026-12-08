@@ -36,6 +36,40 @@ yarn-error.log*
 # vercel
 .vercel
 
+# the plan and the supplier outreach are the business, not the website —
+# they stay on this machine. They were tracked until 14 Oct 2026, and
+# origin (github.com/CheStuurman/vuj) is public, so a push of the branch
+# would have published the funding request, the loan breakdown and every
+# supplier's address.
+/plan
+/outreach
+
+# the raw camera originals sit in public/extra/. Nothing references them —
+# the site serves the copies at public/ root and inside the per-garment
+# folders — and `git add -A` would have put 228MB of 45-megapixel JPEGs
+# into the repo and every deployment.
+/public/extra
+
+# an archive of the old home components, kept on disk for reference
+/components/home.zip
+
+# what the garments cost to make. public/ is served to anyone who asks for
+# a path, so the supplier's invoice, his quotation and the seamstress's
+# costing sheet were one `git add -A` away from a public repo and from
+# being downloadable from the live site. They stay on this machine.
+/public/Off Shoulder Dress/*.pdf
+/public/Off Shoulder Dress/*.html
+/public/Off Shoulder Dress/seamstress-sheet/
+
+# the untouched camera originals sitting beside their web copies — 45-megapixel
+# files the site never references. Only the paths the code names are served.
+/public/Waist Cut Out Dress/new/
+
+# supabase CLI's local link state — the project ref and org id of this
+# machine's link, which the deployment neither needs nor should carry
+/supabase/.temp
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+

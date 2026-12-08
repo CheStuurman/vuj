@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+import { formatZAR } from "../format";
+
 interface BrevoRecipient {
   email: string;
   name?: string;
@@ -29,6 +31,14 @@ function escapeHtml(value: unknown) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+/**
+ * A price inside the HTML body, with the "R" kept on the same line as the
+ * figure so the amount never wraps away from its symbol.
+ */
+function formatZARHtml(amount: number) {
+  return formatZAR(amount).replace(" ", "&nbsp;");
 }
 
 export async function sendOrderConfirmationEmail(
@@ -60,20 +70,15 @@ export async function sendOrderConfirmationEmail(
       const price = Number(item.price ?? 0);
 
       return `
-        <tr>
-          <td style="padding:12px 0;border-bottom:1px solid #e5e5e5;">
-            ${productName}
-          </td>
-          <td style="padding:12px 0;border-bottom:1px solid #e5e5e5;text-align:center;">
-            ${size}
-          </td>
-          <td style="padding:12px 0;border-bottom:1px solid #e5e5e5;text-align:center;">
-            ${quantity}
-          </td>
-          <td style="padding:12px 0;border-bottom:1px solid #e5e5e5;text-align:right;">
-            R ${price.toLocaleString("en-ZA")}
-          </td>
-        </tr>
+        <div style="margin-bottom:24px;">
+          <div style="font-size:14px;color:#111111;">${productName}</div>
+          <div style="font-size:12px;color:#999999;margin-top:3px;">
+            Size&nbsp;${size}&nbsp;&nbsp;&middot;&nbsp;&nbsp;Qty&nbsp;${quantity}
+          </div>
+          <div style="font-size:14px;color:#111111;margin-top:4px;">
+            ${formatZARHtml(price)}
+          </div>
+        </div>
       `;
     })
     .join("");
@@ -83,67 +88,225 @@ export async function sendOrderConfirmationEmail(
   const logoPath = path.join(
     process.cwd(),
     "public",
-    "logo-email.jpg"
+    "logo-email.png"
   );
   const logoBase64 = readFileSync(logoPath).toString("base64");
 
+  // The inline-image CID must match the attachment
+  // name exactly for Gmail/Outlook to resolve it.
+  const logoCid = "vuj-logo.png";
+
   const htmlContent = `
     <!doctype html>
-    <html>
-      <body style="margin:0;padding:0;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;">
-        <div style="max-width:620px;margin:0 auto;padding:48px 24px;">
-          <div style="text-align:center;margin-bottom:48px;">
-            <img
-              src="cid:vuj-logo"
-              alt="VÚJ"
-              width="180"
-              style="display:block;width:180px;height:auto;margin:0 auto;border:0;"
-            />
-          </div>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light only" />
+        <title>VÚJ — Order Confirmation</title>
+        <style>
+          /* Keep the email light even in dark-mode clients */
+          :root {
+            color-scheme: light;
+          }
 
-          <h1 style="font-size:28px;font-weight:400;margin:0 0 24px;">
-            Thank you for your order.
-          </h1>
+          /* Gmail dark-mode overrides */
+          [data-ogsc] body,
+          [data-ogsc] body *,
+          [data-ogsb] body,
+          [data-ogsb] body * {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+            border-color: #e5e5e5 !important;
+          }
+          [data-ogsc] img,
+          [data-ogsb] img {
+            filter: none !important;
+          }
 
-          <p style="font-size:15px;line-height:1.7;margin:0 0 12px;">
-            Hi ${escapeHtml(firstName)},
-          </p>
+          @media (prefers-color-scheme: dark) {
+            body,
+            .email-body,
+            .email-container,
+            .email-header,
+            .email-content,
+            .email-footer {
+              background-color: #ffffff !important;
+              color: #111111 !important;
+            }
+            img {
+              filter: none !important;
+            }
+          }
+        </style>
+      </head>
+      <body
+        style="
+          margin:0;
+          padding:0;
+          background-color:#ffffff;
+          color:#111111;
+          font-family:Arial,Helvetica,sans-serif;
+        "
+      >
+        <table
+          role="presentation"
+          width="100%"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          class="email-body"
+          bgcolor="#ffffff"
+          style="background-color:#ffffff;"
+        >
+          <tr>
+            <td align="center" style="padding:0;">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                class="email-container"
+                bgcolor="#ffffff"
+                style="max-width:620px;width:100%;background-color:#ffffff;"
+              >
 
-          <p style="font-size:15px;line-height:1.7;margin:0 0 32px;">
-            We've received your order and your payment has been confirmed.
-          </p>
+                <!-- ===================== -->
+                <!-- HEADER — WHITE BAND -->
+                <!-- ===================== -->
+                <tr>
+                  <td
+                    align="center"
+                    bgcolor="#ffffff"
+                    class="email-header"
+                    style="
+                      background-color:#ffffff;
+                      padding:56px 24px 40px;
+                    "
+                  >
+                    <img
+                      src="cid:${logoCid}"
+                      alt="VÚJ"
+                      width="200"
+                      height="161"
+                      style="
+                        display:block;
+                        width:200px;
+                        height:161px;
+                        border:0;
+                        outline:none;
+                        text-decoration:none;
+                      "
+                    />
+                  </td>
+                </tr>
 
-          <div style="font-size:14px;margin-bottom:32px;">
-            <strong>Order #${escapeHtml(order.id)}</strong>
-          </div>
+                <!-- ===================== -->
+                <!-- CONTENT                -->
+                <!-- ===================== -->
+                <tr>
+                  <td
+                    align="left"
+                    bgcolor="#ffffff"
+                    class="email-content"
+                    style="
+                      background-color:#ffffff;
+                      padding:8px 48px 0;
+                      font-size:15px;
+                      line-height:1.7;
+                      color:#111111;
+                    "
+                  >
+                    <h1 style="font-size:28px;font-weight:400;margin:0 0 24px;color:#111111;">
+                      Thank you for your order.
+                    </h1>
 
-          <table style="width:100%;border-collapse:collapse;font-size:14px;">
-            <thead>
-              <tr>
-                <th style="padding:0 0 12px;text-align:left;font-weight:400;">Item</th>
-                <th style="padding:0 0 12px;text-align:center;font-weight:400;">Size</th>
-                <th style="padding:0 0 12px;text-align:center;font-weight:400;">Qty</th>
-                <th style="padding:0 0 12px;text-align:right;font-weight:400;">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${itemRows}
-            </tbody>
-          </table>
+                    <p style="margin:0 0 12px;">
+                      Hi ${escapeHtml(firstName)},
+                    </p>
 
-          <div style="text-align:right;margin-top:24px;font-size:16px;">
-            <strong>Total&nbsp;&nbsp; R ${subtotal.toLocaleString("en-ZA")}</strong>
-          </div>
+                    <p style="margin:0 0 32px;">
+                      We've received your order and your payment has been confirmed.
+                    </p>
 
-          <p style="font-size:14px;line-height:1.7;margin:40px 0 0;">
-            We'll be in touch with further order updates.
-          </p>
+                    <div style="font-size:14px;margin-bottom:32px;">
+                      <strong>Order #${escapeHtml(order.id)}</strong>
+                    </div>
+                  </td>
+                </tr>
 
-          <div style="margin-top:56px;padding-top:24px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.6;">
-            <strong>VÚJ</strong><br />
-            Exclusively made in Cape Town.
-          </div>
-        </div>
+                <!-- ORDER ITEMS -->
+                <tr>
+                  <td
+                    align="left"
+                    bgcolor="#ffffff"
+                    style="
+                      background-color:#ffffff;
+                      padding:0 48px;
+                      font-size:14px;
+                      color:#111111;
+                    "
+                  >
+                    <table
+                      role="presentation"
+                      width="100%"
+                      cellpadding="0"
+                      cellspacing="0"
+                      border="0"
+                      style="width:100%;border-collapse:collapse;"
+                    >
+                      <thead>
+                        <tr>
+                          <th style="padding:0 0 12px;text-align:left;font-weight:400;color:#111111;">Item</th>
+                          <th style="padding:0 0 12px;text-align:center;font-weight:400;color:#111111;">Size</th>
+                          <th style="padding:0 0 12px;text-align:center;font-weight:400;color:#111111;">Qty</th>
+                          <th style="padding:0 0 12px;text-align:right;font-weight:400;color:#111111;">Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${itemRows}
+                      </tbody>
+                    </table>
+
+                    <div style="text-align:right;margin-top:24px;font-size:16px;color:#111111;">
+                      <strong>Total&nbsp;&nbsp; ${formatZARHtml(subtotal)}</strong>
+                    </div>
+
+                    <p style="font-size:14px;line-height:1.7;margin:40px 0 0;color:#111111;">
+                      We'll be in touch with further order updates.
+                    </p>
+                  </td>
+                </tr>
+
+                <!-- ===================== -->
+                <!-- FOOTER                -->
+                <!-- ===================== -->
+                <tr>
+                  <td
+                    align="left"
+                    bgcolor="#ffffff"
+                    class="email-footer"
+                    style="
+                      background-color:#ffffff;
+                      padding:48px 48px 56px;
+                      font-size:12px;
+                      line-height:1.6;
+                      color:#777777;
+                    "
+                  >
+                    <div style="border-top:1px solid #e5e5e5;padding-top:24px;">
+                      <strong style="color:#111111;">VÚJ</strong><br />
+                      Exclusively made in Cape Town.
+                    </div>
+                  </td>
+                </tr>
+
+              </table>
+            </td>
+          </tr>
+        </table>
       </body>
     </html>
   `;
@@ -157,10 +320,10 @@ export async function sendOrderConfirmationEmail(
     `Order #${order.id}`,
     "",
     ...items.map((item) =>
-      `${item.product_name ?? "Item"} — Size ${item.size ?? "—"} — Qty ${item.quantity ?? 0} — R ${Number(item.price ?? 0).toLocaleString("en-ZA")}`
+      `${item.product_name ?? "Item"} — Size ${item.size ?? "—"} — Qty ${item.quantity ?? 0} — ${formatZAR(Number(item.price ?? 0))}`
     ),
     "",
-    `Total: R ${subtotal.toLocaleString("en-ZA")}`,
+    `Total: ${formatZAR(subtotal)}`,
     "",
     "We'll be in touch with further order updates.",
     "",
@@ -197,9 +360,9 @@ export async function sendOrderConfirmationEmail(
         textContent,
         attachment: [
           {
-            name: "vuj-logo.jpg",
+            name: logoCid,
             content: logoBase64,
-            cid: "vuj-logo",
+            cid: logoCid,
           },
         ],
         tags: ["order-confirmation"],

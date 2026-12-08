@@ -16,7 +16,7 @@ export default function PaymentCancelPage() {
 
         <Link
           href="/checkout"
-          className="inline-block bg-black px-10 py-4 uppercase tracking-[0.2em] text-white transition hover:bg-neutral-800"
+          className="inline-block bg-black px-10 py-4 text-white transition hover:bg-neutral-800"
         >
           Return to Checkout
         </Link>

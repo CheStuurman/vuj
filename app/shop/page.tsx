@@ -1,0 +1,342 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { useTransition } from "../../context/TransitionContext";
+import ProductGrid from "../../components/shop/ProductGrid";
+import SiteFooter from "../../components/SiteFooter";
+import SiteHeader from "../../components/SiteHeader";
+import {
+  CatalogUnavailable,
+  EmptyCollection,
+} from "../../components/product/CatalogueStates";
+import { getProducts, Product } from "../../lib/services/products";
+import { setLastProductSlug } from "../../lib/last-product";
+
+
+/* ================================================== */
+/* Shop LANDING                                        */
+/* ================================================== */
+
+/*
+ * /shop — the collection. The padded grid of cards comes first, closed by
+ * the campaign frame, and the Latest Arrivals showcase sits under it at
+ * the bottom of the page.
+ *
+ * This page loads the catalogue for the grid; LatestArrivals fetches it
+ * again for its own showcase rather than being handed the rows, because
+ * the block owns its size selection and add-to-bag state and is written
+ * to stand on its own. Both requests are tiny and run concurrently.
+ *
+ * Failure and empty states come from CatalogueStates so a shop that
+ * cannot read its data still explains itself rather than rendering
+ * nothing at all.
+ *
+ * Shop always opens this page at the top, and clicking Shop while
+ * already here leaves the scroll position exactly where it is.
+ */
+
+
+export default function ShopPage() {
+  const { navigate, hideOverlay } = useTransition();
+
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  /*
+   * True when the catalogue could not be read, so the shop can say so
+   * instead of rendering nothing. catalogRetrying only labels the
+   * retry button while a retry is in flight.
+   */
+  const [catalogError, setCatalogError] = useState(false);
+  const [catalogRetrying, setCatalogRetrying] = useState(false);
+
+
+  /*
+   * The shop page is the only scroller left in the site (Home is a
+   * single campaign frame), so its scrollbar always wears the deeper
+   * "shop" treatment defined in globals.css — no latch needed.
+   */
+
+  const loadCatalog = useCallback(async () => {
+    try {
+      const result = await getProducts();
+
+      if (result.ok) {
+        setProducts(result.products);
+        setCatalogError(false);
+      } else {
+
+        /*
+         * Keep the shop's unavailable state on screen rather than
+         * rendering an empty shop that looks like an empty brand.
+         */
+
+        setCatalogError(true);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCatalog();
+  }, [loadCatalog]);
+
+  /*
+   * Retry the catalogue from the shop's unavailable state, so a blip —
+   * or a project that has just been resumed — can be recovered without
+   * a full page reload.
+   */
+  async function retryCatalog() {
+    setCatalogRetrying(true);
+
+    await loadCatalog();
+
+    setCatalogRetrying(false);
+  }
+
+  /* ================================================== */
+  /* LOAD / REVEAL Shop                                 */
+  /* ================================================== */
+
+  useEffect(() => {
+    if (loading) {
+      return;
+    }
+
+    /*
+     * The shop is always entered through the opaque transition overlay,
+     * so a catalogue that could not be read still has to reveal the
+     * page: returning early here left the site behind a blank white
+     * screen whenever the products never arrived. Deferred for the same
+     * reason as the scrollbar above.
+     */
+    if (!products.length) {
+      queueMicrotask(() => {
+        hideOverlay();
+      });
+
+      return;
+    }
+
+    let cancelled = false;
+
+    async function revealShop() {
+
+      /*
+       * Wait until ProductGrid has rendered.
+       */
+
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            resolve();
+          });
+        });
+      });
+
+      if (cancelled) return;
+
+
+      /*
+       * Wait for the rendered images to decode.
+       */
+
+      const images = Array.from(
+        document.querySelectorAll(
+          "main [data-hero] img"
+        )
+      ) as HTMLImageElement[];
+
+      await Promise.all(
+        images.map(async (image) => {
+
+          if (image.complete) {
+            try {
+              await image.decode();
+            } catch {
+              // Ignore decode errors.
+            }
+
+            return;
+          }
+
+          await new Promise<void>((resolve) => {
+
+            image.addEventListener(
+              "load",
+              () => resolve(),
+              { once: true }
+            );
+
+            image.addEventListener(
+              "error",
+              () => resolve(),
+              { once: true }
+            );
+
+          });
+        })
+      );
+
+      if (cancelled) return;
+
+
+      /*
+       * Shop always opens at the top of the collection. There is no
+       * auto-scroll any more: clicking Shop must land on the shop and
+       * stay exactly where it landed.
+       */
+
+      if (mainRef.current) {
+        mainRef.current.scrollTop = 0;
+      }
+
+
+      /* ================================================== */
+      /* REVEAL Shop                                        */
+      /* ================================================== */
+
+      requestAnimationFrame(() => {
+
+        if (cancelled) return;
+
+        hideOverlay();
+
+      });
+
+    }
+
+    revealShop();
+
+    return () => {
+      cancelled = true;
+    };
+
+  }, [loading, products.length, hideOverlay]);
+
+
+  /* ================================================== */
+  /* PRODUCT CLICK                                       */
+  /* ================================================== */
+
+  function handleProductClick(
+    slug: string
+  ) {
+    setLastProductSlug(slug);
+    navigate(`/shop/${slug}`);
+  }
+
+
+  /*
+   * SS27 is one piece: the Off Shoulder Cut Out Dress. The grid renders that
+   * and nothing else, so the season reads as a season rather than as a
+   * catalogue with a stray card on it — the AW27 gown is not part of SS27 and
+   * lives on its own page at /aw27.
+   *
+   * To show the whole catalogue on this page again, delete this filter, pass
+   * `products` to ProductGrid below, and uncomment <LatestArrivals /> at the
+   * bottom of <main>.
+   */
+  const ss27Products = products.filter(
+    (product) => product.slug === "asymmetric-cut-out-dress"
+  );
+
+
+  /* ================================================== */
+  /* RENDER                                              */
+  /* ================================================== */
+
+  return (
+    <main
+      ref={mainRef}
+      data-scroller
+      className="
+        relative
+        h-screen
+        overflow-y-auto
+        pt-[var(--chrome-h)]
+        bg-white
+      "
+    >
+
+      {/* ================================================== */}
+      {/* HEADER                                             */}
+      {/* ================================================== */}
+
+      <SiteHeader
+        onHomeClick={() => navigate("/")}
+        /*
+         * Shop is already the current page. Its nav entry is a no-op so
+         * clicking it neither scrolls the collection nor re-enters the
+         * route — the page stays exactly where it is.
+         */
+        onShopClick={() => {}}
+      />
+
+      {/*
+        The collection is a padded grid of cards rather than the
+        full-screen panels this page used to stack — see ProductGrid for
+        why. The header keeps its white band and the grid clears it via
+        the scroller's pt-20.
+      */}
+
+
+      {/* ================================================== */}
+      {/* COLLECTION GRID                                   */}
+      {/* ================================================== */}
+
+      {loading ? (
+
+        <section
+          aria-hidden="true"
+          className="
+            h-[100dvh]
+            bg-white
+          "
+        />
+
+      ) : (
+
+        <ProductGrid
+          products={ss27Products}
+          onProductClick={
+            handleProductClick
+          }
+        />
+
+      )}
+
+      {catalogError && (
+        <CatalogUnavailable
+          retrying={catalogRetrying}
+          onRetry={retryCatalog}
+        />
+      )}
+
+      {!catalogError && !loading && products.length === 0 && (
+        <EmptyCollection />
+      )}
+
+      {/* The campaign frame that used to close this page in a section of
+          its own now lives inside ProductGrid, where it fills the empty
+          cells under the first two columns of the final row rather than
+          sitting below them. See CAMPAIGN_IMAGE there. */}
+
+      {/*
+       * LATEST ARRIVALS — normally the last block on this page. Parked while
+       * SS27 is a one-piece grid: it fetches the whole catalogue itself and
+       * would print the other garments under a season that does not hold
+       * them. To restore: re-import LatestArrivals from
+       * ../../components/product/LatestArrivals and uncomment below.
+       */}
+      {/* <LatestArrivals /> */}
+
+      <SiteFooter />
+
+    </main>
+  );
+}

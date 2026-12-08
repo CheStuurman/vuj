@@ -4,9 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useRef,
-  useState,
   ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -20,7 +17,21 @@ interface TransitionContextType {
 const TransitionContext =
   createContext<TransitionContextType | null>(null);
 
-const TRANSITION_DURATION = 450;
+/*
+ * Navigation, without the fade.
+ *
+ * This used to be a page-to-page fade: navigate() raised a white sheet,
+ * waited 450ms for it to reach full opacity, pushed the route, and the
+ * arriving page lowered the sheet once its photographs had decoded. The fade
+ * is gone and the route changes on the click, so the waiting period — and the
+ * sheet that was only ever waiting behind it — are gone too.
+ *
+ * `visible` and `hideOverlay` stay because they are still called: every page
+ * calls hideOverlay on mount, and the subscribe drawer reads `visible` so it
+ * does not open over a page that is still changing. Both are inert now, which
+ * is the honest state of things — deleting them would mean editing eight
+ * pages to remove a call that does nothing.
+ */
 
 export function TransitionProvider({
   children,
@@ -29,44 +40,17 @@ export function TransitionProvider({
 }) {
   const router = useRouter();
 
-  const [visible, setVisible] = useState(false);
-
-  const timeoutRef = useRef<
-    ReturnType<typeof setTimeout> | null
-  >(null);
+  const visible = false;
 
   const navigate = useCallback(
     (href: string) => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-
-      /*
-       * Cover the current page first.
-       */
-      setVisible(true);
-
-      /*
-       * Give the overlay time to become
-       * completely opaque before navigating.
-       */
-      timeoutRef.current = setTimeout(() => {
-        router.push(href);
-      }, TRANSITION_DURATION);
+      router.push(href);
     },
     [router]
   );
 
   const hideOverlay = useCallback(() => {
-    setVisible(false);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
+    /* Nothing to hide: the page is never covered any more. */
   }, []);
 
   return (

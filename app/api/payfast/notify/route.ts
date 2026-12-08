@@ -6,6 +6,8 @@ import {
   verifyAmount,
 } from "@/lib/services/payfast";
 
+import { acceptableChargeCents } from "@/lib/services/charge";
+
 import {
   getOrder,
   markOrderPaid,
@@ -75,10 +77,20 @@ export async function POST(req: NextRequest) {
 
     // STEP 4
     // Verify amount
+    /*
+     * The ITN reports what was paid, not what the freight was, so the
+     * amount is matched against every real combination of this
+     * order's subtotal and the rate card.
+     *
+     * It used to be compared against the goods total alone, which
+     * meant any order that paid a delivery charge failed this check
+     * and was never marked paid — so this also fixes that.
+     */
+    const acceptable = acceptableChargeCents(order);
+
     if (
-      !verifyAmount(
-        Number(order.subtotal),
-        data.amount_gross
+      !acceptable.some((cents) =>
+        verifyAmount(cents / 100, data.amount_gross)
       )
     ) {
       console.error("Amount mismatch.");

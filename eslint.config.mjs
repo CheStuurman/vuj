@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Outbound outreach scripts/templates for VÚJ waves — not app code.
+    "outreach/**",
   ]),
 ]);
 

@@ -3,13 +3,38 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /*
+   * Colleen Allen's palette, off their stylesheet: black ink, and one accent
+   * they use thirty-four times — #ea4800 — on every hover and on the labels
+   * that point somewhere. Their greys (#666, #999, #aaa) are the muted text,
+   * ours was #1c1b1b, which is neither.
+   */
+  --ink: #000000;
+  --ink-muted: #666666;
+  --accent: #ea4800;
+
+  /*
+   * The fixed chrome at the top of every page: the header bar. Pages
+   * offset their first section by --chrome-h, so the height is a single
+   * edit here rather than a hunt through nine files for a literal 80px.
+   *
+   * --chrome-h is kept as its own name, equal to --header-h, because
+   * nine pages already reference it. The announcement banner that used
+   * to make it the sum of two heights has been removed.
+   */
+  --header-h: 80px;
+  --chrome-h: var(--header-h);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /*
+   * No --font-sans or --font-mono: the Geist fonts that fed them have been
+   * removed (see app/layout.tsx) and nothing asked for font-sans anyway. The
+   * families that actually set the page are on body and .nav-type.
+   */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +44,262 @@
   }
 }
 
+/* ============================================================ */
+/* NAV TYPE                                                     */
+/*                                                              */
+/* therow.com's header, measured live: every link is 13px,      */
+/* weight 400, letter-spacing normal, no text transform — the   */
+/* same value as their body copy and their product names, so    */
+/* the header reads as part of the page rather than a band      */
+/* above it. The 40px inset from the bar's edge is kept as      */
+/* measured; the space between links is NOT — that gap was      */
+/* 20px on the reference and has since been widened to 32px in  */
+/* SiteHeader, because the brief was for more room between the  */
+/* options. Change it there, not here: gap lives on the <nav>.  */
+/*                                                              */
+/* The family is the site chain (Basic Commercial, then the     */
+/* nearest grotesque available), so header and copy share one   */
+/* typeface.                                                    */
+/* ============================================================ */
+
+/*
+ * The header and footer labels.
+ *
+ * Colleen Allen's header is set in the body serif and uppercased —
+ * header.main { text-transform: uppercase } — and their ca-neue family
+ * appears ONCE in the whole stylesheet, so the grotesque was the wrong
+ * reading of it: these labels are Times, uppercase, at the body size.
+ */
+.nav-type {
+  font-family: inherit;
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/*
+ * Their hover is the accent, never a fade: header.main a:hover, footer
+ * a:hover { color: #ea4800 }. Same rule for anything clickable in the
+ * chrome, which is what turns the Bag, Search and the nav orange under the
+ * cursor instead of dimming them.
+ */
+header a:hover,
+header button:hover,
+footer a:hover,
+footer button:hover {
+  color: var(--accent);
+}
+
+
+
+/* ============================================================ */
+/* HOME HERO — THE FRAME                                        */
+/*                                                              */
+/* The frame is the whole screen under the bar, on every size:   */
+/* the campaign picture owns the viewport and everything else —  */
+/* the footer, the newsletter — is what you scroll down to,      */
+/* which is the layout Colleen Allen runs.                       */
+/*                                                              */
+/* It used to give back the height of the subscribe line that    */
+/* sat under the hero; that line is gone (the footer carries the */
+/* newsletter now), so there is one rule and no reserve.         */
+/* ============================================================ */
+
+.hero-frame {
+  height: calc(100dvh - var(--chrome-h));
+}
+
+
+/* ============================================================ */
+/* BODY TYPE                                                    */
+/*                                                              */
+/* Colleen Allen's copy, taken from their own stylesheet        */
+/* (colleenallen.com/cdn/shop/t/54/assets/style.css): thirteen   */
+/* of their rules declare                                       */
+/*                                                              */
+/*   family  "Times New Roman MT Std", "Times New Roman",        */
+/*           Times, serif                                       */
+/*   13px / 400 / line-height 1.65 / ink #1c1b1b                */
+/*                                                              */
+/* "Times New Roman MT Std" is the Monotype cut their webfont   */
+/* kit serves, licensed to their domain; "Times New Roman" is   */
+/* the same design every Mac and Windows machine already has,   */
+/* so that is the name that actually renders and nothing is     */
+/* downloaded for it.                                           */
+/*                                                              */
+/* The nav keeps the grotesque (.nav-type, above): theirs is    */
+/* set in ca-neue, a neo-grotesk they license from a font CDN,  */
+/* and Times copy against a grotesque label is the pairing      */
+/* that makes their pages read the way they do.                 */
+/*                                                              */
+/* This block used to be The Row's: Basic Commercial (Lineto's  */
+/* grotesque, served to therow.com only) with Helvetica Neue,   */
+/* Helvetica and Arial behind it. That stack is what .nav-type   */
+/* still carries, so the labels did not move.                   */
+/*                                                              */
+/* Sizes fixed by a utility (text-sm, text-[10px] …) still win  */
+/* over this base.                                              */
+/* ============================================================ */
+
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: "Times New Roman MT Std", "Times New Roman", Times, serif;
+  /* 85% of 16 is 13.6px, and 1.3 is the leading — their body rule. */
+  font-size: 85%;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
 }
+
+/* ============================================================ */
+/* SHOP PAGE SCROLLBAR                                          */
+/*                                                              */
+/* The shop is the site's only scrolling page. Its scrollbar is  */
+/* always clearly visible and wears the deeper "shop" treatment. */
+/* ============================================================ */
+
+main[data-scroller]::-webkit-scrollbar {
+  width: 10px;
+}
+
+main[data-scroller]::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+main[data-scroller]::-webkit-scrollbar-thumb {
+  background: rgba(110, 110, 110, 0.9);
+  border-radius: 9999px;
+}
+
+/* Firefox */
+main[data-scroller] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(110, 110, 110, 0.9) rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================ */
+/* NEWSLETTER CARD — reduced motion                             */
+/*                                                              */
+/* The card is their bottom-right sign-up panel, and its entry  */
+/* is written inline on the component: it rises 2rem and fades  */
+/* in, and its contents follow a beat behind. This is the only  */
+/* part of it that needs a stylesheet — switching the movement  */
+/* off for anyone who has asked for less of it.                 */
+/* ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-popup,
+  .subscribe-popup-body {
+    transition: none !important;
+  }
+}
+
+/* ============================================================ */
+/* MOBILE MENU — item wave                                    */
+/*                                                              */
+/* When the hamburger opens the drawer, each nav link fades in */
+/* and rises, one after another from top to bottom.            */
+/* ============================================================ */
+
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-item {
+    animation: none !important;
+  }
+}
+
+/* ============================================================ */
+/* FLOATING-LABEL INPUT FIELDS (Shopify-style)                   */
+/*                                                              */
+/* The label sits inside the input box; when the field is       */
+/* focused or contains a value, it floats up to the top edge.   */
+/* Each input needs placeholder=" " so :placeholder-shown works.*/
+/*                                                              */
+/* The box is 52px with 24px of top padding, not 47/20: at the  */
+/* old measurements a 10px label and the value's first line had */
+/* about six pixels between them, and a browser that fills the  */
+/* field for you — or paints a preview of what it is about to   */
+/* fill — put the two on top of each other. The value now sits  */
+/* clear of the label whether it was typed or autofilled.       */
+/* ============================================================ */
+
+.field {
+  position: relative;
+}
+
+.field input {
+  height: 52px;
+  padding-top: 24px;
+  padding-bottom: 6px;
+}
+
+.field > label {
+  position: absolute;
+  left: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: #737373;
+  pointer-events: none;
+  transition:
+    top 0.2s ease,
+    transform 0.2s ease,
+    font-size 0.2s ease,
+    color 0.2s ease;
+}
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label {
+  top: 6px;
+  transform: translateY(0);
+  font-size: 10px;
+  color: #171717;
+}
+
+/*
+ * Autofilled fields.
+ *
+ * Two things go wrong when the browser fills one of these in. It paints the
+ * box in its own yellow — or, on a Mac, the blue of a saved contact — over
+ * the white the field is meant to be; and it sets the value without the page
+ * always hearing about it in time, so :placeholder-shown can still say the
+ * field is empty while the text is already sitting in it, which leaves the
+ * label on top of the value. The rules below take the paint off and float the
+ * label on the strength of the browser's own autofill state rather than
+ * waiting for React to catch up.
+ *
+ * Kept as its own rule, not added to the list above: a browser that does not
+ * know :-webkit-autofill drops the whole selector list, which would take the
+ * focus and value selectors with it.
+ */
+.field input:-webkit-autofill ~ label {
+  top: 6px;
+  transform: translateY(0);
+  font-size: 10px;
+  color: #171717;
+}
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #171717;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  caret-color: #171717;
+}
+

@@ -1,0 +1,37 @@
+{
+  // Tailwind CSS v4 introduces custom at-rules (@theme, @apply, @variant, ...)
+  // that VS Code's built-in CSS language server doesn't recognize, producing
+  // false "Unknown at rule" warnings. This silences those warnings while
+  // keeping the valid Tailwind v4 code. (Installing the Tailwind CSS
+  // IntelliSense extension also resolves these warnings.)
+  "css.lint.unknownAtRules": "ignore",
+
+  // LIVE PLAN WORKSPACE — green frame so this window is unmistakable
+  // while working on plan/07-business-plan.md. Delete this block to revert.
+  "window.title": "LIVE WORKSPACE — ${activeEditorShort}${separator}${dirty}",
+  "window.titleBarStyle": "custom",
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#14663c",
+    "titleBar.activeForeground": "#ffffff",
+    "titleBar.inactiveBackground": "#0f4f2e",
+    "titleBar.inactiveForeground": "#d8f3e2",
+    "titleBar.border": "#5ee08a",
+    "statusBar.background": "#14663c",
+    "statusBar.foreground": "#ffffff",
+    "statusBar.border": "#5ee08a",
+    "statusBarItem.hoverBackground": "#0f4f2e",
+    "activityBar.background": "#14663c",
+    "activityBar.foreground": "#ffffff",
+    "activityBar.inactiveForeground": "#c9ecd8",
+    "activityBar.border": "#5ee08a",
+    "activityBarBadge.background": "#5ee08a",
+    "activityBarBadge.foreground": "#0b3d22",
+    "sideBar.border": "#5ee08a",
+    "sideBarSectionHeader.background": "#e3f5ea",
+    "panel.border": "#5ee08a",
+    "editorGroup.border": "#3ea36b",
+    "editorGroupHeader.tabsBackground": "#e3f5ea",
+    "tab.activeBorderTop": "#14663c",
+    "focusBorder": "#3ea36b"
+  }
+}

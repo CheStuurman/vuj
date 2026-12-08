@@ -18,6 +18,12 @@ function PaymentContent() {
         return;
       }
 
+      const checkoutRaw =
+        sessionStorage.getItem("checkout");
+      const checkout = checkoutRaw
+        ? JSON.parse(checkoutRaw)
+        : {};
+
       try {
         const response = await fetch("/api/checkout", {
           method: "POST",
@@ -26,6 +32,7 @@ function PaymentContent() {
           },
           body: JSON.stringify({
             orderId,
+            shippingAmount: checkout.shipping?.price ?? 0,
           }),
         });
 

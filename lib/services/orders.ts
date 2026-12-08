@@ -1,31 +1,257 @@
 import { supabase } from "../supabase";
+import { effectivePrice } from "../pricing";
+
+/*
+ * The order API stores what the catalogue says, not what the browser
+ * sent.
+ *
+ * The bag lives in localStorage, so every number in it — price,
+ * quantity, size — arrives from a place the customer can edit, and a
+ * bag filled last month still holds last month's prices. Both halves
+ * of that were the shop's problem: a hand-written request could name
+ * its own total, and an old bag could pay a price a garment no longer
+ * has.
+ *
+ * So a line is accepted only when its price matches the catalogue,
+ * the subtotal is summed here from catalogue prices, and the rows are
+ * written from the catalogue's own name and price. A bag that no
+ * longer matches is refused with what the catalogue says instead, so
+ * the shop can show the customer the price they are about to pay
+ * before they pay it.
+ */
+
+/** How many of one garment a single order may hold. */
+const MAX_QUANTITY = 99;
 
 export interface CreateOrderInput {
-  firstName: string;
-  lastName: string;
-  email: string;
-  subtotal: number;
+  firstName: unknown;
+  lastName: unknown;
+  email: unknown;
 }
 
+/*
+ * One bag line exactly as the browser sent it. Every field is
+ * unknown on purpose: each one is checked before it is used.
+ */
 export interface CreateOrderItemInput {
+  productId: unknown;
+  size: unknown;
+  quantity: unknown;
+  price: unknown;
+}
+
+/*
+ * The catalogue's current view of one bag line, sent back to the
+ * browser when its bag is out of date. price and name are null when
+ * the garment is no longer on sale, so a stale bag can never be
+ * repriced into a free order.
+ */
+export interface BagLine {
   productId: number;
-  productName: string;
+  size: string;
+  price: number | null;
+  name: string | null;
+  available: boolean;
+}
+
+/*
+ * A refusal the customer can act on, rather than a 500. 409 means the
+ * bag needs updating first; 400 means the request never made sense.
+ */
+export class OrderRejectedError extends Error {
+  readonly status: number;
+  readonly lines: BagLine[] | null;
+
+  constructor(
+    message: string,
+    status = 400,
+    lines: BagLine[] | null = null
+  ) {
+    super(message);
+    this.name = "OrderRejectedError";
+    this.status = status;
+    this.lines = lines;
+  }
+}
+
+/** A checked bag line, priced from the catalogue and ready to store. */
+interface ResolvedLine {
+  productId: number;
+  name: string;
   size: string;
   quantity: number;
-  price: number;
+  unitCents: number;
+}
+
+function cents(amount: unknown): number | null {
+  const value = Number(amount);
+
+  return Number.isFinite(value) ? Math.round(value * 100) : null;
+}
+
+function text(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/*
+ * Check the bag against the catalogue. Throws OrderRejectedError with
+ * the catalogue's own numbers when the two disagree.
+ */
+async function resolveLines(
+  items: CreateOrderItemInput[]
+): Promise<ResolvedLine[]> {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new OrderRejectedError("Your bag is empty.");
+  }
+
+  const ids = new Set<number>();
+
+  for (const item of items) {
+    const productId = Number(item?.productId);
+    const quantity = Number(item?.quantity);
+
+    if (!Number.isInteger(productId) || productId <= 0) {
+      throw new OrderRejectedError(
+        "A garment in your bag could not be identified."
+      );
+    }
+
+    if (
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_QUANTITY
+    ) {
+      throw new OrderRejectedError(
+        `Quantities must be between 1 and ${MAX_QUANTITY}.`
+      );
+    }
+
+    if (!text(item?.size)) {
+      throw new OrderRejectedError(
+        "Every garment in your bag needs a size."
+      );
+    }
+
+    ids.add(productId);
+  }
+
+  const { data: products, error } = await supabase
+    .from("products")
+    .select("id, name, price, active")
+    .in("id", [...ids]);
+
+  if (error) {
+    throw error;
+  }
+
+  const byId = new Map(
+    (products ?? []).map((product) => [product.id, product])
+  );
+
+  const lines: ResolvedLine[] = [];
+  const catalogue: BagLine[] = [];
+
+  let repriced = false;
+  let gone = false;
+
+  for (const item of items) {
+    const productId = Number(item.productId);
+    const size = text(item.size);
+    const product = byId.get(productId);
+
+    if (!product || !product.active) {
+      gone = true;
+
+      catalogue.push({
+        productId,
+        size,
+        price: null,
+        name: null,
+        available: false,
+      });
+
+      continue;
+    }
+
+    const unitCents = cents(effectivePrice(product)) ?? 0;
+
+    if (cents(item.price) !== unitCents) {
+      repriced = true;
+    }
+
+    catalogue.push({
+      productId,
+      size,
+      price: unitCents / 100,
+      name: product.name,
+      available: true,
+    });
+
+    lines.push({
+      productId,
+      name: product.name,
+      size,
+      quantity: Number(item.quantity),
+      unitCents,
+    });
+  }
+
+  if (repriced || gone) {
+    const reasons = [
+      repriced ? "prices have changed" : "",
+      gone ? "a garment is no longer available" : "",
+    ].filter(Boolean);
+
+    throw new OrderRejectedError(
+      `Your bag is out of date — ${reasons.join(
+        " and "
+      )}. It has been updated: please review your total and try again.`,
+      409,
+      catalogue
+    );
+  }
+
+  return lines;
+}
+
+function validateCustomer(order: CreateOrderInput) {
+  const firstName = text(order.firstName);
+  const lastName = text(order.lastName);
+  const email = text(order.email);
+
+  if (!firstName || !lastName) {
+    throw new OrderRejectedError("Please enter your full name.");
+  }
+
+  /* The confirmation email is the only receipt, so it has to be real. */
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    throw new OrderRejectedError(
+      "Please enter a valid email address."
+    );
+  }
+
+  return { firstName, lastName, email };
 }
 
 export async function createOrder(
   order: CreateOrderInput,
   items: CreateOrderItemInput[]
 ) {
+  const customer = validateCustomer(order);
+  const lines = await resolveLines(items);
+
+  const subtotalCents = lines.reduce(
+    (total, line) => total + line.unitCents * line.quantity,
+    0
+  );
+
   const { data: createdOrder, error: orderError } = await supabase
     .from("orders")
     .insert({
-      customer_first_name: order.firstName,
-      customer_last_name: order.lastName,
-      customer_email: order.email,
-      subtotal: order.subtotal,
+      customer_first_name: customer.firstName,
+      customer_last_name: customer.lastName,
+      customer_email: customer.email,
+      subtotal: subtotalCents / 100,
       status: "pending",
     })
     .select()
@@ -35,13 +261,13 @@ export async function createOrder(
     throw orderError;
   }
 
-  const orderItems = items.map((item) => ({
+  const orderItems = lines.map((line) => ({
     order_id: createdOrder.id,
-    product_id: item.productId,
-    product_name: item.productName,
-    size: item.size,
-    quantity: item.quantity,
-    price: item.price,
+    product_id: line.productId,
+    product_name: line.name,
+    size: line.size,
+    quantity: line.quantity,
+    price: line.unitCents / 100,
   }));
 
   const { error: itemsError } = await supabase
@@ -74,6 +300,20 @@ export async function getOrder(id: string) {
   return data;
 }
 
+/*
+ * Marking an order paid is blocked by the database as it stands.
+ *
+ * Orders are written with the shop's public anon key, and row level
+ * security withholds updates from it: a patch of a row that certainly
+ * exists matches zero rows and only inserts are allowed, so a payment
+ * can succeed and the order still never records it — and no
+ * confirmation email goes out, because this runs before the email.
+ *
+ * Fixing it belongs in the database: a service-role key on the server,
+ * or a scoped policy or function in supabase/migrations. Deliberately
+ * not an open update policy, which would let a browser rewrite an
+ * order's totals or mark itself paid.
+ */
 export async function markOrderPaid(id: string) {
   const order = await getOrder(id);
 
