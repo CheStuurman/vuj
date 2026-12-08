@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { verifyTransaction } from "@/lib/services/paystack";
+import { orderIdFrom, verifyTransaction } from "@/lib/services/paystack";
 import { resolveChargeCents } from "@/lib/services/charge";
 import {
   getOrder,
@@ -19,8 +19,15 @@ export async function POST(req: Request) {
       );
     }
 
-    const order = await getOrder(orderId);
-    const transaction = await verifyTransaction(String(order.id));
+    /*
+     * The id the success page holds is the Paystack reference — the order id
+     * plus the attempt it belongs to — so the transaction is verified under
+     * what Paystack was given, and the order is looked up by the id inside
+     * it. Both come from one place: orderIdFrom.
+     */
+    const reference = String(orderId);
+    const order = await getOrder(orderIdFrom(reference));
+    const transaction = await verifyTransaction(reference);
 
     /*
      * The amount the payment was started with, rebuilt the same way:

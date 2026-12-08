@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { initializeTransaction } from "@/lib/services/paystack";
+import { initializeTransaction, referenceFor } from "@/lib/services/paystack";
 import { resolveChargeCents } from "@/lib/services/charge";
 import { getOrder } from "@/lib/services/orders";
 import { appUrlFor } from "@/lib/app-url";
@@ -38,9 +38,12 @@ export async function POST(req: Request) {
     const transaction = await initializeTransaction({
       email: order.customer_email,
       amountInRands: chargeCents / 100,
-      // The order id doubles as a unique Paystack reference so the
-      // verify step can look the order up directly.
-      reference: String(order.id),
+      /*
+       * Unique per attempt, and still resolvable to the order: a retry after
+       * a declined card or a closed tab is a new attempt, and Paystack will
+       * not accept an old reference twice. See referenceFor.
+       */
+      reference: referenceFor(String(order.id)),
       callbackUrl: appUrlFor("/payment/success"),
     });
 

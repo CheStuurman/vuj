@@ -120,6 +120,29 @@ export function getLocalShippingOptions(
   );
 
   return markBest([
+    /*
+     * Complimentary ground delivery — the shop's standing offer within
+     * South Africa, and the price the checkout actually sends: it has no
+     * carrier picker because there is nothing to choose, and it shows
+     * "Free" on the summary beside a shipping amount of zero.
+     *
+     * It has to be ON the card, not just true in policy. The card is what
+     * the server refuses amounts against — lib/services/charge.ts charges
+     * an order only when its freight is a price the card recognises — and
+     * with the paid Courier Guy rates as the only entries, the checkout's
+     * own zero was refused as a delivery option that no longer existed.
+     * No Paystack transaction was ever created: every attempt died at
+     * /api/paystack/initialize with a 400 before the customer saw a
+     * payment page. A price of zero is an offer, not a missing value.
+     */
+    {
+      id: "complimentary-ground",
+      carrier: "The Courier Guy",
+      service: "Ground",
+      price: 0,
+      etaDays: [3, 4],
+      isBest: false,
+    },
     {
       id: "courier-guy-economy",
       carrier: "The Courier Guy",
@@ -138,6 +161,7 @@ export function getLocalShippingOptions(
     },
   ]);
 }
+
 
 export function getInternationalShippingOptions(
   weightKg: number

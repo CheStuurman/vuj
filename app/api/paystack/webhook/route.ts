@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { acceptableChargeCents } from "@/lib/services/charge";
 import { getOrder, markOrderPaid } from "@/lib/services/orders";
+import { orderIdFrom } from "@/lib/services/paystack";
 import { sendOrderConfirmationEmail } from "@/lib/services/brevo";
 
 /*
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const order = await getOrder(reference);
+    const order = await getOrder(orderIdFrom(reference));
 
     if (order.status === "paid") {
       return NextResponse.json({ received: true, alreadyPaid: true });

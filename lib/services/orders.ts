@@ -1,4 +1,4 @@
-import { supabase } from "../supabase";
+import { hasServiceRole, supabase, supabaseAdmin } from "../supabase";
 import { effectivePrice } from "../pricing";
 
 /*
@@ -301,18 +301,24 @@ export async function getOrder(id: string) {
 }
 
 /*
- * Marking an order paid is blocked by the database as it stands.
+ * Marking an order paid is the one write the public key cannot make.
  *
  * Orders are written with the shop's public anon key, and row level
  * security withholds updates from it: a patch of a row that certainly
- * exists matches zero rows and only inserts are allowed, so a payment
- * can succeed and the order still never records it — and no
- * confirmation email goes out, because this runs before the email.
+ * exists matches zero rows, answers 200, and changes nothing — so a payment
+ * could succeed and the order would never record it, and no confirmation
+ * email would go out, because this runs before the email. That is exactly
+ * what happened: four orders from one afternoon all sit at pending.
  *
- * Fixing it belongs in the database: a service-role key on the server,
- * or a scoped policy or function in supabase/migrations. Deliberately
- * not an open update policy, which would let a browser rewrite an
- * order's totals or mark itself paid.
+ * The fix is a key that is allowed to write, held only on the server — see
+ * supabaseAdmin in lib/supabase.ts. It is deliberately not an open update
+ * policy, which would let a browser rewrite an order's totals or mark
+ * itself paid.
+ *
+ * Without SUPABASE_SERVICE_ROLE_KEY this falls back to the anon client and
+ * fails the same way it always did; the log says which of the two happened,
+ * because "the payment went through and the order did not" is the one
+ * failure a shop must never discover from its bank statement.
  */
 export async function markOrderPaid(id: string) {
   const order = await getOrder(id);
@@ -322,7 +328,15 @@ export async function markOrderPaid(id: string) {
     return order;
   }
 
-  const { data, error } = await supabase
+  if (!hasServiceRole()) {
+    console.error(
+      `markOrderPaid(${id}): SUPABASE_SERVICE_ROLE_KEY is not set, so row ` +
+        "level security will refuse this update and the order will stay " +
+        "pending. See lib/supabase.ts."
+    );
+  }
+
+  const { data, error } = await supabaseAdmin
     .from("orders")
     .update({
       status: "paid",
@@ -339,6 +353,7 @@ export async function markOrderPaid(id: string) {
   return data;
 }
 
+
 export async function markOrderCancelled(id: string) {
   const order = await getOrder(id);
 
@@ -347,7 +362,7 @@ export async function markOrderCancelled(id: string) {
     return order;
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("orders")
     .update({
       status: "cancelled",
