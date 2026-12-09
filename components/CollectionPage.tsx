@@ -95,7 +95,6 @@ export default function CollectionPage({ title, subtitle, slugs }: CollectionPag
 
       <SiteHeader
         onHomeClick={() => navigate("/")}
-        onShopClick={() => navigate("/shop")}
       />
 
       <section className="px-[27px] pb-[27px] pt-[calc(var(--chrome-h)+64px)]">

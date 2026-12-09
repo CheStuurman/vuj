@@ -76,7 +76,6 @@ export default function LegalPage({ title, blocks, children }: LegalPageProps) {
 
       <SiteHeader
         onHomeClick={() => navigate("/")}
-        onShopClick={() => navigate("/shop")}
       />
 
       <section className="min-h-[100svh] px-[27px] pb-[136px] pt-[calc(var(--chrome-h)+64px)]">

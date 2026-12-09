@@ -22,7 +22,7 @@ export default function ContactPage() {
       {/* HEADER                                             */}
       {/* ================================================== */}
 
-      <SiteHeader onHomeClick={()=>navigate("/")} onShopClick={()=>navigate("/shop")} />
+      <SiteHeader onHomeClick={()=>navigate("/")} />
 
 
       {/* ================================================== */}

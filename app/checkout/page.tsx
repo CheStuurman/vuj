@@ -377,7 +377,6 @@ export default function CheckoutPage() {
       <SiteHeader
         minimal
         onHomeClick={()=>navigate("/")}
-        onShopClick={()=>navigate("/shop")}
       />
 
       {/* CHECKOUT CONTENT */}

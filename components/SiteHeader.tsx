@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { useCart } from "@/context/CartContext";
@@ -10,7 +11,6 @@ import MobileMenu from "./MobileMenu";
 
 interface SiteHeaderProps {
   onHomeClick: () => void;
-  onShopClick: () => void;
 
   /** Show the "Order summary / total" block (checkout only). */
   orderTotal?: number | null;
@@ -49,7 +49,6 @@ interface SiteHeaderProps {
  */
 export default function SiteHeader({
   onHomeClick,
-  onShopClick,
   orderTotal = null,
   variant = "fixed",
   minimal = false,
@@ -91,41 +90,37 @@ export default function SiteHeader({
     "cursor-pointer whitespace-nowrap uppercase  hover:text-[var(--accent)]";
 
   /*
-   * The three options and the items each one opens onto. Theirs are Shop
-   * (eight categories), Collections (their SS27 through FW24) and About
-   * (Contact, Stockists). Ours: Shop opens onto Dresses, Collections onto
-   * Wardrobe 27 — one option holding both garments — and About onto Contact.
+   * The three options and the items each one opens onto, as hrefs rather
+   * than click handlers.
    *
-   * The seasons are not menu items any more: the wardrobe is what is being
-   * sold, so the two lists became one. /wardrobe-27 lists both pieces, /aw27
-   * still holds the AW27 gown alone, and SS27 is the shop grid.
+   * They were <button onClick={() => navigate(...)}> — fine for a customer
+   * with a pointer, invisible to everything else. A crawler sees no links in
+   * the header at all, so the shop's own structure cannot be discovered from
+   * the pages Google has already indexed, which is what produces the lines
+   * of sitelinks under a result. An <a href> is the same click for a person
+   * and the whole site tree for a crawler.
+   *
+   * Theirs are Shop (eight categories), Collections (SS27 through FW24) and
+   * About (Contact, Stockists). Ours: Shop opens onto Dresses, Collections
+   * onto Wardrobe 27 — one option holding both garments — and About onto
+   * Contact. The word itself goes where its first item goes: Collections
+   * lands on Wardrobe 27, not on the shop, which is what Dresses is for.
    */
   const navItems = [
     {
       label: "Shop",
-      onClick: onShopClick,
-      children: [{ label: "Dresses", onClick: onShopClick }],
+      href: "/shop",
+      children: [{ label: "Dresses", href: "/shop" }],
     },
     {
       label: "Collections",
-      /*
-       * The word itself goes where its menu's first item goes. Pointing it at
-       * the shop made "Collections" a second Dresses link, which is not what
-       * the word means: the menu holds Wardrobe 27, so that is where it
-       * lands.
-       */
-      onClick: () => navigate("/wardrobe-27"),
-      children: [
-        {
-          label: "Wardrobe 27",
-          onClick: () => navigate("/wardrobe-27"),
-        },
-      ],
+      href: "/wardrobe-27",
+      children: [{ label: "Wardrobe 27", href: "/wardrobe-27" }],
     },
     {
       label: "About",
-      onClick: () => navigate("/contact"),
-      children: [{ label: "Contact", onClick: () => navigate("/contact") }],
+      href: "/contact",
+      children: [{ label: "Contact", href: "/contact" }],
     },
   ];
 
@@ -295,13 +290,12 @@ export default function SiteHeader({
                     );
                   }}
                 >
-                  <button
-                    type="button"
-                    onClick={item.onClick}
+                  <Link
+                    href={item.href}
                     className={navLinkClass}
                   >
                     {item.label}
-                  </button>
+                  </Link>
 
                   <div
                     ref={(el) => {
@@ -331,9 +325,8 @@ export default function SiteHeader({
                     <ul className="pb-2">
                       {item.children.map((child) => (
                         <li key={child.label} className="pt-2 first:pt-1">
-                          <button
-                            type="button"
-                            onClick={child.onClick}
+                          <Link
+                            href={child.href}
                             className="
                               cursor-pointer
                               whitespace-nowrap
@@ -342,7 +335,7 @@ export default function SiteHeader({
                             "
                           >
                             {child.label}
-                          </button>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -418,10 +411,6 @@ export default function SiteHeader({
       <MobileMenu
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onShopClick={() => {
-          setMenuOpen(false);
-          onShopClick();
-        }}
       />
     </>
   );

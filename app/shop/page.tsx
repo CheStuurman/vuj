@@ -274,7 +274,6 @@ export default function ShopPage() {
          * clicking it neither scrolls the collection nor re-enters the
          * route — the page stays exactly where it is.
          */
-        onShopClick={() => {}}
       />
 
       {/*

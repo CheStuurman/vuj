@@ -95,7 +95,7 @@ const CAMPAIGN_GROUND_MOBILE = "#454545";
  * Navigation is the header: Shop opens /shop, Home is already here.
  */
 export default function HomePage() {
-  const { navigate, hideOverlay } = useTransition();
+  const { hideOverlay } = useTransition();
 
   const heroRef = useRef<HTMLElement | null>(null);
 
@@ -141,10 +141,7 @@ export default function HomePage() {
       {/* HEADER                                             */}
       {/* ================================================== */}
 
-      <SiteHeader
-        onHomeClick={() => {}}
-        onShopClick={() => navigate("/shop")}
-      />
+      <SiteHeader onHomeClick={() => {}} />
 
       {/* ================================================== */}
       {/* CAMPAIGN HERO                                      */}

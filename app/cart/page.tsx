@@ -81,7 +81,6 @@ export default function CartPage() {
       {/* HEADER */}
       <SiteHeader
         onHomeClick={() => navigate("/")}
-        onShopClick={() => navigate("/shop")}
       />
 
       {/* .carttitle — uppercase, two ems under it. */}

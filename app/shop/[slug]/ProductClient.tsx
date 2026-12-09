@@ -271,7 +271,6 @@ export default function ProductClient({ product }: Props) {
       <SiteHeader
         variant="sticky"
         onHomeClick={()=>navigate("/")}
-        onShopClick={()=>navigate("/shop")}
       />
 
 

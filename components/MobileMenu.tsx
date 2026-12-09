@@ -1,13 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, type CSSProperties } from "react";
-
-import { useTransition } from "@/context/TransitionContext";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
-  onShopClick: () => void;
 }
 
 /*
@@ -23,9 +21,7 @@ interface MobileMenuProps {
 export default function MobileMenu({
   isOpen,
   onClose,
-  onShopClick,
 }: MobileMenuProps) {
-  const { navigate } = useTransition();
 
   /*
    * Close on Escape and lock the page scroll while the
@@ -55,15 +51,15 @@ export default function MobileMenu({
    * a phone can still reach it. Their own mobile menu lists the options the
    * header does, with the sub-items beneath them.
    */
+  /*
+   * The same three options as the header, as hrefs for the same reason: on a
+   * phone this drawer is the only navigation in the page, and buttons gave a
+   * crawler nothing to follow on mobile any more than on desktop.
+   */
   const links = [
-    { label: "Shop", onClick: onShopClick },
-    /*
-     * Collections lands on Wardrobe 27 — the one item in its menu on the
-     * desktop header — rather than on the shop, which is what Dresses is
-     * for.
-     */
-    { label: "Collections", onClick: () => navigate("/wardrobe-27") },
-    { label: "About", onClick: () => navigate("/contact") },
+    { label: "Shop", href: "/shop" },
+    { label: "Collections", href: "/wardrobe-27" },
+    { label: "About", href: "/contact" },
   ];
 
   /*
@@ -158,18 +154,15 @@ export default function MobileMenu({
 
         <nav className="mt-12 flex flex-col gap-7">
           {links.map((link, index) => (
-            <button
+            <Link
               key={link.label}
-              type="button"
-              onClick={() => {
-                onClose();
-                link.onClick();
-              }}
+              href={link.href}
+              onClick={onClose}
               className="mobile-menu-item text-left text-[13px]"
               style={rise(index)}
             >
               {link.label}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>

@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import {
-  getProducts,
-} from "../../../lib/services/products";
+import { getProducts, shopUrlFor } from "@/lib/services/products";
+import { constructionFor } from "@/lib/product-specs";
+import { productImageFor } from "@/lib/product-images";
 
 import ProductClient from "./ProductClient";
 
@@ -12,6 +13,64 @@ interface PageProps {
     slug: string;
   }>;
 }
+
+const BASE = "https://www.vujlabel.com";
+
+/*
+ * A product's own title and description.
+ *
+ * Every product page used to inherit the site name, so a search for the
+ * garment could only ever surface "Vúj" — no piece was distinguishable from
+ * another, and none of them carried a price into a result. The title is the
+ * piece's name, the description is its construction line, and the canonical
+ * resolves the slug aliases (an old /asymmetric-cut-out-dress link still
+ * works) to one address rather than splitting the page in two.
+ */
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const result = await getProducts();
+
+  const product = result.ok
+    ? result.products.find(
+        (candidate) =>
+          candidate.slug === slug || candidate.slug === SLUG_ALIASES[slug]
+      )
+    : undefined;
+
+  if (!product) {
+    return { title: "Shop" };
+  }
+
+  const description = constructionFor(product);
+  const image = productImageFor(product);
+
+  return {
+    /*
+     * Written in full rather than relying on the root layout's template: the
+     * shop layout in between sets a plain title, which ends the chain, so a
+     * bare name here would ship as "Waist Cut Out Dress" with no brand on it.
+     */
+    title: `${product.name} | Vúj`,
+    description,
+    alternates: { canonical: `/shop/${product.slug}` },
+    openGraph: {
+      type: "website",
+      title: `${product.name} | Vúj`,
+      description,
+      url: `/shop/${product.slug}`,
+      images: [{ url: image }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | Vúj`,
+      description,
+      images: [image],
+    },
+  };
+}
+
 
 /*
  * Shown when the catalogue itself cannot be read, which is a different
@@ -113,7 +172,58 @@ export default async function ProductPage({
     notFound();
   }
 
+  /*
+   * The product, stated as data.
+   *
+   * This is what turns a result from a blue line into something a customer can
+   * read before clicking: the price, the currency and whether it is in stock.
+   * Google reads it from the Product entity rather than guessing from the
+   * page, and the breadcrumb gives it the trail to print under the link.
+   *
+   * The price is the catalogue's own, in rands, matching what the page and the
+   * checkout say — a mismatch between this and the page is the one thing that
+   * gets product data ignored.
+   */
+  const productUrl = `${BASE}${shopUrlFor(currentProduct.slug)}`;
+  const imageUrl = `${BASE}${productImageFor(currentProduct)}`;
+
+  const productData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: currentProduct.name,
+    image: [imageUrl],
+    description: constructionFor(currentProduct),
+    sku: String(currentProduct.id),
+    brand: { "@type": "Brand", name: "Vúj" },
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "ZAR",
+      price: Number(currentProduct.price).toFixed(2),
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Shop", item: `${BASE}/shop` },
+      { "@type": "ListItem", position: 2, name: currentProduct.name, item: productUrl },
+    ],
+  };
+
   return (
-    <ProductClient product={currentProduct} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([productData, breadcrumbData]),
+        }}
+      />
+
+      <ProductClient product={currentProduct} />
+    </>
   );
 }

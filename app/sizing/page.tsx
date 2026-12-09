@@ -22,7 +22,7 @@ export default function SizingPage() {
       {/* HEADER                                             */}
       {/* ================================================== */}
 
-      <SiteHeader onHomeClick={()=>navigate("/")} onShopClick={()=>navigate("/shop")} />
+      <SiteHeader onHomeClick={()=>navigate("/")} />
 
 
       {/* ================================================== */}
