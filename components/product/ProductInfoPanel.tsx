@@ -197,11 +197,21 @@ export default function ProductInfoPanel({
     details: true,
   });
 
+  /*
+   * One row open at a time.
+   *
+   * The rows used to open independently, so a customer who wanted the
+   * material and the delivery terms could open both and push the page past
+   * the window, then scroll to read what they had just asked for. Opening a
+   * row now closes the rest: the answer appears where the row already was,
+   * the panel keeps its height, and nothing has to be scrolled to in order to
+   * be read. Pressing the open row again closes it and leaves every row shut.
+   *
+   * Description is not one of these rows — it runs open above them and has no
+   * state to share — so this is only the four sections beneath it.
+   */
   function toggle(key: string) {
-    setOpen((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
+    setOpen((current) => (current[key] ? {} : { [key]: true }));
   }
 
   return (
