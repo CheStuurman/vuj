@@ -75,6 +75,14 @@ interface Props {
    * so it can reveal the mobile add-to-bag bar.
    */
   onDetailsToggle?: (open: boolean) => void;
+
+  /**
+   * True for a few seconds after an add, so the line under the button can
+   * confirm it. The message follows the button's own visibility: where the
+   * inline button is hidden, the confirmation has nothing to sit under and
+   * is hidden with it.
+   */
+  justAdded?: boolean;
 }
 
 interface AccordionProps {
@@ -171,6 +179,7 @@ export default function ProductInfoPanel({
   onOpenSizeGuide,
   overlay = false,
   onDetailsToggle,
+  justAdded = false,
 }: Props) {
   const colour = getProductColour(product.slug);
 
@@ -422,6 +431,40 @@ export default function ProductInfoPanel({
           >
             Add to Shopping Bag
           </button>
+
+          {/*
+            * Their confirmation line, colleenallen.com: plain, centred,
+            * the same 13px as everything else in the panel, directly under
+            * the button with no colour and no icon. Visually hidden text
+            * would be lost on the reference's spare layout, so it says what
+            * happened in the shop's own voice.
+            *
+            * aria-live="polite" announces it to a screen reader; the two
+            * hidden variants mirror the button's own display rules so the
+            * line can never appear where the button does not.
+            */}
+          <p
+            role="status"
+            aria-live="polite"
+            className={`
+              mt-3
+              text-center
+              text-[13px]
+              text-black
+
+              ${
+                justAdded
+                  ? hideInlineAddToBag
+                    ? "hidden"
+                    : hideAddToBagOnMobile
+                    ? "hidden md:block"
+                    : "block"
+                  : "hidden"
+              }
+            `}
+          >
+            {justAdded ? "Item added to your Shopping Bag" : ""}
+          </p>
         </div>
       )}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Product } from "../../../lib/services/products";
 import { formatZAR } from "../../../lib/format";
@@ -77,6 +77,20 @@ export default function ProductClient({ product }: Props) {
    * drops down to just its chevron handle.
    */
   const [bagBarOpen, setBagBarOpen] = useState(true);
+
+  /*
+   * The line under the button, the way colleenallen.com answers an add:
+   * "Item added to your Shopping Bag", in the same quiet type as the field
+   * labels, sitting directly beneath whichever button was pressed — the
+   * panel's on desktop, the panel's or the bar's on a phone.
+   *
+   * It clears itself after four seconds rather than waiting for something
+   * else to happen, so a customer who adds twice sees it again on the second
+   * press (the timer restarts) and a customer who adds once is not left with
+   * a permanent second line of copy in the panel.
+   */
+  const [justAdded, setJustAdded] = useState(false);
+  const addedTimer = useRef<number | null>(null);
 
 
   /* ================================================== */
@@ -180,7 +194,32 @@ export default function ProductClient({ product }: Props) {
       size: selectedSize,
       quantity: 1,
     });
+
+    /*
+     * The confirmation, under the button that was pressed. Adding twice
+     * restarts the clock rather than stacking timers, and the ref is cleared
+     * on unmount so navigating away mid-countdown does not call setState on
+     * an unmounted page.
+     */
+    setJustAdded(true);
+
+    if (addedTimer.current) {
+      window.clearTimeout(addedTimer.current);
+    }
+
+    addedTimer.current = window.setTimeout(() => {
+      setJustAdded(false);
+      addedTimer.current = null;
+    }, 4000);
   }
+
+  useEffect(() => {
+    return () => {
+      if (addedTimer.current) {
+        window.clearTimeout(addedTimer.current);
+      }
+    };
+  }, []);
 
 
   /* ================================================== */
@@ -272,6 +311,7 @@ export default function ProductClient({ product }: Props) {
             onAddToBag={handleAddToBag}
             onDetailsToggle={handleDetailsToggle}
             onOpenSizeGuide={() => setSizeGuideOpen(true)}
+            justAdded={justAdded}
           />
         </div>
 
@@ -287,6 +327,7 @@ export default function ProductClient({ product }: Props) {
             onAddToBag={handleAddToBag}
             onDetailsToggle={handleDetailsToggle}
             onOpenSizeGuide={() => setSizeGuideOpen(true)}
+            justAdded={justAdded}
           />
         </div>
       </div>
@@ -360,6 +401,18 @@ export default function ProductClient({ product }: Props) {
                   Add to Shopping Bag
                 </button>
               </div>
+
+              {/* The same confirmation the panel gives, for the customer
+                  who added from the bar instead of the page. */}
+              <p
+                role="status"
+                aria-live="polite"
+                className={`bg-white pb-2 text-center text-[13px] text-black ${
+                  justAdded ? "block" : "hidden"
+                }`}
+              >
+                {justAdded ? "Item added to your Shopping Bag" : ""}
+              </p>
             </div>
           </div>
         </div>
