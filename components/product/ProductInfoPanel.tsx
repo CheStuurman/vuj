@@ -435,13 +435,15 @@ export default function ProductInfoPanel({
           {/*
             * Their confirmation line, colleenallen.com: plain, centred,
             * the same 13px as everything else in the panel, directly under
-            * the button with no colour and no icon. Visually hidden text
-            * would be lost on the reference's spare layout, so it says what
-            * happened in the shop's own voice.
+            * the button with no colour and no icon.
             *
-            * aria-live="polite" announces it to a screen reader; the two
-            * hidden variants mirror the button's own display rules so the
-            * line can never appear where the button does not.
+            * Desktop only, deliberately. On a phone the sticky bar carries
+            * the button the customer actually presses, and it carries its own
+            * copy of this line; showing both put "Item added to your Shopping
+            * Bag" on screen twice at once. The panel's button is the desktop
+            * control, so the panel's confirmation is the desktop one.
+            *
+            * aria-live="polite" so it is announced rather than only seen.
             */}
           <p
             role="status"
@@ -453,12 +455,8 @@ export default function ProductInfoPanel({
               text-black
 
               ${
-                justAdded
-                  ? hideInlineAddToBag
-                    ? "hidden"
-                    : hideAddToBagOnMobile
-                    ? "hidden md:block"
-                    : "block"
+                justAdded && !hideInlineAddToBag
+                  ? "hidden md:block"
                   : "hidden"
               }
             `}
