@@ -36,7 +36,7 @@ export function generatePaymentData(
      * hand PayFast the live domain and get its own customer redirected to
      * production after paying.
      */
-    return_url: appUrlFor("/payment/success"),
+    return_url: appUrlFor("/payment/success?gateway=payfast"),
 
     cancel_url: appUrlFor("/payment/cancel"),
 
@@ -58,14 +58,15 @@ export function generatePaymentData(
   return data;
 }
 
-function generateSignature(
-  data: Record<string, string>
+function signatureString(
+  data: Record<string, string>,
+  skipEmpty: boolean
 ) {
   const output = Object.entries(data)
     .filter(
       ([key, value]) =>
         key !== "signature" &&
-        value !== ""
+        (!skipEmpty || value !== "")
     )
     .map(
       ([key, value]) =>
@@ -75,18 +76,39 @@ function generateSignature(
     )
     .join("&");
 
-  const string = passphrase
+  return passphrase
     ? `${output}&passphrase=${encodeURIComponent(
         passphrase.trim()
       ).replace(/%20/g, "+")}`
     : output;
+}
 
+/*
+ * The signature on a payment we send to PayFast, with the empty fields left
+ * out — PayFast's submission spec has no room for a blank custom_str1, and
+ * an empty field is what a browser would omit anyway.
+ */
+function generateSignature(
+  data: Record<string, string>
+) {
   return crypto
     .createHash("md5")
-    .update(string)
+    .update(signatureString(data, true))
     .digest("hex");
 }
 
+/*
+ * Verifying an ITN.
+ *
+ * PayFast signs the notification with its empty fields IN — item_description,
+ * every custom_str, every custom_int — because it posts them all. Recomputing
+ * with the empties stripped can never match: on the first real sandbox ITN the
+ * stripped form hashed to fbce7596… while PayFast's signature was 022df293…,
+ * and including the blanks reproduces 022df293… exactly.
+ *
+ * The outgoing form is the opposite case and keeps skipping them, hence the
+ * flag: one algorithm, two conventions, decided by direction.
+ */
 export function verifySignature(
   data: Record<string, string>
 ) {
@@ -100,8 +122,10 @@ export function verifySignature(
 
   delete payload.signature;
 
-  const expectedSignature =
-    generateSignature(payload);
+  const expectedSignature = crypto
+    .createHash("md5")
+    .update(signatureString(payload, false))
+    .digest("hex");
 
   return (
     expectedSignature.toLowerCase() ===

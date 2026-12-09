@@ -13,6 +13,20 @@ function SuccessContent() {
 
   useEffect(() => {
     async function verify() {
+      /*
+       * PayFast sends the customer back here without a reference, because its
+       * proof of payment is the ITN posted to /api/payfast/notify, not a
+       * redirect we can verify. Sending them through the Paystack check asked
+       * for a reference that does not exist and told a paying customer their
+       * payment had failed. The order is confirmed server-side either way, so
+       * they get the confirmed page and pay nothing more.
+       */
+      if (searchParams.get("gateway") === "payfast") {
+        setStatus("success");
+        setMessage("payfast");
+        return;
+      }
+
       const reference =
         searchParams.get("reference") ??
         searchParams.get("trxref");
@@ -79,7 +93,9 @@ function SuccessContent() {
             <p className="mb-10 leading-8 text-gray-600">
               Thank you for shopping with VÚJ.
               <br />
-              Your order has been received and is being processed.
+              {message === "payfast"
+                ? "Your payment has gone through and your order is being processed."
+                : "Your order has been received and is being processed."}
             </p>
             <Link
               href="/"
