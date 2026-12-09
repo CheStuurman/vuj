@@ -1,4 +1,18 @@
+import type { Metadata } from "next";
+
 import LegalPage, { LegalLink, type LegalBlock } from "../../components/LegalPage";
+
+/*
+ * The title and description Google prints for this page — one line of the
+ * result, in place of the site name every page used to inherit.
+ */
+export const metadata: Metadata = {
+  title: "Privacy",
+  description:
+    "What this site does with an email address and an order: no accounts, no advertising, no analytics, no cookies.",
+  alternates: { canonical: "/privacy" },
+};
+
 
 /*
  * Privacy, in their shape — colleenallen.com/pages/privacy-policy: numbered

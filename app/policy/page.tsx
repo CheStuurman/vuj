@@ -1,4 +1,18 @@
+import type { Metadata } from "next";
+
 import Link from "next/link";
+
+/*
+ * The title and description Google prints for this page — one line of the
+ * result, in place of the site name every page used to inherit.
+ */
+export const metadata: Metadata = {
+  title: "Policies",
+  description:
+    "Returns, privacy and terms for Vúj, in one place.",
+  alternates: { canonical: "/policy" },
+};
+
 
 import LegalPage from "../../components/LegalPage";
 

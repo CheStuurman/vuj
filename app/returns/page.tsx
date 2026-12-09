@@ -1,4 +1,18 @@
+import type { Metadata } from "next";
+
 import LegalPage, { LegalLink, type LegalBlock } from "../../components/LegalPage";
+
+/*
+ * The title and description Google prints for this page — one line of the
+ * result, in place of the site name every page used to inherit.
+ */
+export const metadata: Metadata = {
+  title: "Returns",
+  description:
+    "Returns within 14 days of delivery: the window, the condition the piece must be in, and how to start one.",
+  alternates: { canonical: "/returns" },
+};
+
 
 /*
  * Returns, in their shape — colleenallen.com/pages/order-return-policy:

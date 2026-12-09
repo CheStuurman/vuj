@@ -78,30 +78,58 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {/*
-          * The WebSite entity Google reads a site name from.
+          * The label, as an entity.
           *
-          * og:site_name and the title are hints; this is the explicit
-          * statement, and Google's Site Names documentation asks for exactly
-          * this shape at the site root: a WebSite with a name and the url it
-          * belongs to. alternateName covers Vuj / VUJ / Vujlabel so all the
-          * spellings a customer might type resolve to one entity.
+          * Two things come out of this. The site name under a result is read
+          * from the WebSite below; the panel beside it — logo, a line about
+          * what the label does, the link — is read from the Organization, and
+          * Google only assembles that for an entity it can identify. So: one
+          * @id both blocks share, a square logo it can crop to a circle, the
+          * Instagram account that ties the name to the same brand elsewhere,
+          *
+          * and one sentence describing the business rather than the website.
+          *
+          * Everything here is checkable against the shop itself. Structured
+          * data that disagrees with the page is worse than none — Google drops
+          * the lot.
           */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: SITE_NAME,
-              alternateName: ["VÚJ", "Vuj", "Vujlabel"],
-              url: `${SITE_URL}/`,
-              publisher: {
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
                 "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
                 name: SITE_NAME,
+                alternateName: ["VÚJ", "Vuj", "Vujlabel"],
                 url: `${SITE_URL}/`,
-                logo: `${SITE_URL}/logo.png`,
+                logo: {
+                  "@type": "ImageObject",
+                  url: `${SITE_URL}/icon.png`,
+                  width: 512,
+                  height: 512,
+                },
+                image: `${SITE_URL}/logo.png`,
+                description:
+                  "Womenswear made in Cape Town: floor-length gowns and cut-out dresses, sold directly online.",
+                email: "info@vujlabel.com",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Cape Town",
+                  addressCountry: "ZA",
+                },
+                sameAs: ["https://www.instagram.com/vujlabel"],
               },
-            }),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: SITE_NAME,
+                alternateName: ["VÚJ", "Vuj", "Vujlabel"],
+                url: `${SITE_URL}/`,
+                publisher: { "@id": `${SITE_URL}/#organization` },
+              },
+            ]),
           }}
         />
 

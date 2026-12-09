@@ -1,4 +1,18 @@
+import type { Metadata } from "next";
+
 import LegalPage, { LegalLink, type LegalBlock } from "../../components/LegalPage";
+
+/*
+ * The title and description Google prints for this page — one line of the
+ * result, in place of the site name every page used to inherit.
+ */
+export const metadata: Metadata = {
+  title: "Terms",
+  description:
+    "The terms of sale for Vúj: orders, payment, delivery and the law that applies.",
+  alternates: { canonical: "/terms" },
+};
+
 
 /*
  * Terms, in their shape — colleenallen.com/pages/terms: an overview, then

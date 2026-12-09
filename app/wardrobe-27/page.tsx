@@ -1,4 +1,18 @@
+import type { Metadata } from "next";
+
 import CollectionPage from "../../components/CollectionPage";
+
+/*
+ * The title and description Google prints for this page — one line of the
+ * result, in place of the site name every page used to inherit.
+ */
+export const metadata: Metadata = {
+  title: "Wardrobe 27",
+  description:
+    "Wardrobe 27: the floor-length gown and the cut-out dress, made in Cape Town.",
+  alternates: { canonical: "/wardrobe-27" },
+};
+
 
 /*
  * Wardrobe 27 — both garments, under the one option the Collections menu
