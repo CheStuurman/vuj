@@ -185,11 +185,13 @@ export default function ProductGrid({ products, onProductClick }: Props) {
               <div
                 className="
                   relative
-                  col-span-1
+                  col-span-2
                   aspect-[4/5]
                   w-full
                   overflow-hidden
                   bg-neutral-100
+
+                  md:col-span-1
 
                   xl:row-span-2
                   xl:h-full
@@ -314,11 +316,15 @@ export default function ProductGrid({ products, onProductClick }: Props) {
         <div
           className="
             relative
+            order-first
+            col-span-2
             aspect-[3/4]
             w-full
             overflow-hidden
             bg-[#f8f6f5]
 
+            md:order-none
+            md:col-span-1
             md:aspect-auto
             md:h-full
 
