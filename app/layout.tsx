@@ -38,7 +38,7 @@ import SubscribeDrawer from "@/components/SubscribeDrawer";
  * unaccented forms so a search for "vuj" still resolves to the same entity
  * instead of reading as a different business.
  */
-const SITE_NAME = "Vujlabel";
+const SITE_NAME = "Vújlabel";
 const SITE_URL = "https://www.vujlabel.com";
 
 export const metadata: Metadata = {
@@ -48,20 +48,20 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   applicationName: SITE_NAME,
-  description: "Luxury womenswear by Vujlabel, made in Cape Town.",
+  description: "Luxury womenswear by Vújlabel, made in Cape Town.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
-    description: "Luxury womenswear by Vujlabel, made in Cape Town.",
+    description: "Luxury womenswear by Vújlabel, made in Cape Town.",
     url: "/",
     locale: "en_ZA",
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
-    description: "Luxury womenswear by Vujlabel, made in Cape Town.",
+    description: "Luxury womenswear by Vújlabel, made in Cape Town.",
   },
 };
 
@@ -102,7 +102,7 @@ export default function RootLayout({
                 "@type": "Organization",
                 "@id": `${SITE_URL}/#organization`,
                 name: SITE_NAME,
-                alternateName: ["Vúj", "VÚJ", "Vuj"],
+                alternateName: ["Vujlabel", "Vúj", "VÚJ", "Vuj"],
                 url: `${SITE_URL}/`,
                 logo: {
                   "@type": "ImageObject",
@@ -123,7 +123,7 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "WebSite",
                 name: SITE_NAME,
-                alternateName: ["Vúj", "VÚJ", "Vuj"],
+                alternateName: ["Vujlabel", "Vúj", "VÚJ", "Vuj"],
                 url: `${SITE_URL}/`,
                 publisher: { "@id": `${SITE_URL}/#organization` },
               },

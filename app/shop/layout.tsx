@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "The collection: floor-length gowns and cut-out dresses, made in Cape Town.",
   alternates: { canonical: "/shop" },
   openGraph: {
-    title: "Shop | Vujlabel",
+    title: "Shop | Vújlabel",
     description:
       "The collection: floor-length gowns and cut-out dresses, made in Cape Town.",
     url: "/shop",
