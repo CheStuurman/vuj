@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Product } from "../../../lib/services/products";
@@ -20,6 +21,14 @@ import {
 
 interface Props {
   product: Product;
+
+  /**
+   * The other pieces, handed down by the server page so this page can link to
+   * them. A shop whose product pages link to each other is one a crawler can
+   * walk in a couple of hops; without it every garment is a dead end that only
+   * the sitemap knows about.
+   */
+  siblings?: Product[];
 }
 
 /*
@@ -34,7 +43,40 @@ const SIZES = PRODUCT_SIZES;
  * to the shop and opening another product, never by scrolling this
  * page onto a neighbouring one.
  */
-export default function ProductClient({ product }: Props) {
+/*
+ * The other pieces, under the details.
+ *
+ * Two jobs at once. A customer who has read the size and the material to the
+ * bottom of a page is the one most likely to look at a second garment, and a
+ * page that links to its siblings is how a crawler reaches all six from any
+ * one of them — the reference's own product pages do the same, a row of names
+ * and prices beneath the copy.
+ */
+function MorePieces({ siblings }: { siblings: Product[] }) {
+  if (siblings.length === 0) return null;
+
+  return (
+    <div className="mt-8 border-t border-neutral-200 pt-5">
+      <p className="text-[13px] text-neutral-500">More from the collection</p>
+
+      <ul className="mt-3 space-y-2">
+        {siblings.map((piece) => (
+          <li key={piece.id}>
+            <Link
+              href={`/shop/${piece.slug}`}
+              className="flex items-baseline justify-between gap-6 text-[13px] leading-[1.5] hover:text-[var(--accent)]"
+            >
+              <span>{piece.name}</span>
+              <span className="text-black/60">{formatZAR(piece.price)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function ProductClient({ product, siblings = [] }: Props) {
   const { addToCart } = useCart();
   const { navigate, hideOverlay } = useTransition();
 
@@ -312,6 +354,8 @@ export default function ProductClient({ product }: Props) {
             onOpenSizeGuide={() => setSizeGuideOpen(true)}
             justAdded={justAdded}
           />
+
+          <MorePieces siblings={siblings} />
         </div>
 
         {/* Mobile product information (below the images) */}
@@ -328,6 +372,8 @@ export default function ProductClient({ product }: Props) {
             onOpenSizeGuide={() => setSizeGuideOpen(true)}
             justAdded={justAdded}
           />
+
+          <MorePieces siblings={siblings} />
         </div>
       </div>
 

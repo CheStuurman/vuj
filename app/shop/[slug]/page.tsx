@@ -223,7 +223,12 @@ export default async function ProductPage({
         }}
       />
 
-      <ProductClient product={currentProduct} />
+      <ProductClient
+        product={currentProduct}
+        siblings={result.products.filter(
+          (candidate) => candidate.id !== currentProduct.id
+        )}
+      />
     </>
   );
 }

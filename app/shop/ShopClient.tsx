@@ -262,18 +262,18 @@ export default function ShopClient({
 
 
   /*
-   * SS27 is one piece: the Off Shoulder Cut Out Dress. The grid renders that
-   * and nothing else, so the season reads as a season rather than as a
-   * catalogue with a stray card on it — the AW27 gown is not part of SS27 and
-   * lives on its own page at /aw27.
+   * The whole catalogue, in catalogue order.
    *
-   * To show the whole catalogue on this page again, delete this filter, pass
-   * `products` to ProductGrid below, and uncomment <LatestArrivals /> at the
-   * bottom of <main>.
+   * This page used to filter down to one garment — the SS27 piece — so the
+   * grid was a single card and the other five pieces had no link anywhere
+   * except the sitemap. A shop page that shows one of six things is also just
+   * wrong for a customer deciding whether to stay, and it gives a search
+   * engine one page to summarise where the reference gives it dozens.
+   *
+   * The order is the catalogue's own (oldest first), which is what the home
+   * showcase and the grid have always agreed on.
    */
-  const ss27Products = products.filter(
-    (product) => product.slug === "asymmetric-cut-out-dress"
-  );
+  const shopProducts = products;
 
 
   /* ================================================== */
@@ -331,7 +331,7 @@ export default function ShopClient({
       ) : (
 
         <ProductGrid
-          products={ss27Products}
+          products={shopProducts}
           onProductClick={
             handleProductClick
           }
