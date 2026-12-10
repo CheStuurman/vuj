@@ -107,8 +107,6 @@ export default function RootLayout({
                 logo: {
                   "@type": "ImageObject",
                   url: `${SITE_URL}/icon.png`,
-                  width: 512,
-                  height: 512,
                 },
                 image: `${SITE_URL}/logo.png`,
                 description:
