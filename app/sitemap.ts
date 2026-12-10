@@ -19,6 +19,13 @@ import { getProducts, shopUrlFor } from "../lib/services/products";
 
 const BASE = "https://www.vujlabel.com";
 
+/*
+ * Read at request time. A sitemap frozen at build time keeps announcing pages
+ * that have been retired until someone redeploys — which is exactly what
+ * happened when four products were deactivated and the map still listed them.
+ */
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 

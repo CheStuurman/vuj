@@ -15,6 +15,17 @@ import ShopClient from "./ShopClient";
  * client to show the shop's own unavailable state, which offers a retry: an
  * outage still reads as an outage rather than as an empty brand.
  */
+/*
+ * Read from the catalogue on every request, not once at build time.
+ *
+ * This page was statically generated, so the grid it served was frozen at
+ * whatever the catalogue held when it was last deployed: retiring four
+ * products in the database changed nothing on the live page until the next
+ * build. A shop that has to be redeployed to stop selling something is a shop
+ * that sells it for as long as nobody notices.
+ */
+export const dynamic = "force-dynamic";
+
 export default async function ShopPage() {
   const result = await getProducts();
   const products = result.ok ? result.products : [];
