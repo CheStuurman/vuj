@@ -43,6 +43,14 @@ const SITE_URL = "https://www.vujlabel.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  /*
+   * Search Console's proof that this domain is ours. Without it the property
+   * cannot be added, and without the property there is no way to submit the
+   * sitemap or ask Google to crawl a page before it chooses to.
+   */
+  verification: {
+    google: "V9b4qq9v2DYZO5Mas1oVW5Xm_EcGx7etmP_8PMgt4ng",
+  },
   title: {
     default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
