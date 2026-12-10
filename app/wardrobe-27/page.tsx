@@ -38,7 +38,7 @@ export default async function Wardrobe27Page() {
   return (
     <CollectionPage
       title="Wardrobe 27"
-      slugs={["waist-cut-out-dress", "asymmetric-cut-out-dress"]}
+      slugs={["asymmetric-cut-out-dress", "waist-cut-out-dress"]}
       initialProducts={result.ok ? result.products : []}
     />
   );

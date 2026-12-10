@@ -38,9 +38,29 @@ export function shopUrlFor(slug: string): string {
 }
 
 /*
- * Active products, oldest first. This order is what the home showcase
- * and the shop page both walk through, so it is set here and nowhere
- * else.
+ * The order the pieces are shown in — the one thing a catalogue row cannot
+ * decide for itself.
+ *
+ * `id` order put the Waist Cut Out Dress first because it was added first,
+ * which is a fact about the database rather than about the collection: the
+ * wardrobe opens on the Off Shoulder piece. Anything not named here follows
+ * the listed pieces in id order, so a new garment appears without an edit.
+ */
+const DISPLAY_ORDER = [
+  "asymmetric-cut-out-dress",
+  "waist-cut-out-dress",
+];
+
+function displayRank(slug: string): number {
+  const index = DISPLAY_ORDER.indexOf(slug);
+
+  return index === -1 ? DISPLAY_ORDER.length : index;
+}
+
+/*
+ * Active products, in display order. This order is what the home showcase,
+ * the shop grid and the sitemap all walk through, so it is set here and
+ * nowhere else.
  */
 export async function getProducts(): Promise<CatalogResult> {
   const { data, error } = await supabase
@@ -55,12 +75,17 @@ export async function getProducts(): Promise<CatalogResult> {
     return { ok: false };
   }
 
-  return {
-    ok: true,
-    products: (data ?? []).map((product) => ({
-      ...product,
-      name: displayName(product),
-      price: effectivePrice(product),
-    })),
-  };
+  const products = (data ?? []).map((product) => ({
+    ...product,
+    name: displayName(product),
+    price: effectivePrice(product),
+  }));
+
+  products.sort((a, b) => {
+    const byRank = displayRank(a.slug) - displayRank(b.slug);
+
+    return byRank !== 0 ? byRank : a.id - b.id;
+  });
+
+  return { ok: true, products };
 }
