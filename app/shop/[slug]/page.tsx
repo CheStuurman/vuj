@@ -52,19 +52,19 @@ export async function generateMetadata({
      * shop layout in between sets a plain title, which ends the chain, so a
      * bare name here would ship as "Waist Cut Out Dress" with no brand on it.
      */
-    title: `${product.name} | Vúj`,
+    title: `${product.name} | Vujlabel`,
     description,
     alternates: { canonical: `/shop/${product.slug}` },
     openGraph: {
       type: "website",
-      title: `${product.name} | Vúj`,
+      title: `${product.name} | Vujlabel`,
       description,
       url: `/shop/${product.slug}`,
       images: [{ url: image }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | Vúj`,
+      title: `${product.name} | Vujlabel`,
       description,
       images: [image],
     },
@@ -194,7 +194,7 @@ export default async function ProductPage({
     image: [imageUrl],
     description: constructionFor(currentProduct),
     sku: String(currentProduct.id),
-    brand: { "@type": "Brand", name: "Vúj" },
+    brand: { "@type": "Brand", name: "Vujlabel" },
     offers: {
       "@type": "Offer",
       url: productUrl,
