@@ -57,6 +57,7 @@ export async function generateMetadata({
     alternates: { canonical: `/shop/${product.slug}` },
     openGraph: {
       type: "website",
+      siteName: "Vújlabel",
       title: `${product.name} | Vújlabel`,
       description,
       url: `/shop/${product.slug}`,

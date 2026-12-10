@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Questions about an order, a piece or a fitting: reach Vúj in Cape Town.",
+    "Questions about an order, a piece or a fitting: reach Vújlabel in Cape Town.",
   alternates: { canonical: "/contact" },
 };
 
