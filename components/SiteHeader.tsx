@@ -216,23 +216,20 @@ export default function SiteHeader({
               />
             </button>
 
-            {/* Hamburger (mobile) — the left slot, where the nav sits
-                from md up. Its bars are drawn at the same 30px the other
-                controls now take, half the 60px mark. */}
+            {/* MENU (below lg) — the word, not a hamburger.
+                *
+                * Their own phone header carries the word MENU in the same
+                * type as the nav options, and three bars say less: this is a
+                * label you can read rather than a glyph you have to know.
+                * It sits in the left slot the nav occupies from lg up. */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               className={`
                 ml-2
-                flex
-                h-[38px]
-                w-[38px]
                 cursor-pointer
-                flex-col
-                items-center
-                justify-center
-                gap-[7px]
+                uppercase
                 transition-[opacity,color]
                 duration-300
                 hover:opacity-60
@@ -241,9 +238,7 @@ export default function SiteHeader({
                 ${minimal ? "hidden" : ""}
               `}
             >
-              <span className="h-px w-[30px] bg-current" />
-              <span className="h-px w-[30px] bg-current" />
-              <span className="h-px w-[30px] bg-current" />
+              Menu
             </button>
 
             {/* Navigation (lg+) — uppercase, starting at the bar's own

@@ -93,41 +93,37 @@ export default function MobileMenu({
         ${isOpen ? "pointer-events-auto" : "pointer-events-none"}
       `}
     >
-      {/* Overlay */}
+      {/* Clicking the page closes it, as the drawer did. */}
+      <div onClick={onClose} className="absolute inset-0" />
+
+      {/*
+       * The panel drops from the header, centred on the page.
+       *
+       * It used to be a full-height drawer sliding in from the right edge. On
+       * a phone that reads as a new screen; the reference opens a menu that
+       * comes down from the bar it was pressed on — the page stays visible
+       * around it, the items sit dead centre, and nothing slides sideways.
+       *
+       * "Just appear": no transition on the panel itself. The site has no
+       * fades anywhere else, and a menu that is simply there the moment it is
+       * asked for is the same principle. The items keep their short rise,
+       * which is what makes it feel like a menu rather than a modal.
+       */}
       <div
-        onClick={onClose}
         className={`
           absolute
-          inset-0
-          bg-black/20
-          transition-opacity
-          duration-500
-          ease-[cubic-bezier(0.32, 0.72, 0, 1)]
-
-          ${isOpen ? "opacity-100" : "opacity-0"}
-        `}
-      />
-
-      {/* Panel */}
-      <div
-        className={`
-          absolute
-          right-0
-          top-0
-          flex
-          h-full
-          w-full
-          flex-col
-          bg-white/75
+          left-1/2
+          top-[var(--chrome-h)]
+          w-[calc(100%-32px)]
+          max-w-[420px]
+          -translate-x-1/2
+          bg-white
           px-8
-          pt-5
           pb-8
-          shadow-2xl
-          transition-transform
-          duration-500
-          ease-[cubic-bezier(0.32, 0.72, 0, 1)]
+          pt-5
+          shadow-[0_24px_60px_rgba(0,0,0,0.18)]
 
-          ${isOpen ? "translate-x-0" : "translate-x-full"}
+          ${isOpen ? "block" : "hidden"}
         `}
       >
         <div
@@ -152,14 +148,14 @@ export default function MobileMenu({
           </button>
         </div>
 
-        <nav className="mt-12 flex flex-col gap-7">
+        <nav className="mt-8 flex flex-col items-center gap-7">
           {links.map((link, index) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={onClose}
-              className="mobile-menu-item text-left text-[13px]"
-              style={rise(index)}
+              className="mobile-menu-item text-center text-[13px]"
+              style={rise(index + 1)}
             >
               {link.label}
             </Link>
