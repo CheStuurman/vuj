@@ -78,18 +78,14 @@ export default function SiteFooter() {
         </li>
 
         {/*
-         * Theirs is an external returns platform (loopreturns). We have no
-         * portal, so the portal is the email that starts a return — the same
-         * address the returns page gives — and the policy sits beside it under
-         * its own name, in their order.
+         * Theirs is an external returns platform (loopreturns). This is ours:
+         * the lookup the footer's entry opens, which asks for the order number
+         * and the email before it will show anything.
          */}
         <li>
-          <a
-            href="mailto:info@vujlabel.com?subject=Return%20request"
-            className={footerLink}
-          >
+          <Link href="/returns/portal" className={footerLink}>
             Returns Portal
-          </a>
+          </Link>
         </li>
 
         <li>

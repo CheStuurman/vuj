@@ -17,8 +17,9 @@ export const metadata: Metadata = {
 /*
  * Returns, in their shape — colleenallen.com/pages/order-return-policy:
  * a plain statement of the window and the condition requirements, then the
- * steps. What is ours and not theirs: we have no returns portal, so the way
- * in is an email, and that is said plainly rather than implied.
+ * steps. Theirs sends you to a Loop portal to begin; ours begins at
+ * /returns/portal, a lookup on the order number and the email that paid for
+ * it, so the first paragraph points there.
  *
  * The 14 days and the condition wording are the policy this label already
  * published, kept unchanged.
@@ -27,6 +28,12 @@ export const metadata: Metadata = {
 const blocks: LegalBlock[] = [
   {
     paragraphs: [
+      <>
+        Returns begin in the{" "}
+        <LegalLink href="/returns/portal">returns portal</LegalLink>: enter your
+        order number and the email you paid with, and it will show the pieces
+        on the order and whether it is still inside the window.
+      </>,
       "Pieces bought from this site may be returned within 14 days of delivery. They must come back unworn and unwashed, with every original tag and label still attached and in the packaging they arrived in.",
     ],
   },
