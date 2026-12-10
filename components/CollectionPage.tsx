@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { useTransition } from "../context/TransitionContext";
@@ -38,14 +39,29 @@ type CollectionPageProps = {
   subtitle?: string;
   /* Slugs, in the order the page should show them. */
   slugs: string[];
+  /*
+   * The catalogue, when a server page has already read it.
+   *
+   * Passing it means the piece cards — name and price inside an <a href> —
+   * are in the HTML, which is the link a crawler follows into a product page.
+   * Fetched here instead, the page shipped without them.
+   */
+  initialProducts?: Product[];
 };
 
-export default function CollectionPage({ title, subtitle, slugs }: CollectionPageProps) {
+export default function CollectionPage({
+  title,
+  subtitle,
+  slugs,
+  initialProducts,
+}: CollectionPageProps) {
   const { navigate, hideOverlay } = useTransition();
 
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
 
   useEffect(() => {
+    if (initialProducts && initialProducts.length > 0) return;
+
     let cancelled = false;
 
     getProducts().then((result) => {
@@ -59,6 +75,12 @@ export default function CollectionPage({ title, subtitle, slugs }: CollectionPag
     return () => {
       cancelled = true;
     };
+    /*
+     * Deliberately runs once. initialProducts only decides whether the first
+     * run is needed at all — re-running on a new array identity would refetch
+     * on every render of the server page.
+     */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -127,10 +149,9 @@ export default function CollectionPage({ title, subtitle, slugs }: CollectionPag
         ))}
 
         {pieces.map((product) => (
-          <button
+          <Link
             key={product.id}
-            type="button"
-            onClick={() => navigate(`/shop/${product.slug}`)}
+            href={`/shop/${product.slug}`}
             className="group block w-full cursor-pointer self-start text-left"
           >
             <Image
@@ -149,7 +170,7 @@ export default function CollectionPage({ title, subtitle, slugs }: CollectionPag
             <span className="block text-[13px] leading-[1.5] text-[var(--ink-muted)]">
               {formatZAR(product.price)}
             </span>
-          </button>
+          </Link>
         ))}
 
       </section>

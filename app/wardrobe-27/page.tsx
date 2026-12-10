@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import CollectionPage from "../../components/CollectionPage";
+import { getProducts } from "../../lib/services/products";
 
 /*
  * The title and description Google prints for this page — one line of the
@@ -27,11 +28,18 @@ export const metadata: Metadata = {
  * the piece already in the shop.
  */
 
-export default function Wardrobe27Page() {
+export default async function Wardrobe27Page() {
+  /*
+   * Read here rather than in the browser, so the two piece cards — each name
+   * and price inside an <a href="/shop/…"> — are in the HTML a crawler reads.
+   */
+  const result = await getProducts();
+
   return (
     <CollectionPage
       title="Wardrobe 27"
       slugs={["waist-cut-out-dress", "asymmetric-cut-out-dress"]}
+      initialProducts={result.ok ? result.products : []}
     />
   );
 }

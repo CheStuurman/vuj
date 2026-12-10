@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Product } from "../../lib/services/products";
 import { productImageFor } from "../../lib/product-images";
@@ -205,10 +206,24 @@ export default function ProductGrid({ products, onProductClick }: Props) {
               </div>
             )}
 
-            <button
-              type="button"
-              data-hero={index}
+            {/*
+              * The card is a link, not a button.
+              *
+              * It was <button onClick={() => onProductClick(slug)}>, so the
+              * shop grid rendered no <a href> at all: every garment page was
+              * reachable by JavaScript only, and a crawler reading /shop saw a
+              * grid of pictures and no way into the pieces. That is the link
+              * Google follows to list a garment under a brand result, so the
+              * card is an anchor now — same click for a customer, and one
+              * descriptive link per product for everything else.
+              *
+              * The name is inside the link, which is what gives it anchor text
+              * worth reading: "Waist Cut Out Dress", not "/shop/waist…".
+              */}
+            <Link
+              href={`/shop/${product.slug}`}
               onClick={() => onProductClick(product.slug)}
+              data-hero={index}
               className={`
                 group
                 block
@@ -276,7 +291,7 @@ export default function ProductGrid({ products, onProductClick }: Props) {
                 {formatZAR(product.price)}
               </p>
             </div>
-          </button>
+          </Link>
           </Fragment>
         ))}
 
