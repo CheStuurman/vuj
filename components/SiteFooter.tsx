@@ -26,17 +26,16 @@ import { useSubscribe } from "@/context/SubscribeContext";
  * this one does too — the drawer it opens is the same one the line under the
  * hero opens, mounted once in the layout.
  *
- * The order is theirs exactly: Contact, Returns Portal, Returns Policy, EU
- * Contract Withdrawl, Terms & Conditions, Privacy Policy — then, in the
- * second list, Subscribe to Newsletter, Instagram and the imprint as
- * "© Vúj 2026" rather than "© 2026 Vúj", because that is the order their
- * imprint reads in.
+ * The order is theirs exactly, minus the EU withdrawal page this shop does
+ * not have: Contact, Returns Portal, Returns Policy, Terms & Conditions,
+ * Privacy Policy — then, in the second list, Subscribe to Newsletter,
+ * Instagram and the imprint as "© Vúj 2026" rather than "© 2026 Vúj", which
+ * is the order their imprint reads in. The imprint is a <p> inside the list,
+ * as theirs is, not a list item.
  *
- * Two of those entries are ours rather than pages we have: their Returns
- * Portal is an external platform, so ours is the email that starts a return,
- * and their EU withdrawal page is a Shopify template while ours is the 14-day
- * window stated on /returns. Both are linked under their names so the row
- * reads as a customer expects it to.
+ * Their Returns Portal is an external platform, so ours is the email that
+ * starts a return — the same address the returns page gives — linked under
+ * their name for it so the row reads as a customer expects.
  */
 
 const footerLink =
@@ -94,17 +93,6 @@ export default function SiteFooter() {
           </Link>
         </li>
 
-        {/*
-         * Their EU withdrawal page is Shop's own template. Ours is the 14-day
-         * window stated on /returns, which is what a European customer is
-         * owed — the same page, under their name for it.
-         */}
-        <li>
-          <Link href="/returns" className={footerLink}>
-            EU Contract Withdrawl
-          </Link>
-        </li>
-
         <li>
           <Link href="/terms" className={footerLink}>
             Terms &amp; Conditions
@@ -141,9 +129,13 @@ export default function SiteFooter() {
           </a>
         </li>
 
-        <li className="text-[13px] leading-[1.25] whitespace-nowrap text-[var(--ink-muted)]">
+        {/*
+         * The imprint is a <p> inside the list in their markup, not an <li> —
+         * "© Colleen Allen 2026", name first. Ours reads the same way.
+         */}
+        <p className="text-[13px] leading-[1.25] whitespace-nowrap text-[var(--ink-muted)]">
           &copy; Vúj {new Date().getFullYear()}
-        </li>
+        </p>
       </ul>
     </footer>
   );
