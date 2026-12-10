@@ -218,14 +218,16 @@ export default function SiteHeader({
 
             {/* MENU (below lg) — the word, not a hamburger.
                 *
-                * Their own phone header carries the word MENU in the same
-                * type as the nav options, and three bars say less: this is a
-                * label you can read rather than a glyph you have to know.
-                * It sits in the left slot the nav occupies from lg up. */}
+                * Their phone header carries the word MENU in the same type as
+                * the nav options, and it is the toggle: pressed again it puts
+                * the sheet away, which is why the label changes to Close while
+                * the sheet is up. Three bars would say less and close nothing.
+                */}
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               className={`
                 ml-2
                 cursor-pointer
@@ -238,7 +240,7 @@ export default function SiteHeader({
                 ${minimal ? "hidden" : ""}
               `}
             >
-              Menu
+              {menuOpen ? "Close" : "Menu"}
             </button>
 
             {/* Navigation (lg+) — uppercase, starting at the bar's own
