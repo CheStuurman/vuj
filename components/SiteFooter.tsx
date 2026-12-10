@@ -50,22 +50,27 @@ export default function SiteFooter() {
         mt-auto
         flex
         w-full
-        flex-col
-        gap-4
+        items-end
+        justify-between
+        gap-6
         bg-white
         px-5
         pb-7
         pt-6
         text-black
 
-        sm:flex-row
-        sm:items-baseline
-        sm:justify-between
         sm:gap-8
         sm:px-8
       "
     >
-      <ul className="flex flex-wrap gap-x-8 gap-y-2 sm:justify-start">
+      {/*
+       * Below sm these are two columns side by side, each stacked — the same
+       * shape the reference has at 390px: the policy links down the left, the
+       * newsletter above Instagram above the imprint down the right, both
+       * columns ending on the same baseline. From sm up each becomes a row
+       * again, flush left and flush right.
+       */}
+      <ul className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
         <li>
           <Link href="/contact" className={footerLink}>
             Contact
@@ -106,7 +111,7 @@ export default function SiteFooter() {
         </li>
       </ul>
 
-      <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-2 sm:justify-end">
+      <ul className="flex flex-col items-end gap-4 text-right sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-8 sm:gap-y-2">
         <li>
           <button type="button" onClick={openSubscribe} className={footerLink}>
             Subscribe to Newsletter
