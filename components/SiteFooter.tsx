@@ -26,11 +26,17 @@ import { useSubscribe } from "@/context/SubscribeContext";
  * this one does too — the drawer it opens is the same one the line under the
  * hero opens, mounted once in the layout.
  *
- * The links are ours, not theirs: their list is returns, EU withdrawal and
- * terms, which are Shopify pages we do not have, so the three policy entries
- * point at our single policy page under their names. Instagram is theirs too,
- * but we have an account — the one the contact page links — so it goes in the
- * same slot, between the newsletter and the imprint.
+ * The order is theirs exactly: Contact, Returns Portal, Returns Policy, EU
+ * Contract Withdrawl, Terms & Conditions, Privacy Policy — then, in the
+ * second list, Subscribe to Newsletter, Instagram and the imprint as
+ * "© Vúj 2026" rather than "© 2026 Vúj", because that is the order their
+ * imprint reads in.
+ *
+ * Two of those entries are ours rather than pages we have: their Returns
+ * Portal is an external platform, so ours is the email that starts a return,
+ * and their EU withdrawal page is a Shopify template while ours is the 14-day
+ * window stated on /returns. Both are linked under their names so the row
+ * reads as a customer expects it to.
  */
 
 const footerLink =
@@ -68,15 +74,34 @@ export default function SiteFooter() {
         </li>
 
         {/*
-         * Their list is Returns Portal, Returns Policy, EU Contract
-         * Withdrawl, Terms & Conditions, Privacy Policy. Ours are three
-         * pages of their own — app/returns, app/terms and app/privacy — and
-         * nothing sits behind them: there is no returns portal, and no EU
-         * withdrawal form, so a dead link would be worse than an absent one.
+         * Theirs is an external returns platform (loopreturns). We have no
+         * portal, so the portal is the email that starts a return — the same
+         * address the returns page gives — and the policy sits beside it under
+         * its own name, in their order.
          */}
+        <li>
+          <a
+            href="mailto:info@vujlabel.com?subject=Return%20request"
+            className={footerLink}
+          >
+            Returns Portal
+          </a>
+        </li>
+
         <li>
           <Link href="/returns" className={footerLink}>
             Returns Policy
+          </Link>
+        </li>
+
+        {/*
+         * Their EU withdrawal page is Shop's own template. Ours is the 14-day
+         * window stated on /returns, which is what a European customer is
+         * owed — the same page, under their name for it.
+         */}
+        <li>
+          <Link href="/returns" className={footerLink}>
+            EU Contract Withdrawl
           </Link>
         </li>
 
@@ -117,7 +142,7 @@ export default function SiteFooter() {
         </li>
 
         <li className="text-[13px] leading-[1.25] whitespace-nowrap text-[var(--ink-muted)]">
-          &copy; {new Date().getFullYear()} VÚJ
+          &copy; Vúj {new Date().getFullYear()}
         </li>
       </ul>
     </footer>
