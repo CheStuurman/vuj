@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useTransition } from "../../context/TransitionContext";
@@ -330,12 +331,41 @@ export default function ShopClient({
 
       ) : (
 
-        <ProductGrid
-          products={shopProducts}
-          onProductClick={
-            handleProductClick
-          }
-        />
+        <>
+          <ProductGrid
+            products={shopProducts}
+            onProductClick={
+              handleProductClick
+            }
+          />
+
+          {/*
+           * The bw2 frame, under the listing.
+           *
+           * It is the waist dress's black-and-white studio frame — the piece
+           * is off sale, but the photograph belongs to the campaign, so it
+           * runs beneath the grid without a card or a link under it. Kept out
+           * of ProductGrid on purpose: that component lists what can be
+           * bought, and this is a picture of something that cannot.
+           */}
+          <div className="mx-auto w-full max-w-[1600px] px-5 pb-20 md:px-8 md:pb-28">
+            {/*
+             * Portrait on a phone, a band on a desktop. At full width the
+             * 2:3 crop measured 1376 × 2064 — two screens of scrolling for a
+             * picture with nothing to read on it — so above md it keeps the
+             * width and takes a viewport-bounded height instead.
+             */}
+            <div className="relative aspect-[2/3] w-full overflow-hidden bg-[#f8f6f5] md:aspect-auto md:h-[85vh]">
+              <Image
+                src="/Waist Cut Out Dress/waist-cut-out-bw2-web.jpg"
+                alt="VÚJ campaign — the Waist Cut Out Dress in black and white"
+                fill
+                sizes="(min-width: 1600px) 1536px, 100vw"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </>
 
       )}
 
