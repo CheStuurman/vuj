@@ -1,4 +1,4 @@
-import { getProducts, shopUrlFor } from "../../lib/services/products";
+import { getProducts, inShopGrid, shopUrlFor } from "../../lib/services/products";
 import { constructionFor } from "../../lib/product-specs";
 
 import ShopClient from "./ShopClient";
@@ -28,7 +28,15 @@ export const dynamic = "force-dynamic";
 
 export default async function ShopPage() {
   const result = await getProducts();
-  const products = result.ok ? result.products : [];
+
+  /*
+   * The shop grid, which is not the whole catalogue: a piece can be on sale,
+   * have its own page and belong to Wardrobe 27 without being one of the cards
+   * here. inShopGrid holds that rule — see lib/services/products.ts.
+   */
+  const products = result.ok
+    ? result.products.filter((product) => inShopGrid(product.slug))
+    : [];
 
   /*
    * The grid as a list Google can read: what the page contains, in order,

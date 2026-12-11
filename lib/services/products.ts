@@ -38,6 +38,26 @@ export function shopUrlFor(slug: string): string {
 }
 
 /*
+ * Pieces that are on sale but not listed in the shop grid.
+ *
+ * The Waist Cut Out Dress is one: it belongs to Wardrobe 27, where it has its
+ * own page and its own place, and it is deliberately not one of the cards on
+ * /shop. It stays in the catalogue — active, priced, linked, in the sitemap —
+ * so its page works and the wardrobe can show it; it is only the shop's own
+ * listing that leaves it out.
+ *
+ * Kept here rather than in the shop page because the catalogue is where "what
+ * is on sale" is decided, and a rule about one garment should be readable in
+ * the same place as the rest of them.
+ */
+const WARDROBE_ONLY = ["waist-cut-out-dress"];
+
+/** Whether a piece belongs on the shop grid. */
+export function inShopGrid(slug: string): boolean {
+  return !WARDROBE_ONLY.includes(slug);
+}
+
+/*
  * The order the pieces are shown in — the one thing a catalogue row cannot
  * decide for itself.
  *
