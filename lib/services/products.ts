@@ -61,14 +61,15 @@ export function inShopGrid(slug: string): boolean {
  * The order the pieces are shown in — the one thing a catalogue row cannot
  * decide for itself.
  *
- * `id` order put the Waist Cut Out Dress first because it was added first,
- * which is a fact about the database rather than about the collection: the
- * wardrobe opens on the Off Shoulder piece. Anything not named here follows
- * the listed pieces in id order, so a new garment appears without an edit.
+ * `id` order follows the order rows were added, which is a fact about the
+ * database rather than about the collection. This list is the collection's own
+ * order: the Waist Cut Out Dress opens it, the Off Shoulder piece follows.
+ * Anything not named here comes after these in id order, so a new garment
+ * appears without an edit.
  */
 const DISPLAY_ORDER = [
-  "asymmetric-cut-out-dress",
   "waist-cut-out-dress",
+  "asymmetric-cut-out-dress",
 ];
 
 function displayRank(slug: string): number {
