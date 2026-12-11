@@ -1,4 +1,4 @@
-import { getProducts, inShopGrid, shopUrlFor } from "../../lib/services/products";
+import { getProducts, shopUrlFor } from "../../lib/services/products";
 import { constructionFor } from "../../lib/product-specs";
 
 import ShopClient from "./ShopClient";
@@ -30,13 +30,11 @@ export default async function ShopPage() {
   const result = await getProducts();
 
   /*
-   * The shop grid, which is not the whole catalogue: a piece can be on sale,
-   * have its own page and belong to Wardrobe 27 without being one of the cards
-   * here. inShopGrid holds that rule — see lib/services/products.ts.
+   * The whole active catalogue. Nothing is held back from the shop now: both
+   * pieces are on sale here, the Off Shoulder Cut Out Dress first and the
+   * Waist Cut Out Dress beneath it, in the order getProducts sets.
    */
-  const products = result.ok
-    ? result.products.filter((product) => inShopGrid(product.slug))
-    : [];
+  const products = result.ok ? result.products : [];
 
   /*
    * The grid as a list Google can read: what the page contains, in order,

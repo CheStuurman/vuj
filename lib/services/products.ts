@@ -38,38 +38,20 @@ export function shopUrlFor(slug: string): string {
 }
 
 /*
- * Pieces that are on sale but not listed in the shop grid.
- *
- * The Waist Cut Out Dress is one: it belongs to Wardrobe 27, where it has its
- * own page and its own place, and it is deliberately not one of the cards on
- * /shop. It stays in the catalogue — active, priced, linked, in the sitemap —
- * so its page works and the wardrobe can show it; it is only the shop's own
- * listing that leaves it out.
- *
- * Kept here rather than in the shop page because the catalogue is where "what
- * is on sale" is decided, and a rule about one garment should be readable in
- * the same place as the rest of them.
- */
-const WARDROBE_ONLY = ["waist-cut-out-dress"];
-
-/** Whether a piece belongs on the shop grid. */
-export function inShopGrid(slug: string): boolean {
-  return !WARDROBE_ONLY.includes(slug);
-}
-
-/*
  * The order the pieces are shown in — the one thing a catalogue row cannot
  * decide for itself.
  *
  * `id` order follows the order rows were added, which is a fact about the
  * database rather than about the collection. This list is the collection's own
- * order: the Waist Cut Out Dress opens it, the Off Shoulder piece follows.
- * Anything not named here comes after these in id order, so a new garment
- * appears without an edit.
+ * order for the shop, the API and the sitemap: the Off Shoulder Cut Out Dress
+ * first, the Waist Cut Out Dress beneath it.
+ *
+ * Wardrobe 27 does not use this — that page names its own slugs, in its own
+ * order — so the two pages can differ without one dragging the other with it.
  */
 const DISPLAY_ORDER = [
-  "waist-cut-out-dress",
   "asymmetric-cut-out-dress",
+  "waist-cut-out-dress",
 ];
 
 function displayRank(slug: string): number {
