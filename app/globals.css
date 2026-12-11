@@ -107,7 +107,13 @@ footer button:hover {
 /* ============================================================ */
 
 .hero-frame {
-  height: calc(100dvh - var(--chrome-h));
+  /*
+   * Was the whole viewport under the header. 92dvh leaves a strip of the page
+   * below the picture visible on a phone and a desktop, so the home page reads
+   * as something that continues rather than as one full screen — the same
+   * reason the reference lets a sliver of its grid show under the hero.
+   */
+  height: calc(92dvh - var(--chrome-h));
 }
 
 
