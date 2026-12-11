@@ -7,25 +7,25 @@ import { useEffect, useState } from "react";
 import { useTransition } from "../context/TransitionContext";
 
 import { getProducts, type Product } from "../lib/services/products";
-import { productGalleryFor, productImageFor } from "../lib/product-images";
+import { productImageFor } from "../lib/product-images";
 import { formatZAR } from "../lib/format";
 
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
 /*
- * A collection page: a titled page of campaign frames with the pieces beneath them.
+ * A collection page: the pieces in a drop, each one a photograph with its name
+ * and price beneath it.
  *
  * Their equivalent is colleenallen.com/pages/collections-ss27, which is a
- * lookbook rather than a listing: a run of full-bleed frames captioned
- * "Spring/Summer 2027 Look 1" and on to Look 27, closed by a branded frame.
- * This is that shape at the scale a collection here actually has — a title, the
- * campaign frames of the pieces in it, then a card per piece.
+ * lookbook rather than a listing — a run of frames, captioned, closed by a
+ * branded frame. This is that shape at the scale a collection here actually
+ * has: a title, then one cell per piece.
  *
- * The frames are not written out by hand and neither are the cards: both
- * come from the products themselves, through productGalleryFor and
- * productImageFor, so a drop cannot drift out of step with a product page or
- * with the shot the shop grid wears.
+ * The photograph is a frame from the shoot, named per piece in COLLECTION_SHOT
+ * below. It used to be the product's card shot, which for these garments meant
+ * a render of the gown on a grey ground — not a photograph, and not something
+ * that belongs on a collection page.
  *
  * Which pieces belong to a drop is the only thing a page supplies. That is
  * /wardrobe-27 for both garments and /aw27 for the one, and adding a piece is a
@@ -97,20 +97,21 @@ export default function CollectionPage({
     .filter((product): product is Product => product !== undefined);
 
   /*
-   * One frame per piece — the first shot in its gallery that is not the shot
-   * its card wears. That keeps the page a lookbook rather than a second
-   * product page, and leaves the rest of a shoot where it belongs, in the
-   * carousel behind the card.
+   * The photograph each piece wears on a collection page.
+   *
+   * These are the campaign frames from the shoot, named rather than derived:
+   * the Waist piece opens on AKT_1212, the Off Shoulder piece on
+   * off-shoulder-cut-out-2-web. Anything without an entry falls back to its
+   * lead gallery shot, so a new piece still has a picture here.
+   *
+   * The renders that used to fill these cards — the neat cut-out gowns on a
+   * grey ground — are not photographs and do not belong on a collection page.
    */
-  const frames = pieces
-    .map((product) => {
-      const cardShot = productImageFor(product);
-
-      return (
-        productGalleryFor(product).find((src) => src !== cardShot) ?? null
-      );
-    })
-    .filter((src): src is string => src !== null);
+  const COLLECTION_SHOT: Record<string, string> = {
+    "waist-cut-out-dress": "/AKT_1212.JPG",
+    "asymmetric-cut-out-dress":
+      "/Off Shoulder Cut Out Dress/off-shoulder-cut-out-2-web.jpg",
+  };
 
   return (
     <main className="flex min-h-screen flex-col bg-white text-black">
@@ -130,24 +131,12 @@ export default function CollectionPage({
       </section>
 
       {/*
-        One grid for the whole collection: the campaign frames first, then a card
-        per piece — the shot, the name, the price. Two columns from md, one on
-        a phone.
+        One cell per piece: the photograph, then the name and the price
+        underneath, the whole cell a link into its page. Two columns from md,
+        one on a phone — the same card shape the shop uses, with the real
+        frame rather than a render.
       */}
       <section className="grid grid-cols-1 gap-x-[27px] gap-y-[27px] px-[27px] pb-[136px] md:grid-cols-2">
-
-        {frames.map((src, index) => (
-          <Image
-            key={src}
-            src={src}
-            alt={`${title} look ${index + 1}`}
-            width={1400}
-            height={2100}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="block h-auto w-full self-start"
-          />
-        ))}
-
         {pieces.map((product) => (
           <Link
             key={product.id}
@@ -155,15 +144,15 @@ export default function CollectionPage({
             className="group block w-full cursor-pointer self-start text-left"
           >
             <Image
-              src={productImageFor(product)}
-              alt={product.name}
+              src={COLLECTION_SHOT[product.slug] ?? productImageFor(product)}
+              alt={`${product.name} — VÚJ campaign`}
               width={1400}
               height={2100}
               sizes="(min-width: 768px) 50vw, 100vw"
               className="block h-auto w-full"
             />
 
-            <span className="block pt-[7px]  group-hover:text-[var(--accent)]">
+            <span className="block pt-[7px] group-hover:text-[var(--accent)]">
               {product.name}
             </span>
 
