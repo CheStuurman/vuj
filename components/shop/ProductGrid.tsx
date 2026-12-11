@@ -21,8 +21,12 @@ import { formatZAR } from "../../lib/format";
  */
 
 const CAMPAIGN_FOR: Record<string, string> = {
-  /* The Off Shoulder piece, photographed for the campaign. */
-  "asymmetric-cut-out-dress": "/hero/bw2b.jpg",
+  /*
+   * The Off Shoulder piece. This is the frame that opened the shop before the
+   * pairs were introduced — the model in the long-sleeved dress, lit warm —
+   * rather than the black-and-white one, which is the Waist piece's.
+   */
+  "asymmetric-cut-out-dress": "/hero/sit5b-web.jpg",
   /* The Waist piece in black and white. */
   "waist-cut-out-dress":
     "/Waist Cut Out Dress/waist-cut-out-bw2-web.jpg",
